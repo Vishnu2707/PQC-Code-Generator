@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="grid md:grid-cols-2 gap-10 items-start mt-4 md:mt-8">
+
+  <!-- HERO LEFT -->
+  <div class="space-y-6">
+    <h1 class="title-pixel text-base md:text-lg text-[var(--pqc-accent-2)]">
+      WELCOME TO PQC ARCADE
+    </h1>
+
+    <h2 class="text-3xl md:text-4xl font-semibold leading-snug">
+      Generate quantum-safe
+      <span class="text-[var(--pqc-accent)]">code</span>
+      like it’s 1999.
+    </h2>
+
+    <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-xl">
+      Spin up Kyber and Dilithium snippets for Python, Node.js, and Go as if
+      you're loading cartridges in a retro console.
+    </p>
+
+    <div class="flex flex-wrap gap-4">
+      <a href="{% url 'generator' %}">
+        <button class="pixel-button bg-[var(--pqc-accent)] text-white text-xs md:text-sm px-5 py-3 rounded-sm">
+          START CODE GENERATOR
+        </button>
+      </a>
+
+      <a href="{% url 'docs' %}">
+        <button class="pixel-button bg-[#ffdab9] text-[var(--pqc-text-main)] text-xs md:text-sm px-5 py-3 rounded-sm">
+          READ GAME MANUAL (DOCS)
+        </button>
+      </a>
+    </div>
+
+    <div class="flex flex-wrap gap-3 text-[10px] text-[var(--pqc-text-muted)]">
+      <span class="inline-flex items-center gap-2">
+        <span class="w-2 h-2 bg-green-500 border border-black"></span>
+        Django 5 · HTMX · Tailwind
+      </span>
+      <span>Kyber · Dilithium · PQC-ready</span>
+    </div>
+  </div>
+
+  <!-- HERO RIGHT -->
+  <div class="hidden md:block">
+    <div class="pixel-border rounded-md bg-[var(--pqc-card)] p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[10px] uppercase tracking-wide text-[var(--pqc-text-muted)]">
+          preview.py
+        </span>
+        <div class="flex gap-1">
+          <span class="w-2 h-2 bg-red-400 border border-black"></span>
+          <span class="w-2 h-2 bg-yellow-300 border border-black"></span>
+          <span class="w-2 h-2 bg-green-400 border border-black"></span>
+        </div>
+      </div>
+
+<pre class="text-[11px] leading-relaxed font-mono text-[var(--pqc-text-main)] overflow-x-auto">
+from pqcrypto.kem.kyber768 import generate_keypair, encrypt, decrypt
+
+alice_pk, alice_sk = generate_keypair()
+bob_pk, bob_sk = generate_keypair()
+
+ciphertext, ss_bob = encrypt(alice_pk)
+ss_alice = decrypt(ciphertext, alice_sk)
+
+assert ss_alice == ss_bob
+print("🎮 quantum-safe session started!")
+</pre>
+    </div>
+  </div>
+</section>
+
+
+<!-- STATUS BAR -->
+<div class="pixel-border bg-[#fffdf3] text-[10px] p-2 mt-10 text-center">
+  SYSTEM STATUS: ✓ PQC modules loaded · Version 1.0.0 · Kyber/Dilithium ready
+</div>
+
+
+<!-- FEATURE TILES -->
+<section class="mt-16 grid md:grid-cols-3 gap-6">
+
+  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
+    <h3 class="title-pixel text-[9px] text-[var(--pqc-accent-2)] mb-3">
+      CODE GENERATOR
+    </h3>
+    <p class="text-sm text-[var(--pqc-text-muted)]">
+      Generate production-ready Kyber & Dilithium code in Python, Node.js, and Go.
+    </p>
+  </div>
+
+  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
+    <h3 class="title-pixel text-[9px] text-[var(--pqc-accent)] mb-3">
+      DOCUMENTATION
+    </h3>
+    <p class="text-sm text-[var(--pqc-text-muted)]">
+      Simple, friendly explanations of PQC algorithms with real examples.
+    </p>
+  </div>
+
+  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
+    <h3 class="title-pixel text-[9px] text-[#7d5ba6] mb-3">
+      BLOG / DEVLOG
+    </h3>
+    <p class="text-sm text-[var(--pqc-text-muted)]">
+      Research notes, experiments, publications — all in retro devlog style.
+    </p>
+  </div>
+
+</section>
+
+
+<!-- QUARDIAN STRIP -->
+<section class="pixel-border rounded-md bg-[#ffeada] p-6 mt-16 text-center">
+  <h3 class="title-pixel text-[10px] text-[var(--pqc-accent-2)] mb-4">
+    POWERED BY QUARDIAN
+  </h3>
+  <p class="text-sm text-[var(--pqc-text-muted)] max-w-3xl mx-auto">
+    PQC Arcade is a sub-project of 
+    <a href="https://vishnu2707.github.io/Quardian/"
+       class="text-[var(--pqc-accent)] underline">
+      Quardian — Quantum-Safe Systems & Secure Automation
+    </a>.  
+    Our mission is to make secure distributed systems quantum-resistant and simple for developers.
+  </p>
+</section>
+
+{% endblock %}

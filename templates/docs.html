@@ -1,0 +1,213 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- WRAPPER WITH RESPONSIVE GRID -->
+<section class="grid grid-cols-1 md:grid-cols-[260px,1fr] gap-6 mt-4 px-4 md:px-0">
+
+  <!-- SIDEBAR (COLLAPSES ON MOBILE) -->
+  <aside class="pixel-border rounded-md bg-[#fff2cc] p-4 text-[11px] md:text-xs space-y-4 md:sticky top-4 h-max">
+
+    <h2 class="title-pixel text-[10px] text-[var(--pqc-accent-2)] mb-2">
+      PQC MANUAL INDEX
+    </h2>
+
+    <ul class="space-y-1 leading-relaxed">
+      <li><a href="#intro">What is PQC?</a></li>
+      <li><a href="#threats">Quantum Threat Model</a></li>
+      <li><a href="#kyber">Kyber (KEM)</a></li>
+      <li><a href="#dilithium">Dilithium (Signatures)</a></li>
+      <li><a href="#migration">Migration Strategy</a></li>
+      <li><a href="#hybrid">Hybrid Schemes</a></li>
+      <li><a href="#media">Learning Media</a></li>
+      <li><a href="#quardian">Quardian Approach</a></li>
+    </ul>
+
+    <hr class="border-black">
+
+    <p class="title-pixel text-[9px] text-[var(--pqc-accent)]">EXTRAS</p>
+
+    <ul class="space-y-1">
+      <li>Audio Explainer</li>
+      <li>Video Lessons</li>
+      <li>Notebook Summaries</li>
+    </ul>
+  </aside>
+
+
+
+
+
+  <!-- MAIN CONTENT (RESPONSIVE ARTICLE) -->
+  <article class="pixel-border rounded-md bg-[#fffdf3] p-4 md:p-6 prose prose-sm md:prose-base max-w-none">
+
+    <!-- INTRO -->
+    <h1 id="intro" class="title-pixel text-[12px] mb-4 text-[var(--pqc-accent-2)] tracking-wider">
+      PQC ARCADE MANUAL — VERSION 1.0
+    </h1>
+
+    <p>
+      Post-Quantum Cryptography (PQC) refers to cryptographic algorithms designed to remain secure
+      against attackers equipped with large-scale quantum computers.
+    </p>
+
+    <blockquote class="border-l-4 pl-4 border-black bg-[#fff5ce] py-2 text-[13px]">
+      PQC replaces fragile classical cryptography with quantum-resistant alternatives.
+    </blockquote>
+
+
+
+
+
+    <!-- THREAT MODEL -->
+    <h2 id="threats" class="crt-title mt-8 mb-2 tracking-widest">Quantum Threat Model</h2>
+
+    <p>
+      The Harvest-Now, Decrypt-Later (HNDL) threat assumes attackers store encrypted data today and decrypt it years later.
+    </p>
+
+    <ul>
+      <li>RSA & ECC broken by Shor’s algorithm</li>
+      <li>Long-lived data remains vulnerable</li>
+      <li>Cloud backups & archives are high-risk</li>
+      <li>TLS sessions recorded today may be decrypted in the future</li>
+    </ul>
+
+
+
+
+
+    <!-- KYBER -->
+    <h2 id="kyber" class="crt-title mt-10 mb-2">Kyber — Quantum-Safe KEM</h2>
+
+    <p>
+      <strong>Use case:</strong> Key exchange, session derivation<br>
+      <strong>Category:</strong> Lattice-based (Module-LWE)
+    </p>
+
+    <h3 class="mt-4 mb-1">Why Kyber?</h3>
+    <ul>
+      <li>Fast keygen</li>
+      <li>Compact keys</li>
+      <li>Cloud-ready</li>
+      <li>NIST standardized</li>
+    </ul>
+
+    <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] md:text-[12px] leading-relaxed overflow-x-auto"><code>
+alice_pk, alice_sk = generate_keypair()
+ciphertext, ss_bob = encrypt(alice_pk)
+ss_alice = decrypt(ciphertext, alice_sk)
+
+# ss_alice == ss_bob -> shared secret established
+    </code></pre>
+
+
+
+
+
+    <!-- DILITHIUM -->
+    <h2 id="dilithium" class="crt-title mt-10 mb-2">Dilithium — Quantum-Safe Signatures</h2>
+
+    <p>
+      <strong>Use case:</strong> Signatures, API auth, integrity<br>
+      <strong>Category:</strong> Module-LWE + Module-SIS
+    </p>
+
+    <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] md:text-[12px] overflow-x-auto"><code>
+pk, sk = generate_keypair()
+signature = sign(message, sk)
+verify(signature, message, pk)
+    </code></pre>
+
+
+
+
+
+    <!-- MIGRATION -->
+    <h2 id="migration" class="crt-title mt-10 mb-2">Migration Strategy</h2>
+
+    <ol>
+      <li>Inventory cryptographic components</li>
+      <li>Prioritize long-lived secrets</li>
+      <li>Deploy hybrid crypto</li>
+      <li>Phase out vulnerable algorithms</li>
+    </ol>
+
+
+
+
+
+    <!-- HYBRID -->
+    <h2 id="hybrid" class="crt-title mt-10 mb-2">Hybrid Schemes</h2>
+
+    <ul>
+      <li>Kyber + ECDH</li>
+      <li>Dilithium + Ed25519</li>
+    </ul>
+
+
+
+
+
+    <!-- MEDIA SECTION -->
+    <h2 id="media" class="crt-title mt-12 mb-4 tracking-widest">Learning Media</h2>
+
+    <p>
+      Recorded lessons to support PQC learning.
+    </p>
+
+    <!-- VIDEO PLAYER -->
+    <div class="pixel-border retro-shadow bg-[#fff7d0] p-4 mb-10 rounded-md">
+      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">PQC Video Lesson</h3>
+
+      <div class="border-4 border-black bg-[#1c1c1c] p-2 relative">
+        <div class="absolute top-1 left-2 text-[8px] text-green-400 tracking-wider hidden md:block">
+          PLAY ▶ 00:00:00
+        </div>
+
+        <video controls class="w-full rounded-sm" style="border: 2px solid black;">
+          <source src="/static/media/pqc_video.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <!-- AUDIO PLAYER -->
+    <div class="pixel-border retro-shadow bg-[#fff7d0] p-4 rounded-md">
+      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">PQC Audio Explainer</h3>
+
+      <div class="border-4 border-black bg-[#e8e1ba] p-3 flex items-center gap-4">
+        <div class="animate-pulse text-[10px] font-bold hidden md:block">
+          NOW PLAYING
+        </div>
+
+        <audio controls class="w-full" style="border: 2px solid black;">
+          <source src="/static/media/pqc_audio.m4a" type="audio/mp4">
+        </audio>
+      </div>
+    </div>
+
+
+
+
+
+    <!-- QUARDIAN SECTION -->
+    <h2 id="quardian" class="crt-title mt-12 mb-3">Quardian’s Approach</h2>
+
+    <p>
+      Quardian focuses on quantum-safe infrastructure, cryptographic automation, and developer tooling.
+    </p>
+
+    <ul>
+      <li>PQC DevOps automation</li>
+      <li>Lattice-based integrations</li>
+      <li>Secure distributed systems</li>
+      <li>Developer SDKs</li>
+    </ul>
+
+    <blockquote class="border-l-4 pl-4 border-black bg-[#fff5d6] py-2">
+      PQC Arcade is a Quardian sub-project for accessible PQC learning.
+    </blockquote>
+  </article>
+</section>
+
+{% endblock %}
