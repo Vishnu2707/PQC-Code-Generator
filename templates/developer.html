@@ -2,19 +2,29 @@
 
 {% block content %}
 
-<section class="max-w-5xl mx-auto mt-10 mb-16 px-4">
+<section id="dev-page" class="max-w-5xl mx-auto mt-10 mb-16 px-4 dev-theme-light">
 
-  <!-- PAGE TITLE -->
-  <h1 class="title-pixel text-[14px] tracking-wider text-[var(--pqc-accent-2)] mb-6">
-    Developer Profile — Player One
-  </h1>
+  <!-- HEADER + THEME TOGGLE -->
+  <div class="flex items-center justify-between gap-4 mb-6">
+    <h1 class="title-pixel text-[14px] tracking-wider text-[var(--pqc-accent-2)]">
+      Developer Profile — Player One
+    </h1>
 
+    <button
+      id="dev-theme-toggle"
+      type="button"
+      class="pixel-button text-[10px] px-3 py-1 bg-[#111827] text-[#e5e7eb] rounded-sm"
+    >
+      ☾ Dark mode
+    </button>
+  </div>
 
-  <!-- TOP CARD -->
-  <div class="pixel-border retro-shadow bg-[#fff7db] p-6 rounded-md flex flex-col md:flex-row gap-6">
+  <!-- TOP CARD: PHOTO + BIO + LINKS -->
+  <div class="pixel-border retro-shadow bg-[#fff7db] p-6 rounded-md flex flex-col md:flex-row gap-6 dev-card">
 
     <!-- PHOTO -->
-    <div class="pixel-border p-2 bg-[#fffbea]" style="width: 160px; min-width: 160px;height: fit-content;">
+    <div class="pixel-border p-2 bg-[#fffbea] dev-photo-wrapper"
+         style="width: 160px; min-width: 160px; height: fit-content;">
       <img src="/static/media/vishnu.jpg"
            alt="Vishnu Ajith"
            class="w-full h-auto rounded-sm"
@@ -23,22 +33,26 @@
 
     <!-- BIO TEXT -->
     <div class="flex-1">
-      <h2 class="text-[20px] font-bold mb-1">Vishnu Ajith</h2>
-      <p class="text-[13px] mb-3">Founder & Research Lead — Quardian</p>
+      <h2 class="text-[22px] font-bold mb-1">Vishnu Ajith</h2>
+      <p class="text-[13px] mb-3 font-medium">Founder &amp; Research Lead — Quardian</p>
 
-      <p class="text-[13px] leading-relaxed">
-        Builds quantum-safe infrastructure, distributed systems, and modern developer tooling.
-        Creator of Quardian, a platform for PQC, secure automation, and cloud-native cryptographic systems.
-        Developer of PQC Arcade — a retro-styled toolkit for Kyber, Dilithium, and more.
+      <p class="text-[13px] leading-relaxed mb-2">
+        I spend my days upgrading the internet’s armour, building quantum-safe
+        infrastructure, distributed systems, and developer tooling that doesn’t
+        fight you back. As the founder of <strong>Quardian</strong>, I’m on a simple
+        mission: turn PQC and secure automation from “complex standards”
+        into something engineers can ship before their coffee gets cold.
       </p>
 
-      <p class="mt-3 text-[12px] text-gray-700 leading-relaxed">
-        Focus: PQC algorithms, QAOA/VQC integration, cloud automation, secure CI/CD orchestration,
-        distributed systems design, and quantum-era readiness.
+      <p class="mt-2 text-[12px] text-gray-700 leading-relaxed">
+        Right now I’m deep into ML-KEM / ML-DSA (Kyber, Dilithium), quantum-safe
+        DevOps pipelines, and distributed architecture experiments. On the side,
+        I explore quantum-inspired optimisation (QAOA / VQC) to see how far we
+        can push intelligent systems before actual quantum hardware catches up.
       </p>
 
       <!-- SOCIAL LINKS -->
-      <div class="flex items-center gap-3 mt-4">
+      <div class="flex flex-wrap items-center gap-3 mt-4">
 
         <a href="https://github.com/Vishnu2707"
            target="_blank"
@@ -52,123 +66,255 @@
           LinkedIn Profile
         </a>
 
+        <span class="text-[10px] text-gray-700 mt-1">
+          Location: London, UK · Domain: PQC / Quantum-Safe Systems / DevSecOps
+        </span>
       </div>
     </div>
   </div>
 
+  <!-- TERMINAL + ASCII AVATAR -->
+  <section class="mt-10 grid md:grid-cols-[1.1fr,1fr] gap-6">
 
+    <!-- Terminal -->
+    <div class="pixel-border bg-black text-[#33ff33] p-6 rounded-md font-mono text-[12px] leading-relaxed dev-terminal">
+      <div class="mb-2 dev-terminal-line">> booting developer_terminal.sys...</div>
+      <div class="mb-2 dev-terminal-line">> loading cryptographic modules...</div>
+      <div class="mb-2 dev-terminal-line">> PQC_engine enabled</div>
+      <div class="mb-2 dev-terminal-line">> cloud_automation online</div>
+      <div class="mb-2 dev-terminal-line blinking-cursor">> access granted — profile unlocked</div>
 
-
-  <!-- STATS SECTION -->
-  <section class="mt-10 pixel-border bg-[#fffdf3] p-6 rounded-md">
-
-    <h3 class="crt-title mb-4 text-[var(--pqc-accent)]">Player Stats</h3>
-
-    <div class="grid md:grid-cols-3 gap-6 text-[13px]">
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>Specialization:</strong>  
-        <p>Post-Quantum Cryptography</p>
-      </div>
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>Sub-Skills:</strong>
-        <p>Lattice crypto, ML integrations, QAOA</p>
-      </div>
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>Languages:</strong>
-        <p>Python, Go, TypeScript, Vue, Django</p>
-      </div>
-
-    </div>
-  </section>
-
-
-
-
-  <!-- TERMINAL STYLE SECTION -->
-  <section class="mt-10 pixel-border bg-black text-[#33ff33] p-6 rounded-md font-mono text-[12px] leading-relaxed">
-
-    <div class="mb-2">> booting developer_terminal.sys...</div>
-    <div class="mb-2">> loading cryptographic modules...</div>
-    <div class="mb-2">> PQC_engine enabled</div>
-    <div class="mb-2">> cloud_automation online</div>
-    <div>> access granted — profile unlocked</div>
-
-    <pre class="mt-6 whitespace-pre-wrap">
+      <pre class="mt-6 whitespace-pre-wrap dev-terminal-block">
 name: Vishnu Ajith
 role: Founder @ Quardian
-focus: PQC, QKD, distributed systems
-research: Kyber, Dilithium, QAOA, VQC
+focus: PQC, hybrid crypto, distributed systems
+research: Kyber, Dilithium, PQC DevOps, QAOA, VQC
 location: London, UK
 active_projects:
-    - PQC Arcade
+    - PQC Arcade (code generator & api playground)
     - Quantum-Safe DevOps Pipeline
-    - Secure Distributed Systems
-    - ML + Quantum Optimization Toolkit
-    </pre>
-  </section>
-
-
-
-
-  <!-- ACHIEVEMENT BADGES -->
-  <section class="mt-10 pixel-border bg-[#fffdf3] p-6 rounded-md">
-
-    <h3 class="crt-title mb-4 text-[var(--pqc-accent)]">Achievements</h3>
-
-    <div class="grid md:grid-cols-3 gap-6 text-[13px]">
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>PQC Researcher</strong>
-        <p>Contributed to modern quantum-safe engineering.</p>
-      </div>
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>Indie Tool Builder</strong>
-        <p>Created PQC Arcade & Quardian tools.</p>
-      </div>
-
-      <div class="pixel-border bg-[#fffbea] p-4">
-        <strong>Educator</strong>
-        <p>Lectures in Cloud, Cybersecurity, and Software Engineering.</p>
-      </div>
-
+    - Secure Distributed Systems patterns
+    - Quantum-inspired optimisation for analytics
+      </pre>
     </div>
+
+    <!-- ASCII Avatar -->
+    <pre class="whitespace-pre text-center dev-avatar-anim">
+         ╔════════════════════════╗
+         ║   FOUNDER: VISHNU A.   ║
+         ╠════════════════════════╣
+         ║        (•_•)           ║
+         ║       <)   )╯          ║
+         ║        / \             ║
+         ║                        ║
+         ║  CLASS: Quantum-Safe   ║
+         ║         Engineer       ║
+         ║  LEVEL: 27.07          ║
+         ║  SKILLS:               ║
+         ║   • Kyber / Dilithium  ║
+         ║   • DevOps / CI/CD     ║
+         ║   • Distributed Sys    ║
+         ║   • QAOA + VQC         ║
+         ║                        ║
+         ╚════════════════════════╝
+    </pre>
+
+
   </section>
 
+  <!-- TEACHING + XP / ACHIEVEMENTS -->
+  <section class="mt-10 grid md:grid-cols-[1.3fr,1fr] gap-6">
 
+    <!-- Teaching -->
+    <div class="pixel-border bg-[#fffdf3] p-6 rounded-md dev-card-soft">
+      <h3 class="crt-title mb-3 text-[var(--pqc-accent)]">Teaching &amp; Academic Work</h3>
 
+      <p class="text-[12px] text-[var(--pqc-text-muted)] mb-3">
+        I teach and mentor the next generation of engineers — turning cloud, cyber, automation and DevOps concepts
+        into hands-on missions instead of textbook theory. Students get real tools, real deployments, and
+        real flavour of tech sprinkled in.
+      </p>
 
-  <!-- TIMELINE -->
-  <section class="mt-10 pixel-border bg-[#fff7db] p-6 rounded-md">
-    <h3 class="crt-title mb-4 text-[var(--pqc-accent)]">Career Timeline</h3>
+      <ul class="text-[12px] space-y-2">
+        <li><strong>Lecturer in Computing:</strong> modules on Cloud Computing, Cybersecurity, DevOps / Automation, and Software Engineering.</li>
+        <li><strong>Full-Stack &amp; APIs:</strong> practical labs using modern web stacks, REST APIs, monitoring, and deployment tooling.</li>
+        <li><strong>Security &amp; PQC:</strong> introduces students to post-quantum risk, hybrid crypto, and secure system design.</li>
+        <li><strong>Project Supervision:</strong> supports coursework and projects involving real cloud deployments and secure services.</li>
+      </ul>
+    </div>
 
-    <ul class="text-[13px] space-y-3">
-      <li><strong>2025 — Present:</strong> Founder of Quardian (Quantum-Safe Systems)</li>
-      <li><strong>2024 — Present:</strong> Lecturer in Computing (Cloud, Cyber, DevOps)</li>
-      <li><strong>2023 — 2024:</strong> PQC + DevSecOps Research & Industry Projects</li>
-    </ul>
+    <!-- RESEARCH INTERESTS -->
+    <div class="pixel-border bg-[#fff7db] p-6 rounded-md dev-card-soft">
+      <h3 class="crt-title mb-3 text-[var(--pqc-accent)]">Research Focus</h3>
+
+      <ul class="text-[12px] space-y-2">
+        <li><strong>Post-Quantum Cryptography:</strong> Kyber (ML-KEM), Dilithium (ML-DSA), hybrid designs.</li>
+        <li><strong>Quantum-Safe DevOps:</strong> pipelines that integrate PQC into build, deploy, and runtime checks.</li>
+        <li><strong>Secure Distributed Systems:</strong> lattice-based trust for APIs, microservices, and data streams.</li>
+        <li><strong>Quantum-Inspired Optimisation:</strong> QAOA / VQC for scheduling, routing, and analytics workflows.</li>
+        <li><strong>Developer Tooling:</strong> SDKs, dashboards, and learning tools that make crypto approachable.</li>
+      </ul>
+    </div>
+
   </section>
 
+  <!-- DYNAMIC GITHUB PROJECT CARDS (STARRED ONLY) -->
+  <section class="mt-10 pixel-border bg-[#fffdf3] p-6 rounded-md dev-card-soft">
+    <div class="flex items-center justify-between mb-3">
+      <h3 class="crt-title text-[var(--pqc-accent)]">Core Projects</h3>
+      <span class="text-[10px] text-[var(--pqc-text-muted)]">
+        Auto-fetched from <code>github.com/Vishnu2707</code>
+      </span>
+    </div>
 
+    <div id="gh-projects" class="grid md:grid-cols-2 gap-4 text-[12px]">
+      <div class="pixel-border bg-[#fffbea] p-3">
+        <p>Loading starred repositories…</p>
+      </div>
+    </div>
 
-
-  <!-- FUN RETRO SECTION -->
-  <section class="mt-10 pixel-border bg-[#fff2cc] p-6 rounded-md">
-
-    <h3 class="crt-title mb-4 text-[var(--pqc-accent)]">Side Quests</h3>
-
-    <ul class="text-[13px] space-y-2">
-      <li>Built PQC generators in Python, Go, Node.js</li>
-      <li>Designed developer-first quantum-safe SDK ideas</li>
-      <li>Actively building quantum-era cloud infrastructure</li>
-      <li>Experimenting with optimization (QAOA / VQC)</li>
-      <li>Created multiple student labs for cloud/cyber</li>
-    </ul>
+    <p id="gh-projects-error" class="text-[11px] text-red-700 mt-3 hidden">
+      Unable to load data from GitHub right now. Try refreshing, or visit GitHub directly.
+    </p>
   </section>
 
 </section>
+
+
+<!-- PAGE-SPECIFIC STYLES + SCRIPT -->
+<style>
+  /* Theme modes limited to this page */
+  #dev-page.dev-theme-dark {
+    color: #e5e7eb;
+  }
+  #dev-page.dev-theme-dark .dev-card {
+    background-color: #020617 !important; /* slate-950 */
+    color: #e5e7eb !important;
+  }
+  #dev-page.dev-theme-dark .dev-card-soft {
+    background-color: #0f172a !important; /* slate-900 */
+    color: #e5e7eb !important;
+  }
+  #dev-page.dev-theme-dark .pixel-border {
+    border-color: #000000;
+    box-shadow: 3px 3px 0 #000000;
+  }
+  #dev-page.dev-theme-dark .crt-title {
+    color: #f97316 !important;
+  }
+
+  /* Terminal feel */
+  .dev-terminal-line {
+    opacity: 0.85;
+  }
+  .blinking-cursor::after {
+    content: " _";
+    animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+  .dev-terminal-block {
+    background: #020617;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #22c55e;
+  }
+
+  /* ASCII avatar animation: subtle float */
+  .dev-avatar-anim {
+    animation: floatAvatar 3s ease-in-out infinite;
+  }
+  @keyframes floatAvatar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  /* Small tweaks for cards */
+  .dev-card, .dev-card-soft {
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+  .dev-card:hover, .dev-card-soft:hover {
+    transform: translateY(-1px);
+  }
+</style>
+
+<script>
+  // THEME TOGGLE (local to dev-page)
+  (function () {
+    const page = document.getElementById("dev-page");
+    const toggleBtn = document.getElementById("dev-theme-toggle");
+    if (!page || !toggleBtn) return;
+
+    toggleBtn.addEventListener("click", () => {
+      const dark = page.classList.toggle("dev-theme-dark");
+      if (dark) {
+        toggleBtn.textContent = "☀ Light mode";
+      } else {
+        toggleBtn.textContent = "☾ Dark mode";
+      }
+    });
+  })();
+
+  // DYNAMIC GITHUB STARRED PROJECTS
+  (function () {
+    const container = document.getElementById("gh-projects");
+    const errorEl = document.getElementById("gh-projects-error");
+    if (!container) return;
+
+    const GITHUB_USER = "Vishnu2707";
+    const url = `https://api.github.com/users/${GITHUB_USER}/starred?per_page=6&sort=updated`;
+
+    fetch(url)
+      .then((res) => {
+        if (!res.ok) throw new Error("GitHub API error");
+        return res.json();
+      })
+      .then((data) => {
+        if (!Array.isArray(data) || data.length === 0) {
+          container.innerHTML = `
+            <div class="pixel-border bg-[#fffbea] p-3">
+              <p>No starred repositories found, or stars are private.</p>
+              <p class="text-[11px] mt-1">
+                You can still visit GitHub directly to explore projects.
+              </p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = ""; // clear placeholder
+
+        data.forEach((repo) => {
+          const name = repo.full_name || repo.name;
+          const desc = repo.description || "No description provided.";
+          const lang = repo.language || "Mixed / Unknown";
+          const stars = repo.stargazers_count || 0;
+          const href = repo.html_url;
+
+          const card = document.createElement("div");
+          card.className = "pixel-border bg-[#fffbea] p-3 dev-card-soft";
+
+          card.innerHTML = `
+            <h4 class="font-semibold text-[13px] mb-1">${name}</h4>
+            <p class="text-[11px] mb-2">${desc}</p>
+            <div class="flex items-center justify-between text-[10px] text-gray-700">
+              <span>Language: ${lang}</span>
+              <span>★ ${stars}</span>
+            </div>
+            <a href="${href}" target="_blank"
+               class="inline-block mt-2 text-[11px] underline">
+              View on GitHub
+            </a>
+          `;
+
+          container.appendChild(card);
+        });
+      })
+      .catch(() => {
+        if (errorEl) errorEl.classList.remove("hidden");
+      });
+  })();
+</script>
 
 {% endblock %}

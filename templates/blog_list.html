@@ -3,67 +3,144 @@
 {% block content %}
 
 <section class="space-y-6 mt-2">
-  <header class="space-y-1">
     <h1 class="title-pixel text-[10px] text-[var(--pqc-accent-2)]">
-      DEV LOG · RESEARCH & UPDATES
+    DEV LAB • QUANTUM NOTES
     </h1>
     <h2 class="text-2xl md:text-3xl font-semibold">
-      Blog & Publications
+    Research Logs & Publications
     </h2>
     <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-3xl">
-      Use this space as your devlog and publication shelf: PQC experiments,
-      conference submissions, performance benchmarks, and migration stories.
-      Later we’ll plug this into the database or Markdown files.
+    A rolling log of experiments, papers, PQC integrations, and engineering stories
+    behind Quardian. Updated as new ideas ship.
     </p>
-  </header>
 
-  <div class="grid md:grid-cols-3 gap-6">
-    <article class="pixel-border rounded-md bg-[#fff2cc] p-4 space-y-2">
-      <p class="text-[10px] uppercase text-[var(--pqc-accent)]">
-        Post-Quantum Basics
-      </p>
-      <h3 class="font-semibold text-sm md:text-base">
-        Why Kyber & Dilithium are the “new cartridges” for secure systems
-      </h3>
-      <p class="text-[11px] text-[var(--pqc-text-muted)]">
-        A practical explainer for engineers who grew up with RSA and ECDSA but
-        now need to plug in post-quantum components.
-      </p>
-      <span class="text-[10px] text-[var(--pqc-text-muted)]">
-        Draft · To be written
-      </span>
-    </article>
+  <!-- ================================================ -->
+  <!--   PUBLICATIONS • PIXEL BOOK LAYOUT              -->
+  <!-- ================================================ -->
+  <h3 class="crt-title mt-6 mb-3 text-[var(--pqc-accent)]">Publications · Pixel Shelf</h3>
 
-    <article class="pixel-border rounded-md bg-[#fff2cc] p-4 space-y-2 opacity-80">
-      <p class="text-[10px] uppercase text-[var(--pqc-accent-2)]">
-        DevOps & Automation
-      </p>
-      <h3 class="font-semibold text-sm md:text-base">
-        Automating PQC migration inside CI/CD pipelines
-      </h3>
-      <p class="text-[11px] text-[var(--pqc-text-muted)]">
-        Notes on integrating scanners and code generators into your existing
-        DevSecOps flows.
-      </p>
-      <span class="text-[10px] text-[var(--pqc-text-muted)]">
-        Idea slot · Coming soon
-      </span>
-    </article>
+  <div class="pixel-border rounded-md bg-[#fffdf3] p-4 overflow-x-auto">
+    <div class="flex gap-4 min-w-full">
 
-    <article class="pixel-border rounded-md bg-[#fff2cc] p-4 space-y-2 opacity-70">
-      <p class="text-[10px] uppercase text-[var(--pqc-accent)]">
-        Research Notes
-      </p>
-      <h3 class="font-semibold text-sm md:text-base">
-        Performance snapshots of Kyber / Dilithium in distributed systems
-      </h3>
-      <p class="text-[11px] text-[var(--pqc-text-muted)]">
-        Use this for your own benchmarks and results from ongoing experiments.
-      </p>
-      <span class="text-[10px] text-[var(--pqc-text-muted)]">
-        Placeholder · Link to PDF / preprint later
-      </span>
-    </article>
+      <!-- Cartridge 1: MDPI IoT Paper -->
+      <article class="pixel-border bg-[#fff2cc] rounded-md p-4 flex flex-col justify-between"
+               style="min-width: 260px; max-width: 260px;">
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase text-[var(--pqc-accent)] tracking-widest">
+            Cartridge 01 · Journal
+          </p>
+          <h4 class="font-semibold text-sm">
+            IoT Security with AWS GuardDuty &amp; Docker Hardening
+          </h4>
+          <p class="text-[11px] text-[var(--pqc-text-muted)]">
+            Peer-reviewed work on securing IoT workloads using cloud monitoring,
+            container hardening, and practical AWS deployments.
+          </p>
+          <p class="text-[10px] text-gray-700">
+            Tag: <span class="font-mono">iot · cloud · security</span>
+          </p>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-[10px]">
+          <span class="font-mono bg-black text-[#fff7db] px-2 py-1 rounded-sm">
+            MDPI · 2024
+          </span>
+          <a href="https://www.mdpi.com/2624-831X/5/3/26"
+             target="_blank"
+             class="underline">
+            View →
+          </a>
+        </div>
+      </article>
+
+      <!-- Cartridge 2: Zenodo Preprint -->
+      <article class="pixel-border bg-[#e5f3ff] rounded-md p-4 flex flex-col justify-between"
+               style="min-width: 260px; max-width: 260px;">
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase text-[var(--pqc-accent-2)] tracking-widest">
+            Cartridge 02 · Preprint
+          </p>
+          <h4 class="font-semibold text-sm">
+            Automated &amp; Resilient Infrastructure with Ansible + Kubernetes
+          </h4>
+          <p class="text-[11px] text-[var(--pqc-text-muted)]">
+            Fault simulation, container orchestration, and infra automation —
+            a research-style walkthrough of real-world setups.
+          </p>
+          <p class="text-[10px] text-gray-700">
+            Tag: <span class="font-mono">devops · ansible · k8s</span>
+          </p>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-[10px]">
+          <span class="font-mono bg-black text-[#e5f3ff] px-2 py-1 rounded-sm">
+            Zenodo · 2024
+          </span>
+          <a href="https://zenodo.org/records/17502242"
+             target="_blank"
+             class="underline">
+            View →
+          </a>
+        </div>
+      </article>
+
+      <!-- Cartridge 3: PQC DevOps Draft -->
+      <article class="pixel-border bg-[#e2fced] rounded-md p-4 flex flex-col justify-between"
+               style="min-width: 260px; max-width: 260px;">
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase text-[var(--pqc-accent)] tracking-widest">
+            Cartridge 03 · Draft
+          </p>
+          <h4 class="font-semibold text-sm">
+            Post-Quantum Secure DevOps Pipeline (Falcon · Dilithium · Kyber)
+          </h4>
+          <p class="text-[11px] text-[var(--pqc-text-muted)]">
+            A deep-dive into PQC integration in CI/CD, TLS, and monitoring,
+            with benchmarks and architecture patterns.
+          </p>
+          <p class="text-[10px] text-gray-700">
+            Tag: <span class="font-mono">pqc · ci/cd · lattice</span>
+          </p>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-[10px]">
+          <span class="font-mono bg-black text-[#e2fced] px-2 py-1 rounded-sm">
+            Draft · 2025
+          </span>
+          <a href="/static/media/PQC-Draft.pdf"
+             target="_blank"
+             class="underline">
+            PDF →
+          </a>
+        </div>
+      </article>
+
+      <!-- Cartridge 4: Future PQC / QAOA Paper Slot -->
+      <article class="pixel-border bg-[#f3e8ff] rounded-md p-4 flex flex-col justify-between opacity-90"
+               style="min-width: 260px; max-width: 260px;">
+        <div class="space-y-2">
+          <p class="text-[10px] uppercase text-[var(--pqc-accent-2)] tracking-widest">
+            Cartridge 04 · Reserved
+          </p>
+          <h4 class="font-semibold text-sm">
+            Quantum-Safe Distributed Systems with QAOA / VQC
+          </h4>
+          <p class="text-[11px] text-[var(--pqc-text-muted)]">
+            Slot reserved for future work combining PQC, quantum-inspired optimisation,
+            and intelligent distributed analytics.
+          </p>
+          <p class="text-[10px] text-gray-700">
+            Tag: <span class="font-mono">qaoa · vqc · systems</span>
+          </p>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-[10px]">
+          <span class="font-mono bg-black text-[#f3e8ff] px-2 py-1 rounded-sm">
+            In progress
+          </span>
+          <span class="text-[10px] text-gray-700">
+            Coming soon
+          </span>
+        </div>
+      </article>
+
+    </div>
   </div>
-</section>
+
 {% endblock %}

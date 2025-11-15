@@ -48,6 +48,10 @@
     </h2>
 
     <ul class="space-y-1 leading-relaxed">
+      <li><a href="#quickstart" class="hover:text-[var(--pqc-accent)]">Quickstart</a></li>
+      <li><a href="#sdk" class="hover:text-[var(--pqc-accent)]">Download SDK</a></li>
+      <li><a href="#errors" class="hover:text-[var(--pqc-accent)]">Common Errors</a></li>
+      <li><a href="#security" class="hover:text-[var(--pqc-accent)]">Security Notes</a></li>
       <li><a href="#intro" class="hover:text-[var(--pqc-accent)]">What is PQC?</a></li>
       <li><a href="#why-classical-breaks" class="hover:text-[var(--pqc-accent)]">Why RSA &amp; ECC break</a></li>
       <li><a href="#threats" class="hover:text-[var(--pqc-accent)]">Quantum Threat Model</a></li>
@@ -58,25 +62,178 @@
       <li><a href="#migration" class="hover:text-[var(--pqc-accent)]">Migration blueprint</a></li>
       <li><a href="#hybrid" class="hover:text-[var(--pqc-accent)]">Hybrid crypto</a></li>
       <li><a href="#ci-cd" class="hover:text-[var(--pqc-accent)]">PQC in CI/CD</a></li>
-      <li><a href="#api-security" class="hover:text-[var(--pqc-accent)]">API security &amp; KEM</a></li>
-      <li><a href="#signing" class="hover:text-[var(--pqc-accent)]">Signing strategies</a></li>
-      <li><a href="#deployment" class="hover:text-[var(--pqc-accent)]">Deployment patterns</a></li>
-      <li><a href="#dos-donts" class="hover:text-[var(--pqc-accent)]">Do’s &amp; Don’ts</a></li>
+      <li><a href="#api-security" class="hover:text-[var(--pqc-accent)]">API security</a></li>
+      <li><a href="#signing" class="hover:text-[var(--pqc-accent)]">Signing</a></li>
+      <li><a href="#deployment" class="hover:text-[var(--pqc-accent)]">Deployment</a></li>
+      <li><a href="#dos-donts" class="hover:text-[var(--pqc-accent)]">Do’s & Don’ts</a></li>
       <li><a href="#diagrams" class="hover:text-[var(--pqc-accent)]">ASCII diagrams</a></li>
       <li><a href="#media" class="hover:text-[var(--pqc-accent)]">Learning media</a></li>
       <li><a href="#glossary" class="hover:text-[var(--pqc-accent)]">Glossary</a></li>
       <li><a href="#quardian" class="hover:text-[var(--pqc-accent)]">Quardian’s approach</a></li>
     </ul>
-
-    <hr class="border-black">
-
-    <p class="title-pixel text-[9px] text-[var(--pqc-accent)]">EXTRAS</p>
-    <ul class="space-y-1">
-      <li>Audio explainer</li>
-      <li>Video lessons</li>
-      <li>Notebook summaries</li>
-    </ul>
   </aside>
+
+
+  <!-- ------------------------------------------------------------------- -->
+  <!-- MAIN ARTICLE                                                        -->
+  <!-- ------------------------------------------------------------------- -->
+  <article class="pixel-border rounded-md bg-[#fffdf3] p-4 md:p-6 prose prose-sm md:prose-base max-w-none">
+
+    <!-- QUICKSTART -->
+        <h2 id="quickstart" class="crt-title mt-12 mb-3 tracking-widest">Quickstart — Use PQC Arcade in 60 seconds</h2>
+
+        <p class="text-[13px]">
+        PQC Arcade generates ready-to-run Python templates for Kyber (ML-KEM) and
+        Dilithium (ML-DSA). You can run everything with Python 3.9+.
+        </p>
+
+        <div class="pixel-border bg-[#fff7db] p-3 md:p-4 rounded-md mb-10">
+        <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">1. Install dependencies</h3>
+        <pre><code>pip install -r requirements.txt</code></pre>
+
+        <h3 class="title-pixel text-[10px] mt-4 mb-2 text-[var(--pqc-accent)]">2. Run your main file</h3>
+        <pre><code>python main.py</code></pre>
+
+        <h3 class="title-pixel text-[10px] mt-4 mb-2 text-[var(--pqc-accent)]">3. Run tests</h3>
+        <pre><code>pytest -q</code></pre>
+        </div>
+
+
+        <!-- MEDIA SECTION (MOVED HERE) -->
+        <h2 id="media" class="crt-title mt-12 mb-4 tracking-widest">Learning media</h2>
+
+        <p>
+        Recorded lessons to support PQC learning. Use these as lightweight intros
+        before diving into the templates and SDKs.
+        </p>
+
+        <!-- AUDIO PLAYER FIRST -->
+        <div class="pixel-border bg-[#fff7d0] p-4 rounded-md mb-10">
+        <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
+            PQC Audio Explainer
+        </h3>
+
+        <div class="border-4 border-black bg-[#e8e1ba] p-3 flex items-center gap-4">
+            <div class="animate-pulse text-[10px] font-bold hidden md:block">
+            NOW PLAYING
+            </div>
+
+            <audio controls class="w-full" style="border: 2px solid black;">
+            <source src="/static/media/pqc_audio.m4a" type="audio/mp4">
+            Your browser does not support the audio element.
+            </audio>
+        </div>
+        </div>
+
+
+        <!-- VIDEO PLAYER SECOND -->
+        <div class="pixel-border bg-[#fff7d0] p-4 mb-10 rounded-md">
+        <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
+            PQC Video Lesson
+        </h3>
+
+        <div class="border-4 border-black bg-[#1c1c1c] p-2 relative">
+            <div class="absolute top-1 left-2 text-[8px] text-green-400 tracking-wider hidden md:block">
+            PLAY ▶ 00:00:00
+            </div>
+
+            <video controls class="w-full rounded-sm" style="border: 2px solid black;">
+            <source src="/static/media/pqc_video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video>
+        </div>
+        </div>
+
+
+
+        <!-- DOWNLOAD SDK -->
+        <h2 id="sdk" class="crt-title mt-12 mb-3 tracking-widest">Download the Python SDK</h2>
+
+        <p>The SDK is auto-generated from the Generator page:</p>
+
+        <ul class="text-[13px] list-disc ml-4 mb-4">
+        <li><code>main.py</code></li>
+        <li><code>tests.py</code></li>
+        <li><code>README.md</code></li>
+        <li><code>requirements.txt</code></li>
+        </ul>
+
+        <a href="/download-zip/" class="pixel-button bg-[#6aa84f] hover:bg-[#4e7e3a] text-white px-4 py-2 rounded text-xs">
+        ⬇ Download SDK (ZIP)
+        </a>
+
+
+
+<!-- COMMON ERRORS -->
+<h2 id="errors" class="crt-title mt-12 mb-3 tracking-widest">Common Errors & Fixes</h2>
+
+<div class="pixel-border bg-[#fff5ce] p-4 rounded-md space-y-4">
+
+  <!-- Invalid JSON -->
+  <div>
+    <p class="font-semibold text-[13px]">Invalid JSON format</p>
+    <p class="text-[12px] text-gray-700 mb-1">
+      This happens when a comma, quote, or bracket is missing.
+    </p>
+    <pre class="bg-[#fffde6] p-3 rounded border border-black text-[11px] overflow-auto"><code>{
+  "algorithm": "kyber768",
+  "language": "python"
+  "use_case": "general"   // ❌ missing comma
+}</code></pre>
+  </div>
+
+  <!-- Unsupported algorithm -->
+  <div>
+    <p class="font-semibold text-[13px]">Unsupported algorithm</p>
+    <p class="text-[12px] text-gray-700">
+      Quardian currently supports: <strong>kyber512</strong>, <strong>kyber768</strong>, 
+      <strong>kyber1024</strong>, <strong>dilithium2</strong>, 
+      <strong>dilithium3</strong>, <strong>dilithium5</strong>.
+    </p>
+  </div>
+
+  <!-- Missing required fields -->
+  <div>
+    <p class="font-semibold text-[13px]">Missing required fields</p>
+    <p class="text-[12px] text-gray-700 mb-1">
+      All three fields are required: <code>algorithm</code>, <code>language</code>, <code>use_case</code>.
+    </p>
+    <pre class="bg-[#fffde6] p-3 rounded border border-black text-[11px] overflow-auto"><code>{
+  "algorithm": "kyber768"
+  // ❌ missing language and use_case
+}</code></pre>
+  </div>
+
+  <!-- Tests failing -->
+  <div>
+    <p class="font-semibold text-[13px]">Generated tests fail</p>
+    <p class="text-[12px] text-gray-700">
+      This usually happens if the generated core Kyber/Dilithium functions were modified.
+      Download a fresh SDK template to reset the project.
+    </p>
+  </div>
+
+</div>
+
+
+
+    <!-- SECURITY NOTES -->
+    <h2 id="security" class="crt-title mt-12 mb-3 tracking-widest">Security Notes</h2>
+
+    <div class="pixel-border bg-[#ffe5e5] p-4 rounded-md space-y-2">
+      <p class="text-[13px]">
+        <strong>PQC Arcade is a code generator — no encryption or signing happens on the server.</strong>
+      </p>
+
+      <ul class="list-disc ml-4 text-[13px] space-y-1">
+        <li>No private keys leave your machine.</li>
+        <li>No cryptographic operations are executed server-side.</li>
+        <li>No key material is logged or stored.</li>
+        <li>Output is local, safe, reproducible.</li>
+      </ul>
+    </div>
+    <br>
+    <br>
 
 
   <!-- ------------------------------------------------------------------- -->
@@ -428,51 +585,6 @@ master_secret = HKDF(ss_classical || ss_pqc)
 
 ... derive TLS keys and start encrypted application data ...
 </code></pre>
-
-
-    <!-- MEDIA SECTION -->
-    <h2 id="media" class="crt-title mt-12 mb-4 tracking-widest">Learning media</h2>
-
-    <p>
-      Recorded lessons to support PQC learning. Use these as lightweight intros
-      before diving into the templates and SDKs.
-    </p>
-
-    <!-- VIDEO PLAYER -->
-    <div class="pixel-border bg-[#fff7d0] p-4 mb-10 rounded-md">
-      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
-        PQC Video Lesson
-      </h3>
-
-      <div class="border-4 border-black bg-[#1c1c1c] p-2 relative">
-        <div class="absolute top-1 left-2 text-[8px] text-green-400 tracking-wider hidden md:block">
-          PLAY ▶ 00:00:00
-        </div>
-
-        <video controls class="w-full rounded-sm" style="border: 2px solid black;">
-          <source src="/static/media/pqc_video.mp4" type="video/mp4">
-          Your browser does not support the video tag.
-        </video>
-      </div>
-    </div>
-
-    <!-- AUDIO PLAYER -->
-    <div class="pixel-border bg-[#fff7d0] p-4 rounded-md">
-      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
-        PQC Audio Explainer
-      </h3>
-
-      <div class="border-4 border-black bg-[#e8e1ba] p-3 flex items-center gap-4">
-        <div class="animate-pulse text-[10px] font-bold hidden md:block">
-          NOW PLAYING
-        </div>
-
-        <audio controls class="w-full" style="border: 2px solid black;">
-          <source src="/static/media/pqc_audio.m4a" type="audio/mp4">
-          Your browser does not support the audio element.
-        </audio>
-      </div>
-    </div>
 
 
     <!-- GLOSSARY -->
