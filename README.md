@@ -171,17 +171,9 @@ Easy to diff and review.
 
 ## 7. Screenshots
 
-### Home
-
-<img src="./assets/Home.png" width="850">
-
-### Code Generator
-
-<img src="./assets/Generator.png" width="850">
-
 ### API Playground
 
-<img src="./assets/Playground.png" width="850">
+<img src="./assets/Api.png" width="850">
 
 ### Docs (Game Manual)
 
@@ -189,7 +181,7 @@ Easy to diff and review.
 
 ### Research Logs
 
-<img src="./assets/Research.png" width="850">
+<img src="./assets/Blog.png" width="850">
 
 ### Developer Terminal
 
