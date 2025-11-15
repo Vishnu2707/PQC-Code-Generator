@@ -1,2 +1,5 @@
 gunicorn
 whitenoise
+django
+pypqcrypto
+requests
