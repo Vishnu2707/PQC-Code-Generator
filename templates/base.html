@@ -113,6 +113,32 @@
           transparent 4px
         );
       }
+      /* --- GLOBAL RESPONSIVE FIXES (safe, non-visual) --- */
+
+/* Make all pixel-border blocks scroll on small screens */
+.pixel-border {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Prevent overflow from long inline code blocks */
+pre, code {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* Ensure images never overflow */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent grid from breaking on very small devices */
+.responsive-wrap {
+  width: 100%;
+  overflow-x: hidden;
+}
+
     </style>
   </head>
 
@@ -171,7 +197,7 @@
     <!-- FOOTER -->
     <!-- ---------------------------------------------------------------- -->
     <footer class="border-t-4 border-black bg-[#ffd6a5] mt-12">
-      <div class="max-w-6xl mx-auto px-4 py-4 text-[10px] md:text-xs flex flex-col md:flex-row justify-between">
+      <div class="max-w-6xl mx-auto px-4 py-4 text-[10px] md:text-xs flex flex-col md:flex-row justify-between gap-2">
 
         <span>© 2025 PQC Arcade — A Quardian Sub-Project</span>
 
