@@ -1,5 +1,6 @@
 gunicorn
 whitenoise
-django
-pypqcrypto
+django==4.2.11
+pqcrypto>=0.3.0
+cryptography>=42.0.0
 requests
