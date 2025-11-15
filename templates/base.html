@@ -148,7 +148,8 @@ img {
     <!-- NAVBAR -->
     <!-- ---------------------------------------------------------------- -->
     <nav class="border-b-4 border-black bg-[#ffe8d6] sticky top-0 z-40 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+
 
         <!-- Logo -->
         <a href="{% url 'home' %}" class="flex items-center gap-2">
@@ -188,7 +189,7 @@ img {
     <!-- ---------------------------------------------------------------- -->
     <!-- MAIN CONTENT -->
     <!-- ---------------------------------------------------------------- -->
-    <main class="max-w-6xl mx-auto px-4 py-8 md:py-12 flex-1 relative scanline">
+    <main class="max-w-full md:max-w-6xl mx-auto px-4 py-8 md:py-12 flex-1 relative scanline">
       {% block content %}{% endblock %}
     </main>
 
