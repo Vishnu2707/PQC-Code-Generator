@@ -1,0 +1,10 @@
+{
+  "name": "@quardian/pqc-sdk-node",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Node.js SDK for the Quardian PQC Code Generator API",
+  "main": "quardian.js",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  }
+}

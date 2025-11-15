@@ -2,6 +2,8 @@
 
 {% block content %}
 <section class="space-y-8 mt-2">
+
+  <!-- HEADER -->
   <header class="space-y-2">
     <h1 class="title-pixel text-xs text-[var(--pqc-accent-2)]">
       MODULE: PQC CODE GENERATOR
@@ -10,20 +12,29 @@
       Choose your algorithm. Press start. Get code.
     </h2>
     <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-3xl">
-      Configure a quantum-safe “build” just like customising a character in an
-      old-school RPG: pick Kyber or Dilithium, select your language, and we’ll
-      output production-ready snippets.
+      Configure a quantum-safe “build” like selecting a character in an old-school RPG.
+      Pick your algorithm, choose your language and use case, and PQC Arcade generates
+      production-ready Kyber or Dilithium templates — with tests and README included.
     </p>
   </header>
 
-  <div class="grid md:grid-cols-[260px,1fr] gap-6 items-start">
-    <!-- Left: controls -->
+  <!-- MAIN GRID: CONTROLS / PREVIEW / SUMMARY -->
+  <div class="grid gap-6 lg:grid-cols-[260px,minmax(0,1.4fr),260px] items-start">
+
+    <!-- ================================================================== -->
+    <!-- LEFT PANEL – CONTROLS                                             -->
+    <!-- ================================================================== -->
     <div class="pixel-border rounded-md bg-[#fff2cc] p-4 space-y-4">
+
+      <!-- Algorithm -->
       <div>
-        <label class="block text-xs mb-1 font-semibold">ALGORITHM</label>
+        <label class="block text-[11px] mb-1 font-semibold tracking-wide">
+          ALGORITHM
+        </label>
         <select
           name="algorithm"
-          class="w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
+          id="algorithm-select"
+          class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
           <option value="kyber512">Kyber-512 (KEM)</option>
           <option value="kyber768" selected>Kyber-768 (KEM)</option>
@@ -34,11 +45,15 @@
         </select>
       </div>
 
+      <!-- Language -->
       <div>
-        <label class="block text-xs mb-1 font-semibold">LANGUAGE</label>
+        <label class="block text-[11px] mb-1 font-semibold tracking-wide">
+          LANGUAGE
+        </label>
         <select
           name="language"
-          class="w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
+          id="language-select"
+          class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
           <option value="python" selected>Python</option>
           <option value="node">Node.js</option>
@@ -46,11 +61,15 @@
         </select>
       </div>
 
+      <!-- Use case -->
       <div>
-        <label class="block text-xs mb-1 font-semibold">USE CASE</label>
+        <label class="block text-[11px] mb-1 font-semibold tracking-wide">
+          USE CASE
+        </label>
         <select
           name="use_case"
-          class="w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
+          id="usecase-select"
+          class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
           <option value="general" selected>General</option>
           <option value="api_encryption">API encryption</option>
@@ -60,7 +79,8 @@
         </select>
       </div>
 
-      <div class="flex items-center gap-2">
+      <!-- Include Tests -->
+      <div class="flex items-center gap-2 mt-2">
         <input
           id="include-tests"
           type="checkbox"
@@ -73,38 +93,333 @@
         </label>
       </div>
 
-      <button
-        class="pixel-button bg-[var(--pqc-accent)] text-white text-xs md:text-sm px-4 py-2 rounded-sm w-full"
-      >
-        GENERATE CODE
-      </button>
+      <!-- ZIP DOWNLOAD -->
+      <form method="POST" action="{% url 'download_zip' %}" id="zip-form" class="mt-4 space-y-2">
+        {% csrf_token %}
+
+        <input type="hidden" name="language"  id="zip-language">
+        <input type="hidden" name="algorithm" id="zip-algorithm">
+        <input type="hidden" name="use_case"  id="zip-usecase">
+
+        <button
+          class="pixel-button bg-[#f38181] hover:bg-[#e26d6d] text-white px-4 py-2 rounded w-full text-xs md:text-sm"
+        >
+          ⬇ Download full ZIP (code + tests + README)
+        </button>
+
+        <p class="text-[10px] text-[var(--pqc-text-muted)]">
+          Uses the same settings as the live preview. Perfect for dropping
+          straight into a repo or CI pipeline.
+        </p>
+      </form>
+
     </div>
 
-    <!-- Right: output placeholder (HTMX target later) -->
-    <div class="pixel-border rounded-md bg-[#fff2cc]">
-      <div class="border-b-2 border-black flex text-[10px] md:text-xs">
-        <button class="px-4 py-2 border-r-2 border-black bg-[#ffd6a5]">
-          main.py
-        </button>
-        <button class="px-4 py-2 border-r-2 border-black bg-[#ffeedd]">
-          tests.py
-        </button>
-        <button class="px-4 py-2 border-r-2 border-black bg-[#ffeedd]">
-          README.md
-        </button>
-        <button class="px-4 py-2 bg-[#ffeedd]">
-          requirements.txt
-        </button>
+    <!-- ================================================================== -->
+    <!-- MIDDLE PANEL – PREVIEW / CONSOLE                                  -->
+    <!-- ================================================================== -->
+    <div class="pixel-border rounded-md bg-[#111827] text-[#e5e7eb] overflow-hidden">
+
+      <!-- Toolbar / status -->
+      <div class="flex items-center justify-between px-3 py-2 border-b-2 border-black bg-[#ffdab9]">
+        <div class="flex items-center gap-2">
+          <span class="w-3 h-3 rounded-sm bg-[#f87171] border border-black"></span>
+          <span class="w-3 h-3 rounded-sm bg-[#fbbf24] border border-black"></span>
+          <span class="w-3 h-3 rounded-sm bg-[#34d399] border border-black"></span>
+          <span class="ml-3 text-[10px] uppercase tracking-widest text-[var(--pqc-text-main)]">
+            PQC_CONSOLE • LIVE PREVIEW
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- Dark mode toggle -->
+          <button
+            id="preview-theme-toggle"
+            type="button"
+            class="pixel-button text-[9px] px-2 py-1 bg-[#111827] text-[#e5e7eb] rounded-sm hidden md:inline-flex"
+          >
+            ☾ Dark
+          </button>
+
+          <!-- Copy button -->
+          <button
+            id="copy-main-file"
+            type="button"
+            class="pixel-button text-[9px] px-2 py-1 bg-[var(--pqc-accent-2)] text-white rounded-sm"
+          >
+            ⧉ Copy main file
+          </button>
+        </div>
       </div>
-      <div class="p-4 bg-[#fffdf3] min-h-[220px]">
-        <p class="text-[11px] md:text-xs text-[var(--pqc-text-muted)] font-mono">
-          // Your generated PQC code will appear here.
-          <br />
-          // In the next step we’ll wire this panel to a Django + HTMX endpoint
-          that renders real Kyber / Dilithium snippets.
-        </p>
+
+      <!-- Status line -->
+      <div class="px-3 py-1 text-[10px] border-b border-black bg-[#111827] text-[#9ca3af]">
+        <span id="generator-status-text">idle ▌ waiting for build…</span>
+      </div>
+
+      <!-- HTMX target area -->
+      <div
+        id="code-output-inner"
+        class="bg-[#0b1120] text-[11px] md:text-xs font-mono min-h-[260px] p-3 md:p-4 code-preview-area transition-colors duration-150"
+        hx-post="{% url 'htmx_generate' %}"
+        hx-trigger="
+          change from:#algorithm-select,
+          change from:#language-select,
+          change from:#usecase-select,
+          change from:#include-tests
+        "
+        hx-target="#code-output-inner"
+        hx-swap="innerHTML"
+        hx-include="#algorithm-select, #language-select, #usecase-select, #include-tests"
+        hx-vals='{"csrfmiddlewaretoken": "{{ csrf_token }}"}'
+      >
+        <div class="text-[#9ca3af]">
+          // Select options on the left to generate PQC code.<br>
+          // Live previews for Kyber &amp; Dilithium templates will appear here.<br>
+          // Includes main file, tests, README and requirements.
+        </div>
       </div>
     </div>
+
+    <!-- ================================================================== -->
+    <!-- RIGHT PANEL – BUILD SUMMARY / HINTS                               -->
+    <!-- ================================================================== -->
+    <aside class="pixel-border rounded-md bg-[#fff2cc] p-4 text-[11px] md:text-xs space-y-3">
+      <p class="title-pixel text-[9px] text-[var(--pqc-accent-2)] tracking-widest">
+        BUILD SUMMARY
+      </p>
+
+      <div id="build-summary" class="space-y-1">
+        <p><span class="font-semibold">Algorithm:</span> <span data-summary="algo">Kyber-768</span></p>
+        <p><span class="font-semibold">Language:</span> <span data-summary="lang">Python</span></p>
+        <p><span class="font-semibold">Use case:</span> <span data-summary="usecase">General template</span></p>
+      </div>
+
+      <hr class="border-black my-2">
+
+      <div class="space-y-2">
+        <p class="title-pixel text-[9px] text-[var(--pqc-accent)]">WHAT YOU GET</p>
+        <ul class="list-disc ml-4 space-y-1">
+          <li>Main file with Kyber / Dilithium integration.</li>
+          <li>Optional test suite for quick sanity checks.</li>
+          <li>README with setup, security notes and usage.</li>
+          <li>requirements.txt for Python-based examples.</li>
+        </ul>
+      </div>
+
+      <div class="space-y-2 mt-3">
+        <p class="title-pixel text-[9px] text-[#7d5ba6]">TIP</p>
+        <p>
+          Use this page in “prototype first” mode:
+          generate code → paste into a small repo →
+          wire into your CI pipeline. When you’re happy,
+          tighten parameters and policies with your security team.
+        </p>
+      </div>
+    </aside>
+
   </div>
 </section>
+
+
+<!-- ===================================================================== -->
+<!-- STYLES FOR GENERATOR-SPECIFIC PIECES                                  -->
+<!-- ===================================================================== --><style>
+
+/* Target ONLY the tab strip inside the preview console */
+#code-output-inner .tab-strip {
+    background: #111827 !important;      /* dark navy */
+    border-bottom: 2px solid #000 !important;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* Default tab button styling */
+#code-output-inner .tab-button {
+    background: #1f2937 !important;      /* dark slate */
+    color: #e5e7eb !important;           /* bright text */
+    border-right: 2px solid #000 !important;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-family: 'Space Grotesk', sans-serif;
+    opacity: 1 !important;
+    white-space: nowrap;                 /* prevent clipping */
+}
+
+/* Hover effect */
+#code-output-inner .tab-button:hover {
+    background: #374151 !important;
+}
+
+/* Active tab */
+#code-output-inner .tab-active {
+    background: #4b5563 !important;      /* brighter slate */
+    color: #ffffff !important;
+    border-bottom: 2px solid #fff !important;
+    font-weight: 600;
+}
+
+</style>
+
+
+
+<!-- ===================================================================== -->
+<!-- PRISM.JS FOR SYNTAX HIGHLIGHTING                                      -->
+<!-- ===================================================================== -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/prismjs/themes/prism-tomorrow.css"
+/>
+<script src="https://unpkg.com/prismjs/prism.js"></script>
+<script src="https://unpkg.com/prismjs/components/prism-python.min.js"></script>
+<script src="https://unpkg.com/prismjs/components/prism-javascript.min.js"></script>
+<script src="https://unpkg.com/prismjs/components/prism-go.min.js"></script>
+
+
+<!-- ===================================================================== -->
+<!-- GENERATOR PAGE SCRIPT                                                 -->
+<!-- ===================================================================== -->
+<script>
+  // --- Keep ZIP form in sync with dropdowns -----------------------------
+  function syncZipValues() {
+    const lang = document.getElementById("language-select");
+    const algo = document.getElementById("algorithm-select");
+    const usec = document.getElementById("usecase-select");
+
+    if (!lang || !algo || !usec) return;
+
+    document.getElementById("zip-language").value  = lang.value;
+    document.getElementById("zip-algorithm").value = algo.value;
+    document.getElementById("zip-usecase").value   = usec.value;
+  }
+
+  document.addEventListener("change", syncZipValues);
+  document.addEventListener("DOMContentLoaded", function () {
+    syncZipValues();
+
+    const zipForm = document.getElementById("zip-form");
+    if (zipForm) {
+      zipForm.addEventListener("submit", syncZipValues);
+    }
+
+    // Build summary updater
+    const algoSel = document.getElementById("algorithm-select");
+    const langSel = document.getElementById("language-select");
+    const useSel  = document.getElementById("usecase-select");
+
+    function updateSummary() {
+      const algoMap = {
+        "kyber512":   "Kyber-512 (ML-KEM)",
+        "kyber768":   "Kyber-768 (ML-KEM)",
+        "kyber1024":  "Kyber-1024 (ML-KEM)",
+        "dilithium2": "Dilithium-2 (ML-DSA)",
+        "dilithium3": "Dilithium-3 (ML-DSA)",
+        "dilithium5": "Dilithium-5 (ML-DSA)"
+      };
+      const langMap = {
+        "python": "Python",
+        "node":   "Node.js",
+        "go":     "Go"
+      };
+      const useMap = {
+        "general":        "General template",
+        "api_encryption": "API-level encryption / KEM",
+        "tls_handshake":  "Hybrid TLS / VPN handshake",
+        "file_signing":   "File / artefact signing",
+        "key_exchange":   "Session key exchange"
+      };
+
+      const algoText = algoMap[algoSel.value] || algoSel.value;
+      const langText = langMap[langSel.value] || langSel.value;
+      const useText  = useMap[useSel.value] || useSel.value;
+
+      document.querySelector('[data-summary="algo"]').textContent    = algoText;
+      document.querySelector('[data-summary="lang"]').textContent    = langText;
+      document.querySelector('[data-summary="usecase"]').textContent = useText;
+    }
+
+    ["change", "input"].forEach(evt => {
+      algoSel.addEventListener(evt, updateSummary);
+      langSel.addEventListener(evt, updateSummary);
+      useSel.addEventListener(evt, updateSummary);
+    });
+    updateSummary();
+
+    // Dark-mode toggle for console preview
+    const themeToggle = document.getElementById("preview-theme-toggle");
+    const previewArea = document.getElementById("code-output-inner");
+    if (themeToggle && previewArea) {
+      themeToggle.addEventListener("click", function () {
+        previewArea.classList.toggle("dark-mode");
+        themeToggle.textContent = previewArea.classList.contains("dark-mode")
+          ? "☀ Light"
+          : "☾ Dark";
+      });
+    }
+
+    // Copy main file button (grabs first <pre> inside preview)
+    const copyBtn = document.getElementById("copy-main-file");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", async function () {
+        const container = document.getElementById("code-output-inner");
+        if (!container) return;
+
+        // Try to find "tab-main" first, then any <pre>
+        let pre =
+          container.querySelector("#tab-main") ||
+          container.querySelector("pre");
+
+        if (!pre) return;
+
+        const text = pre.innerText || pre.textContent || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "✓ Copied!";
+          setTimeout(() => (copyBtn.textContent = "⧉ Copy main file"), 1200);
+        } catch (err) {
+          console.error("Clipboard error:", err);
+          copyBtn.textContent = "⚠ Copy failed";
+          setTimeout(() => (copyBtn.textContent = "⧉ Copy main file"), 1500);
+        }
+      });
+    }
+  });
+
+  // --- HTMX status + Prism highlight ------------------------------------
+  document.body.addEventListener("htmx:beforeRequest", function (evt) {
+    if (evt.target.id === "code-output-inner") {
+      const status = document.getElementById("generator-status-text");
+      if (status) {
+        status.textContent = "building ▌ generating template…";
+      }
+    }
+  });
+
+  document.body.addEventListener("htmx:afterSwap", function (evt) {
+    if (evt.target.id === "code-output-inner") {
+      const status = document.getElementById("generator-status-text");
+      if (status) {
+        status.textContent = "ready ▌ preview updated.";
+      }
+
+      // Small fade-in animation
+      evt.target.classList.remove("fade-in");
+      void evt.target.offsetWidth; // force reflow
+      evt.target.classList.add("fade-in");
+
+      // Re-run Prism highlighting if available
+      if (window.Prism && typeof window.Prism.highlightAll === "function") {
+        window.Prism.highlightAll();
+      }
+    }
+  });
+
+  document.body.addEventListener("htmx:responseError", function () {
+    const status = document.getElementById("generator-status-text");
+    if (status) {
+      status.textContent = "error ▌ something went wrong while generating code.";
+    }
+  });
+</script>
+
 {% endblock %}

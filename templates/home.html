@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 
 {% block content %}
+
+<!-- HERO SECTION -->
 <section class="grid md:grid-cols-2 gap-10 items-start mt-4 md:mt-8">
 
   <!-- HERO LEFT -->
@@ -16,8 +18,8 @@
     </h2>
 
     <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-xl">
-      Spin up Kyber and Dilithium snippets for Python, Node.js, and Go as if
-      you're loading cartridges in a retro console.
+      Spin up Kyber and Dilithium templates for Python, Node.js, and Go —
+      as if you're loading cartridges into a retro cryptography console.
     </p>
 
     <div class="flex flex-wrap gap-4">
@@ -43,7 +45,7 @@
     </div>
   </div>
 
-  <!-- HERO RIGHT -->
+  <!-- HERO RIGHT (CODE PREVIEW) -->
   <div class="hidden md:block">
     <div class="pixel-border rounded-md bg-[var(--pqc-card)] p-4">
       <div class="flex items-center justify-between mb-2">
@@ -61,8 +63,6 @@
 from pqcrypto.kem.kyber768 import generate_keypair, encrypt, decrypt
 
 alice_pk, alice_sk = generate_keypair()
-bob_pk, bob_sk = generate_keypair()
-
 ciphertext, ss_bob = encrypt(alice_pk)
 ss_alice = decrypt(ciphertext, alice_sk)
 
@@ -74,47 +74,76 @@ print("🎮 quantum-safe session started!")
 </section>
 
 
+
 <!-- STATUS BAR -->
 <div class="pixel-border bg-[#fffdf3] text-[10px] p-2 mt-10 text-center">
   SYSTEM STATUS: ✓ PQC modules loaded · Version 1.0.0 · Kyber/Dilithium ready
 </div>
 
 
-<!-- FEATURE TILES -->
-<section class="mt-16 grid md:grid-cols-3 gap-6">
+</section>
+<!-- WINDOWS RETRO TERMINAL -->
+<section class="pixel-border rounded-md bg-[#ffe8d6] mt-16 p-0 overflow-hidden">
 
-  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
-    <h3 class="title-pixel text-[9px] text-[var(--pqc-accent-2)] mb-3">
-      CODE GENERATOR
-    </h3>
-    <p class="text-sm text-[var(--pqc-text-muted)]">
-      Generate production-ready Kyber & Dilithium code in Python, Node.js, and Go.
-    </p>
+  <!-- Terminal Title Bar -->
+  <div class="flex items-center justify-between px-3 py-2 bg-[#f7d9c3] border-b-2 border-black">
+
+    <!-- Title -->
+    <span class="title-pixel text-[10px] tracking-wider text-[var(--pqc-accent-2)]">
+      PQC_MAINFRAME — SECURE CONSOLE • T3 MODE
+    </span>
+
+    <!-- Window Controls -->
+    <div class="flex items-center gap-1">
+      <span class="w-3 h-3 bg-yellow-300 border border-black block"></span>
+      <span class="w-3 h-3 bg-green-400 border border-black block"></span>
+      <span class="w-3 h-3 bg-red-400 border border-black block"></span>
+    </div>
   </div>
 
-  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
-    <h3 class="title-pixel text-[9px] text-[var(--pqc-accent)] mb-3">
-      DOCUMENTATION
-    </h3>
-    <p class="text-sm text-[var(--pqc-text-muted)]">
-      Simple, friendly explanations of PQC algorithms with real examples.
-    </p>
-  </div>
+  <!-- Terminal Interior -->
+  <div class="relative p-5 bg-[#fffaf2]">
 
-  <div class="pixel-border rounded-md bg-[#fff2cc] p-4 hover:bg-[#ffe8a3] transition">
-    <h3 class="title-pixel text-[9px] text-[#7d5ba6] mb-3">
-      BLOG / DEVLOG
-    </h3>
-    <p class="text-sm text-[var(--pqc-text-muted)]">
-      Research notes, experiments, publications — all in retro devlog style.
-    </p>
-  </div>
+    <!-- Light CRT Scanline Overlay -->
+    <div class="absolute inset-0 pointer-events-none opacity-[0.06]"
+         style="background: repeating-linear-gradient(
+           to bottom,
+           rgba(0,0,0,0.15) 0px,
+           rgba(0,0,0,0.15) 1px,
+           transparent 2px,
+           transparent 4px
+         );">
+    </div>
 
+    <pre class="relative z-10 text-[13px] font-mono leading-relaxed text-[#333]">
+
+<span class="text-[var(--pqc-accent)]">> booting quardian.mainframe ... OK</span>
+<span class="text-[var(--pqc-accent-green)]">> loading secure modules ... SUCCESS</span>
+<span class="text-[#555]">> initializing kyber768:dilithium2 pipelines ... READY</span>
+<span class="text-[#555]">> enabling developer_t3_mode ... ACTIVE</span>
+<span class="text-[#555]">> unlocking business_value() ... COMPUTED</span>
+
+──────────────────────────────────────────────
+<strong>PQC Arcade — why engineers & companies rely on it</strong>
+──────────────────────────────────────────────
+
+<span class="text-[var(--pqc-accent-green)]">[engineers]</span>    ready-to-run templates, tests, examples  
+<span class="text-[var(--pqc-accent)]">[security]</span>     NIST-aligned, audit-ready, consistent crypto  
+<span class="text-[var(--pqc-accent-2)]">[ops]</span>          standardized integrations across languages  
+<span class="text-[#9b5de5]">[enterprise]</span>   SDK suite, hybrid crypto, API-first foundation  
+
+──────────────────────────────────────────────
+system integrity: PQC engine stable — safe for production.
+    </pre>
+
+    <!-- Cursor -->
+    <div class="absolute bottom-4 left-6 w-2 h-4 bg-[var(--pqc-accent)] animate-pulse"></div>
+
+  </div>
 </section>
 
-
 <!-- QUARDIAN STRIP -->
-<section class="pixel-border rounded-md bg-[#ffeada] p-6 mt-16 text-center">
+<section class="pixel-border rounded-md bg-[#ffeada] p-6 mt-20 text-center">
   <h3 class="title-pixel text-[10px] text-[var(--pqc-accent-2)] mb-4">
     POWERED BY QUARDIAN
   </h3>
@@ -123,8 +152,8 @@ print("🎮 quantum-safe session started!")
     <a href="https://vishnu2707.github.io/Quardian/"
        class="text-[var(--pqc-accent)] underline">
       Quardian — Quantum-Safe Systems & Secure Automation
-    </a>.  
-    Our mission is to make secure distributed systems quantum-resistant and simple for developers.
+    </a>.
+    Our mission: make secure distributed systems quantum-resistant and developer-friendly.
   </p>
 </section>
 

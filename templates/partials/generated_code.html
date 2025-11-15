@@ -1,0 +1,73 @@
+{% load static %}
+
+<div class="border-b-2 border-black flex text-[10px] md:text-xs">
+
+  <!-- MAIN FILE TAB -->
+  <button
+    onclick="showTab('main')"
+    class="tab-btn px-4 py-2 border-r-2 border-black bg-[#ffd6a5]"
+  >
+    {{ result.main_filename }}
+  </button>
+
+  <!-- TESTS TAB (only if exists) -->
+  {% if result.files.tests %}
+  <button
+    onclick="showTab('tests')"
+    class="tab-btn px-4 py-2 border-r-2 border-black bg-[#ffeedd]"
+  >
+    tests.py
+  </button>
+  {% endif %}
+
+  <!-- README TAB -->
+  <button
+    onclick="showTab('readme')"
+    class="tab-btn px-4 py-2 border-r-2 border-black bg-[#ffeedd]"
+  >
+    README.md
+  </button>
+
+  <!-- REQUIREMENTS TAB -->
+  <button
+    onclick="showTab('requirements')"
+    class="tab-btn px-4 py-2 bg-[#ffeedd]"
+  >
+    requirements.txt
+  </button>
+</div>
+
+
+<!-- MAIN CONTENT AREA -->
+<div class="p-4 bg-[#fffdf3] min-h-[220px] font-mono text-[11px] md:text-xs leading-relaxed">
+
+  <!-- MAIN FILE CONTENT -->
+  <pre id="tab-main" class="tab-content">{{ result.files.main|safe }}</pre>
+
+  <!-- TESTS CONTENT -->
+  {% if result.files.tests %}
+  <pre id="tab-tests" class="tab-content hidden">{{ result.files.tests|safe }}</pre>
+  {% endif %}
+
+  <!-- README CONTENT -->
+  <pre id="tab-readme" class="tab-content hidden">{{ result.files.readme|safe }}</pre>
+
+  <!-- REQUIREMENTS.TXT CONTENT -->
+  <pre id="tab-requirements" class="tab-content hidden">
+{{ result.files.requirements|safe }}
+  </pre>
+</div>
+
+
+<!-- TAB SWITCH SCRIPT -->
+<script>
+function showTab(name) {
+    document.querySelectorAll(".tab-content")
+        .forEach(el => el.classList.add("hidden"));
+
+    const active = document.getElementById("tab-" + name);
+    if (active) {
+        active.classList.remove("hidden");
+    }
+}
+</script>

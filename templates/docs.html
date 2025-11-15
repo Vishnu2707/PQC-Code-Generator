@@ -2,163 +2,447 @@
 
 {% block content %}
 
-<!-- WRAPPER WITH RESPONSIVE GRID -->
-<section class="grid grid-cols-1 md:grid-cols-[260px,1fr] gap-6 mt-4 px-4 md:px-0">
+<!-- --------------------------------------------------------------------- -->
+<!-- HERO HEADER: PQC ARCADE MANUAL v1.0                                  -->
+<!-- --------------------------------------------------------------------- -->
+<section class="pixel-border rounded-md bg-[#fff2cc] p-4 md:p-6 mb-8">
+  <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="space-y-2">
+      <p class="title-pixel text-[10px] text-[var(--pqc-accent-2)] tracking-widest">
+        PQC ARCADE • GAME MANUAL v1.0
+      </p>
+      <h1 class="text-2xl md:text-3xl font-semibold leading-snug">
+        Learn how to <span class="text-[var(--pqc-accent)]">upgrade</span> your
+        cryptography to <span class="text-[var(--pqc-accent-2)]">post-quantum</span>.
+      </h1>
+      <p class="text-xs md:text-sm text-[var(--pqc-text-muted)] max-w-2xl">
+        This manual walks you from “What is PQC?” to “How do I ship it in CI/CD?”
+        using Kyber, Dilithium and Falcon — in the same retro style as the
+        PQC Arcade code generator.
+      </p>
+    </div>
 
-  <!-- SIDEBAR (COLLAPSES ON MOBILE) -->
+    <!-- Little status card -->
+    <div class="pixel-border rounded-md bg-[#fffdf3] px-4 py-3 text-[10px] md:text-xs w-full md:w-60">
+      <div class="flex items-center justify-between mb-1">
+        <span class="title-pixel text-[8px] text-[var(--pqc-accent-2)]">MANUAL STATUS</span>
+        <span class="text-[8px] text-green-600">ONLINE ✔</span>
+      </div>
+      <p>Version: <span class="font-semibold">1.0.0</span></p>
+      <p>Algorithms: Kyber • Dilithium • Falcon</p>
+      <p>Audience: engineers • security • devops</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- --------------------------------------------------------------------- -->
+<!-- WRAPPER WITH RESPONSIVE GRID                                          -->
+<!-- --------------------------------------------------------------------- -->
+<section class="grid grid-cols-1 md:grid-cols-[260px,1fr] gap-6 md:gap-8">
+
+  <!-- SIDEBAR (NAV) -->
   <aside class="pixel-border rounded-md bg-[#fff2cc] p-4 text-[11px] md:text-xs space-y-4 md:sticky top-4 h-max">
-
     <h2 class="title-pixel text-[10px] text-[var(--pqc-accent-2)] mb-2">
       PQC MANUAL INDEX
     </h2>
 
     <ul class="space-y-1 leading-relaxed">
-      <li><a href="#intro">What is PQC?</a></li>
-      <li><a href="#threats">Quantum Threat Model</a></li>
-      <li><a href="#kyber">Kyber (KEM)</a></li>
-      <li><a href="#dilithium">Dilithium (Signatures)</a></li>
-      <li><a href="#migration">Migration Strategy</a></li>
-      <li><a href="#hybrid">Hybrid Schemes</a></li>
-      <li><a href="#media">Learning Media</a></li>
-      <li><a href="#quardian">Quardian Approach</a></li>
+      <li><a href="#intro" class="hover:text-[var(--pqc-accent)]">What is PQC?</a></li>
+      <li><a href="#why-classical-breaks" class="hover:text-[var(--pqc-accent)]">Why RSA &amp; ECC break</a></li>
+      <li><a href="#threats" class="hover:text-[var(--pqc-accent)]">Quantum Threat Model</a></li>
+      <li><a href="#kyber" class="hover:text-[var(--pqc-accent)]">Kyber (ML-KEM)</a></li>
+      <li><a href="#dilithium" class="hover:text-[var(--pqc-accent)]">Dilithium (ML-DSA)</a></li>
+      <li><a href="#falcon" class="hover:text-[var(--pqc-accent)]">Falcon (signatures)</a></li>
+      <li><a href="#usecases" class="hover:text-[var(--pqc-accent)]">Core use cases</a></li>
+      <li><a href="#migration" class="hover:text-[var(--pqc-accent)]">Migration blueprint</a></li>
+      <li><a href="#hybrid" class="hover:text-[var(--pqc-accent)]">Hybrid crypto</a></li>
+      <li><a href="#ci-cd" class="hover:text-[var(--pqc-accent)]">PQC in CI/CD</a></li>
+      <li><a href="#api-security" class="hover:text-[var(--pqc-accent)]">API security &amp; KEM</a></li>
+      <li><a href="#signing" class="hover:text-[var(--pqc-accent)]">Signing strategies</a></li>
+      <li><a href="#deployment" class="hover:text-[var(--pqc-accent)]">Deployment patterns</a></li>
+      <li><a href="#dos-donts" class="hover:text-[var(--pqc-accent)]">Do’s &amp; Don’ts</a></li>
+      <li><a href="#diagrams" class="hover:text-[var(--pqc-accent)]">ASCII diagrams</a></li>
+      <li><a href="#media" class="hover:text-[var(--pqc-accent)]">Learning media</a></li>
+      <li><a href="#glossary" class="hover:text-[var(--pqc-accent)]">Glossary</a></li>
+      <li><a href="#quardian" class="hover:text-[var(--pqc-accent)]">Quardian’s approach</a></li>
     </ul>
 
     <hr class="border-black">
 
     <p class="title-pixel text-[9px] text-[var(--pqc-accent)]">EXTRAS</p>
-
     <ul class="space-y-1">
-      <li>Audio Explainer</li>
-      <li>Video Lessons</li>
-      <li>Notebook Summaries</li>
+      <li>Audio explainer</li>
+      <li>Video lessons</li>
+      <li>Notebook summaries</li>
     </ul>
   </aside>
 
 
-
-
-
-  <!-- MAIN CONTENT (RESPONSIVE ARTICLE) -->
+  <!-- ------------------------------------------------------------------- -->
+  <!-- MAIN ARTICLE                                                        -->
+  <!-- ------------------------------------------------------------------- -->
   <article class="pixel-border rounded-md bg-[#fffdf3] p-4 md:p-6 prose prose-sm md:prose-base max-w-none">
 
     <!-- INTRO -->
-    <h1 id="intro" class="title-pixel text-[12px] mb-4 text-[var(--pqc-accent-2)] tracking-wider">
+    <h1 id="intro" class="title-pixel text-[12px] mb-4 text-[var(--pqc-accent-2)] tracking-widest">
       PQC ARCADE MANUAL — VERSION 1.0
     </h1>
 
     <p>
-      Post-Quantum Cryptography (PQC) refers to cryptographic algorithms designed to remain secure
-      against attackers equipped with large-scale quantum computers.
+      <strong>Post-Quantum Cryptography (PQC)</strong> is a family of algorithms designed to stay
+      secure even if attackers have powerful quantum computers. Instead of relying on factoring
+      or discrete logs (like RSA or ECC), PQC uses problems from lattices and error-correcting
+      codes that we do not know how to break efficiently with quantum algorithms.
     </p>
 
     <blockquote class="border-l-4 pl-4 border-black bg-[#fff5ce] py-2 text-[13px]">
-      PQC replaces fragile classical cryptography with quantum-resistant alternatives.
+      PQC does not require a quantum computer. You run it on normal servers —
+      it’s “quantum-safe”, not “quantum-powered”.
     </blockquote>
 
 
+    <!-- WHY CLASSICAL BREAKS -->
+    <h2 id="why-classical-breaks" class="crt-title mt-10 mb-2 tracking-widest">
+      Why RSA &amp; ECC fail in a quantum world
+    </h2>
 
+    <p>
+      Classical public-key crypto like <strong>RSA</strong> and <strong>ECC</strong> relies on math
+      problems that are hard for classical computers, but efficiently solvable
+      with a large quantum computer using <strong>Shor’s algorithm</strong>.
+    </p>
+
+    <ul>
+      <li><strong>RSA</strong> &mdash; based on factoring large integers.</li>
+      <li><strong>ECC</strong> &mdash; based on discrete logarithms on elliptic curves.</li>
+      <li><strong>Shor’s algorithm</strong> &mdash; breaks both in polynomial time on a fault-tolerant quantum computer.</li>
+    </ul>
+
+    <p>
+      Even if we don’t have such machines today, attackers can already perform
+      <strong>Harvest-Now, Decrypt-Later (HNDL)</strong>:
+    </p>
+
+    <ul>
+      <li>Record encrypted traffic today.</li>
+      <li>Store it cheaply in the cloud.</li>
+      <li>Decrypt when quantum machines become available.</li>
+    </ul>
 
 
     <!-- THREAT MODEL -->
-    <h2 id="threats" class="crt-title mt-8 mb-2 tracking-widest">Quantum Threat Model</h2>
+    <h2 id="threats" class="crt-title mt-10 mb-2 tracking-widest">Quantum Threat Model</h2>
 
     <p>
-      The Harvest-Now, Decrypt-Later (HNDL) threat assumes attackers store encrypted data today and decrypt it years later.
+      The quantum threat is mostly about <strong>long-lived secrets</strong> and
+      <strong>recorded data</strong>:
     </p>
 
     <ul>
-      <li>RSA & ECC broken by Shor’s algorithm</li>
-      <li>Long-lived data remains vulnerable</li>
-      <li>Cloud backups & archives are high-risk</li>
-      <li>TLS sessions recorded today may be decrypted in the future</li>
+      <li>TLS sessions protecting health, finance, or government data.</li>
+      <li>Backups and archives stored for 5–20 years.</li>
+      <li>Root keys for certificate authorities or identity systems.</li>
     </ul>
 
-
-
+    <p>
+      If an attacker can break the key exchange or signature years later,
+      everything recorded in the past becomes readable or forgeable.
+    </p>
 
 
     <!-- KYBER -->
-    <h2 id="kyber" class="crt-title mt-10 mb-2">Kyber — Quantum-Safe KEM</h2>
+    <h2 id="kyber" class="crt-title mt-10 mb-2">Kyber — ML-KEM for key exchange</h2>
 
     <p>
-      <strong>Use case:</strong> Key exchange, session derivation<br>
-      <strong>Category:</strong> Lattice-based (Module-LWE)
+      <strong>Kyber</strong> (standardized as <strong>ML-KEM</strong>) is a lattice-based
+      <strong>Key Encapsulation Mechanism (KEM)</strong>. Instead of doing a classical
+      Diffie-Hellman exchange, you:
     </p>
 
-    <h3 class="mt-4 mb-1">Why Kyber?</h3>
-    <ul>
-      <li>Fast keygen</li>
-      <li>Compact keys</li>
-      <li>Cloud-ready</li>
-      <li>NIST standardized</li>
-    </ul>
+    <ol>
+      <li>Generate a long-term PQC keypair.</li>
+      <li>Encapsulate a shared secret to a public key.</li>
+      <li>Decapsulate with the secret key to recover the same secret.</li>
+    </ol>
+
+    <p>
+      Kyber has different security levels: Kyber-512/768/1024. In NIST terms:
+      ML-KEM-512/768/1024.
+    </p>
 
     <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] md:text-[12px] leading-relaxed overflow-x-auto"><code>
 alice_pk, alice_sk = generate_keypair()
-ciphertext, ss_bob = encrypt(alice_pk)
-ss_alice = decrypt(ciphertext, alice_sk)
+ciphertext, ss_bob = encrypt(alice_pk)      # Bob → Alice
+ss_alice = decrypt(ciphertext, alice_sk)    # Alice decapsulates
 
-# ss_alice == ss_bob -> shared secret established
+assert ss_alice == ss_bob   # shared secret established
     </code></pre>
 
-
-
+    <p class="text-[12px] text-[var(--pqc-text-muted)]">
+      In PQC Arcade, Kyber is used for “key_exchange”, “api_encryption” and
+      “tls_handshake” templates across Python, Node.js and Go.
+    </p>
 
 
     <!-- DILITHIUM -->
-    <h2 id="dilithium" class="crt-title mt-10 mb-2">Dilithium — Quantum-Safe Signatures</h2>
+    <h2 id="dilithium" class="crt-title mt-10 mb-2">Dilithium — ML-DSA signatures</h2>
 
     <p>
-      <strong>Use case:</strong> Signatures, API auth, integrity<br>
-      <strong>Category:</strong> Module-LWE + Module-SIS
+      <strong>Dilithium</strong> (standardized as <strong>ML-DSA</strong>) provides
+      quantum-safe digital signatures. It replaces RSA/ECDSA in places where
+      we need authenticity and integrity:
     </p>
+
+    <ul>
+      <li>Code signing (containers, binaries, packages).</li>
+      <li>API authentication tokens.</li>
+      <li>Firmware updates for devices.</li>
+    </ul>
 
     <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] md:text-[12px] overflow-x-auto"><code>
 pk, sk = generate_keypair()
 signature = sign(message, sk)
-verify(signature, message, pk)
+
+ok = verify(signature, message, pk)
+assert ok
     </code></pre>
 
 
+    <!-- FALCON -->
+    <h2 id="falcon" class="crt-title mt-10 mb-2">Falcon — compact lattice signatures</h2>
 
-
-
-    <!-- MIGRATION -->
-    <h2 id="migration" class="crt-title mt-10 mb-2">Migration Strategy</h2>
-
-    <ol>
-      <li>Inventory cryptographic components</li>
-      <li>Prioritize long-lived secrets</li>
-      <li>Deploy hybrid crypto</li>
-      <li>Phase out vulnerable algorithms</li>
-    </ol>
-
-
-
-
-
-    <!-- HYBRID -->
-    <h2 id="hybrid" class="crt-title mt-10 mb-2">Hybrid Schemes</h2>
+    <p>
+      <strong>Falcon</strong> is another NIST-selected signature scheme. Compared to Dilithium:
+    </p>
 
     <ul>
-      <li>Kyber + ECDH</li>
-      <li>Dilithium + Ed25519</li>
+      <li>Smaller signatures (good for bandwidth-sensitive use-cases).</li>
+      <li>More complex implementation; often used where size really matters.</li>
+    </ul>
+
+    <p>
+      A typical deployment strategy is:
+    </p>
+
+    <ul>
+      <li>Use <strong>Dilithium</strong> for most software / infrastructure signing.</li>
+      <li>Use <strong>Falcon</strong> where packets must be extremely small.</li>
     </ul>
 
 
+    <!-- CORE USE CASES -->
+    <h2 id="usecases" class="crt-title mt-10 mb-2">Core PQC use cases in real systems</h2>
 
+    <ul>
+      <li><strong>TLS &amp; VPNs</strong> — hybrid key exchange (X25519 + Kyber).</li>
+      <li><strong>APIs</strong> — PQC-based mTLS, signed JWTs with ML-DSA/Falcon.</li>
+      <li><strong>DevOps</strong> — signed container images, artefacts, and manifests.</li>
+      <li><strong>IoT / Edge</strong> — firmware updates signed with Dilithium/Falcon.</li>
+      <li><strong>Data-at-rest</strong> — PQC key wrapping for long-term encryption keys.</li>
+    </ul>
+
+
+    <!-- MIGRATION BLUEPRINT -->
+    <h2 id="migration" class="crt-title mt-10 mb-2">Migration blueprint (practical steps)</h2>
+
+    <ol>
+      <li>
+        <strong>Discover</strong> — list where RSA/ECC appear:
+        TLS, SSH, VPNs, PKI, tokens, databases, backups.
+      </li>
+      <li>
+        <strong>Prioritise</strong> — tag long-lived data and high-impact systems
+        (health, finance, government, identity).
+      </li>
+      <li>
+        <strong>Pilot hybrid</strong> — enable X25519+Kyber in one environment,
+        and ECDSA+Dilithium signatures where possible.
+      </li>
+      <li>
+        <strong>Roll out patterns</strong> — standardise libraries, templates,
+        and CI jobs so teams all use the same approach.
+      </li>
+      <li>
+        <strong>Phase out legacy-only</strong> — deprecate pure RSA/ECC in front-door channels.
+      </li>
+    </ol>
+
+    <p class="text-[12px] text-[var(--pqc-text-muted)]">
+      PQC Arcade helps by giving teams the same starting templates for each
+      algorithm, language and use case.
+    </p>
+
+
+    <!-- HYBRID -->
+    <h2 id="hybrid" class="crt-title mt-10 mb-2">Hybrid crypto — don’t rip, layer</h2>
+
+    <p>
+      Instead of switching everything to PQC overnight, many organisations use
+      <strong>hybrid</strong> constructions. Examples:
+    </p>
+
+    <ul>
+      <li><strong>Key exchange:</strong> X25519 + Kyber → combine both shared secrets into one.</li>
+      <li><strong>Signatures:</strong> ECDSA + Dilithium → send both signatures for a transition period.</li>
+    </ul>
+
+    <p>
+      This keeps security at least as strong as the best of the two schemes
+      and makes migration easier from a compliance perspective.
+    </p>
+
+
+    <!-- CI/CD -->
+    <h2 id="ci-cd" class="crt-title mt-10 mb-2">Integrating PQC into CI/CD</h2>
+
+    <p>
+      In a DevOps pipeline, PQC typically appears in three places:
+    </p>
+
+    <ol>
+      <li>
+        <strong>Build stage</strong> — sign artefacts (containers, packages, SBOMs)
+        with Dilithium/Falcon.
+      </li>
+      <li>
+        <strong>Deploy stage</strong> — verify signatures before deployment;
+        configure TLS with hybrid key exchange.
+      </li>
+      <li>
+        <strong>Runtime monitoring</strong> — ensure services still expose PQC/hybrid
+        ciphersuites and not legacy-only ones.
+      </li>
+    </ol>
+
+    <p>
+      PQC Arcade’s templates and SDKs can be called directly from CI scripts
+      to generate example integrations or bootstrap new microservices.
+    </p>
+
+
+    <!-- API SECURITY -->
+    <h2 id="api-security" class="crt-title mt-10 mb-2">API security &amp; KEM-based auth</h2>
+
+    <p>
+      For APIs, PQC shows up in two layers:
+    </p>
+
+    <ul>
+      <li><strong>Transport</strong> — mTLS with hybrid X25519+Kyber key exchange.</li>
+      <li><strong>Application</strong> — signed tokens or signed requests using Dilithium/Falcon.</li>
+    </ul>
+
+    <p>
+      KEMs like Kyber can also be used to derive per-client or per-session keys
+      for high-value APIs:
+    </p>
+
+    <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] md:text-[12px] overflow-x-auto"><code>
+# 1. Client fetches server PQC public key
+# 2. Client encapsulates shared secret with Kyber
+ciphertext, ss_client = encapsulate(server_pk)
+
+# 3. Server decapsulates and uses same shared secret
+ss_server = decapsulate(ciphertext, server_sk)
+
+assert ss_client == ss_server
+# use ss_* as input to HKDF → API encryption key
+    </code></pre>
+
+
+    <!-- SIGNING STRATEGIES -->
+    <h2 id="signing" class="crt-title mt-10 mb-2">Signing strategies (code, data, identities)</h2>
+
+    <p>
+      Common patterns:
+    </p>
+
+    <ul>
+      <li><strong>Code signing</strong> &mdash; CI signs container digests; clusters verify before running.</li>
+      <li><strong>Data signing</strong> &mdash; audit logs and analytics streams signed to prevent tampering.</li>
+      <li><strong>Identity</strong> &mdash; identity providers issue PQC-anchored tokens or certificates.</li>
+    </ul>
+
+
+    <!-- DEPLOYMENT PATTERNS -->
+    <h2 id="deployment" class="crt-title mt-10 mb-2">Deployment patterns</h2>
+
+    <ul>
+      <li><strong>Gateway-first</strong> — enable hybrid PQC at API gateways / load balancers.</li>
+      <li><strong>Service-by-service</strong> — migrate critical microservices first (payments, auth, keys).</li>
+      <li><strong>Environment-by-environment</strong> — dev → staging → prod with monitoring at each step.</li>
+    </ul>
+
+
+    <!-- DO'S AND DON'TS -->
+    <h2 id="dos-donts" class="crt-title mt-10 mb-2">Do’s &amp; Don’ts for engineers</h2>
+
+    <div class="grid md:grid-cols-2 gap-4 text-[13px]">
+      <div class="pixel-border bg-[#e9ffe5] p-3">
+        <h3 class="title-pixel text-[9px] text-green-700 mb-2">DO</h3>
+        <ul class="list-disc ml-4 space-y-1">
+          <li>Use well-maintained libraries; avoid “home-grown” PQC.</li>
+          <li>Prefer hybrid (classical + PQC) in public-facing protocols.</li>
+          <li>Automate checks in CI to avoid regressions.</li>
+          <li>Document which versions and parameters you use.</li>
+        </ul>
+      </div>
+      <div class="pixel-border bg-[#ffe5e5] p-3">
+        <h3 class="title-pixel text-[9px] text-red-700 mb-2">DON’T</h3>
+        <ul class="list-disc ml-4 space-y-1">
+          <li>Log private keys or shared secrets.</li>
+          <li>Mix experimental code into production without review.</li>
+          <li>Assume “PQC” means “any GitHub repo labelled quantum”.</li>
+          <li>Forget about performance and key size when picking schemes.</li>
+        </ul>
+      </div>
+    </div>
+
+
+    <!-- DIAGRAMS -->
+    <h2 id="diagrams" class="crt-title mt-12 mb-3 tracking-widest">ASCII diagrams</h2>
+
+    <p class="text-[13px]">
+      High-level view of a hybrid TLS handshake with Kyber:
+    </p>
+
+<pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] leading-relaxed overflow-x-auto"><code>
+Client                                     Server
+------                                     ------
+
+ClientHello  --------------------------&gt;  supported: X25519 + Kyber
+                       (classical + PQC suites advertised)
+
+                     &lt;------------------  ServerHello + Kyber public key
+
+# Classical ECDH key
+ECDH(X25519)  ------------------------->  shared_secret_classical
+
+# PQC KEM key
+Kyber.encaps(pk_server)  ------------->  ciphertext, ss_client
+Kyber.decaps(ciphertext, sk_server)  --  ss_server
+
+# Combine
+master_secret = HKDF(ss_classical || ss_pqc)
+
+... derive TLS keys and start encrypted application data ...
+</code></pre>
 
 
     <!-- MEDIA SECTION -->
-    <h2 id="media" class="crt-title mt-12 mb-4 tracking-widest">Learning Media</h2>
+    <h2 id="media" class="crt-title mt-12 mb-4 tracking-widest">Learning media</h2>
 
     <p>
-      Recorded lessons to support PQC learning.
+      Recorded lessons to support PQC learning. Use these as lightweight intros
+      before diving into the templates and SDKs.
     </p>
 
     <!-- VIDEO PLAYER -->
-    <div class="pixel-border retro-shadow bg-[#fff7d0] p-4 mb-10 rounded-md">
-      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">PQC Video Lesson</h3>
+    <div class="pixel-border bg-[#fff7d0] p-4 mb-10 rounded-md">
+      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
+        PQC Video Lesson
+      </h3>
 
       <div class="border-4 border-black bg-[#1c1c1c] p-2 relative">
         <div class="absolute top-1 left-2 text-[8px] text-green-400 tracking-wider hidden md:block">
@@ -167,13 +451,16 @@ verify(signature, message, pk)
 
         <video controls class="w-full rounded-sm" style="border: 2px solid black;">
           <source src="/static/media/pqc_video.mp4" type="video/mp4">
+          Your browser does not support the video tag.
         </video>
       </div>
     </div>
 
     <!-- AUDIO PLAYER -->
-    <div class="pixel-border retro-shadow bg-[#fff7d0] p-4 rounded-md">
-      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">PQC Audio Explainer</h3>
+    <div class="pixel-border bg-[#fff7d0] p-4 rounded-md">
+      <h3 class="title-pixel text-[10px] mb-2 text-[var(--pqc-accent)]">
+        PQC Audio Explainer
+      </h3>
 
       <div class="border-4 border-black bg-[#e8e1ba] p-3 flex items-center gap-4">
         <div class="animate-pulse text-[10px] font-bold hidden md:block">
@@ -182,31 +469,64 @@ verify(signature, message, pk)
 
         <audio controls class="w-full" style="border: 2px solid black;">
           <source src="/static/media/pqc_audio.m4a" type="audio/mp4">
+          Your browser does not support the audio element.
         </audio>
       </div>
     </div>
 
 
+    <!-- GLOSSARY -->
+    <h2 id="glossary" class="crt-title mt-12 mb-3">Glossary</h2>
 
+    <dl class="grid md:grid-cols-2 gap-4 text-[13px]">
+      <div>
+        <dt class="font-semibold">PQC</dt>
+        <dd>Post-Quantum Cryptography — algorithms designed to resist quantum attacks.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">KEM</dt>
+        <dd>Key Encapsulation Mechanism — a pattern for establishing shared secrets.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">ML-KEM</dt>
+        <dd>NIST name for the Kyber family of KEMs.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">ML-DSA</dt>
+        <dd>NIST name for the Dilithium family of signature schemes.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">Hybrid</dt>
+        <dd>Combining classical and PQC algorithms (for example X25519 + Kyber).</dd>
+      </div>
+      <div>
+        <dt class="font-semibold">HNDL</dt>
+        <dd>Harvest-Now, Decrypt-Later — storing encrypted data to break in the future.</dd>
+      </div>
+    </dl>
 
 
     <!-- QUARDIAN SECTION -->
-    <h2 id="quardian" class="crt-title mt-12 mb-3">Quardian’s Approach</h2>
+    <h2 id="quardian" class="crt-title mt-12 mb-3">Quardian’s approach</h2>
 
     <p>
-      Quardian focuses on quantum-safe infrastructure, cryptographic automation, and developer tooling.
+      Quardian focuses on <strong>quantum-safe infrastructure</strong>,
+      <strong>cryptographic automation</strong>, and <strong>developer tooling</strong>.
+      PQC Arcade is the “playable manual” on top of that foundation.
     </p>
 
     <ul>
-      <li>PQC DevOps automation</li>
-      <li>Lattice-based integrations</li>
-      <li>Secure distributed systems</li>
-      <li>Developer SDKs</li>
+      <li>PQC DevOps automation and monitoring.</li>
+      <li>Lattice-based integrations for APIs, data pipelines, and VPNs.</li>
+      <li>Secure distributed systems that are quantum-resistant by default.</li>
+      <li>Developer SDKs for Python, Node.js, and Go built around a clean API.</li>
     </ul>
 
-    <blockquote class="border-l-4 pl-4 border-black bg-[#fff5d6] py-2">
-      PQC Arcade is a Quardian sub-project for accessible PQC learning.
+    <blockquote class="border-l-4 pl-4 border-black bg-[#fff5d6] py-2 text-[13px]">
+      PQC Arcade is a Quardian sub-project designed to make PQC feel less like
+      a research paper, and more like a tool you can actually ship.
     </blockquote>
+
   </article>
 </section>
 
