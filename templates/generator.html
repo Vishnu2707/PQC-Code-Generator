@@ -56,8 +56,6 @@
           class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
           <option value="python" selected>Python</option>
-          <option value="node">Node.js</option>
-          <option value="go">Go</option>
         </select>
       </div>
 
@@ -317,9 +315,7 @@
         "dilithium5": "Dilithium-5 (ML-DSA)"
       };
       const langMap = {
-        "python": "Python",
-        "node":   "Node.js",
-        "go":     "Go"
+        "python": "Python"
       };
       const useMap = {
         "general":        "General template",
@@ -421,5 +417,110 @@
     }
   });
 </script>
+<style>
+
+/* Force readable code color (override Prism dark theme) */
+#code-output-inner code[class*="language-"],
+#code-output-inner pre[class*="language-"] {
+    color: #e2e8f0 !important;      /* bright grey-blue */
+    background: none !important;    /* no Prism background */
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+}
+
+/* Fix overflow and clipping */
+#code-output-inner pre {
+    white-space: pre-wrap !important;    /* allow wrapping */
+    word-break: break-word !important;
+    overflow-x: auto !important;          /* scroll horizontally if needed */
+    max-width: 100% !important;
+    padding: 12px 14px !important;
+    margin: 0 !important;
+    background: #0b1120 !important;       /* same background */
+    border-radius: 4px !important;
+}
+
+/* Improve tab content spacing */
+#code-output-inner .tab-content {
+    padding: 12px 14px !important;
+}
+
+/* Keep comment color readable */
+#code-output-inner .token.comment,
+#code-output-inner .token.prolog,
+#code-output-inner .token.doctype,
+#code-output-inner .token.cdata {
+    color: #94a3b8 !important; /* slate-300 */
+}
+
+/* Keywords and defs */
+#code-output-inner .token.keyword {
+    color: #ffcc66 !important;
+}
+
+/* Strings */
+#code-output-inner .token.string {
+    color: #a8ff60 !important;
+}
+
+/* Functions */
+#code-output-inner .token.function {
+    color: #79b8ff !important;
+}
+
+/* Variables / names */
+#code-output-inner .token.variable {
+    color: #ffdd88 !important;
+}
+/* DARK MODE TABS INSIDE PREVIEW */
+#code-output-inner .tab-strip {
+    background: #0b1120 !important;
+    border-bottom: 2px solid #000 !important;
+}
+
+/* DEFAULT INACTIVE TAB */
+#code-output-inner .tab-button {
+    background: #1e293b !important;   /* slate-800 */
+    color: #e2e8f0 !important;        /* slate-200 */
+    border-right: 2px solid #000 !important;
+    padding: 8px 12px !important;
+    font-size: 11px !important;
+    font-family: 'Space Grotesk', sans-serif !important;
+    opacity: 1 !important;
+}
+
+/* HOVER */
+#code-output-inner .tab-button:hover {
+    background: #334155 !important;   /* slate-700 */
+    color: #ffffff !important;
+}
+
+/* ACTIVE TAB */
+#code-output-inner .tab-active {
+    background: #475569 !important;   /* slate-600 */
+    color: #ffffff !important;
+    border-bottom: 2px solid #fff !important;
+    font-weight: 600 !important;
+}
+/* FORCE DARK ON ANY BUTTON INSIDE PREVIEW TABS */
+#code-output-inner button {
+    background: #1e293b !important;
+    color: #e2e8f0 !important;
+    border-right: 2px solid #000 !important;
+}
+
+#code-output-inner button:hover {
+    background: #334155 !important;
+}
+
+#code-output-inner .active,
+#code-output-inner .tab-active,
+#code-output-inner button.active {
+    background: #475569 !important;
+    color: #fff !important;
+}
+
+
+</style>
 
 {% endblock %}

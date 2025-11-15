@@ -21,9 +21,6 @@
       href="https://unpkg.com/flowbite@latest/dist/flowbite.min.css"
     />
 
-    <!-- Custom -->
-    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
-
     <style>
       :root {
         --pqc-bg: #fef9ec;
@@ -136,6 +133,7 @@
         <!-- Desktop Menu -->
         <div class="hidden md:flex items-center gap-6 text-xs font-medium">
           <a href="{% url 'generator' %}" class="nav-link hover:text-[var(--pqc-accent)]">Generator</a>
+          <a href="{% url 'api_playground' %}" class="nav-link hover:text-[var(--pqc-accent)]">API Playground</a>
           <a href="{% url 'docs' %}" class="nav-link hover:text-[var(--pqc-accent)]">Docs</a>
           <a href="{% url 'blog' %}" class="nav-link hover:text-[var(--pqc-accent)]">Blog</a>
           <a href="{% url 'developer' %}" class="nav-link hover:text-[var(--pqc-accent)]">Developer</a>
@@ -151,6 +149,7 @@
         <!-- Mobile -->
         <div class="md:hidden flex gap-2 items-center">
           <a href="{% url 'generator' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Generator</a>
+          <a href="{% url 'api_playground' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">API Playground</a>
           <a href="{% url 'docs' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Docs</a>
           <a href="{% url 'blog' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Blog</a>
           <a href="{% url 'developer' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Dev</a>
