@@ -116,22 +116,21 @@
       /* --- GLOBAL RESPONSIVE FIXES (safe, non-visual) --- */
 
 /* Make all pixel-border blocks scroll on small screens */
-.pixel-border {
-  max-width: 100%;
-  overflow-x: auto;
-}
-
-/* Prevent overflow from long inline code blocks */
 pre, code {
   overflow-x: auto;
   max-width: 100%;
 }
 
-/* Ensure images never overflow */
 img {
   max-width: 100%;
   height: auto;
 }
+
+.pixel-border {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 
 /* Prevent grid from breaking on very small devices */
 .responsive-wrap {
