@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-
+{% static 'media/PQC-Draft.pdf' as pqc_draft %}
 {% block content %}
 
 <section class="space-y-6 mt-2">
@@ -103,7 +103,7 @@
                     <span class="font-mono bg-black text-[#e2fced] px-2 py-1 rounded-sm">
                         Draft · 2025
                     </span>
-                    <a href="{% static 'media/PQC-Draft.pdf' %}" target="_blank">PDF →</a>
+                    <a href="{{pqc_draft}}" target="_blank">PDF →</a>
 
                 </div>
             </article>
