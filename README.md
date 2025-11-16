@@ -202,6 +202,18 @@ General advice:
 * Treat PQC as part of a *defence-in-depth* strategy
 * Review generated code for production deployments
 
+This project does **not** implement cryptographic primitives.
+All algorithms rely on the official, audited Kyber/Dilithium implementations from pqcrypto or third-party libraries.
+
+Generated templates are intended as **reference scaffolds**, not drop-in production cryptography.
+
+Users must:
+• perform their own security review  
+• validate configurations  
+• use audited PQC libraries  
+• understand the limits of the threat model  
+
+
 The goal is to help you start smart — not bypass good engineering practices.
 
 ---
