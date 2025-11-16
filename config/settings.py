@@ -132,7 +132,7 @@ STATIC_URL = "/static/"
 
 # Your development static files
 STATICFILES_DIRS = [
-    BASE_DIR / "media",
+    BASE_DIR / "static",
 ]
 
 # Where static files will be collected for production
