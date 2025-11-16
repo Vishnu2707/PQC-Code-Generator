@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
-{% static 'media/vishnu.jpg' as vishnu_path %}
+
 {% block content %}
 
 <section id="dev-page" class="max-w-5xl mx-auto mt-10 mb-16 px-4 dev-theme-light">
@@ -26,7 +26,7 @@
     <!-- PHOTO -->
     <div class="pixel-border p-2 bg-[#fffbea] dev-photo-wrapper"
          style="width: 160px; min-width: 160px; height: fit-content;">
-      <img src="{{ vishnu_path }}" class="w-full h-auto rounded-sm" alt="Vishnu Ajith">
+      <img src="{% static 'media/vishnu.jpg' %}" class="w-full h-auto rounded-sm" alt="Vishnu Ajith">
     </div>
 
     <!-- BIO TEXT -->
