@@ -1,6 +1,113 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+  <style>
+  /* 3D Tilt Effect */
+  .tilt-card {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.8);
+  }
+  .tilt-card:hover {
+    transform: rotate3d(1, 1, 0, 6deg) scale(1.01);
+    box-shadow: 6px 6px 0px rgba(0,0,0,0.7);
+  }
+
+  /* Breathing animation (very subtle) */
+  .breathing {
+    animation: breathing 5s ease-in-out infinite;
+  }
+  @keyframes breathing {
+    0%   { box-shadow: 4px 4px 0px rgba(0,0,0,0.8); }
+    50%  { box-shadow: 5px 5px 0px rgba(0,0,0,0.4); }
+    100% { box-shadow: 4px 4px 0px rgba(0,0,0,0.8); }
+  }
+
+  /* Cursor spotlight hover */
+  .hover-spotlight {
+    position: relative;
+    overflow: hidden;
+  }
+  .hover-spotlight::after {
+    content: "";
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.45), transparent 60%);
+    opacity: 0;
+    transition: width 0.3s ease, height 0.3s ease, opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .hover-spotlight:hover::after {
+    width: 260px;
+    height: 260px;
+    opacity: 1;
+  }
+
+  /* Pastel colour themes – automatically cycle for new cards */
+  .lab-grid > a:nth-child(5n+1) .lab-card {
+    background-color: #EFF8F3; /* greenish */
+  }
+  .lab-grid > a:nth-child(5n+1) .lab-label {
+    color: #15803d;
+  }
+
+  .lab-grid > a:nth-child(5n+2) .lab-card {
+    background-color: #EEF6FF; /* blueish */
+  }
+  .lab-grid > a:nth-child(5n+2) .lab-label {
+    color: #1d4ed8;
+  }
+
+  .lab-grid > a:nth-child(5n+3) .lab-card {
+    background-color: #F4EFFF; /* purple */
+  }
+  .lab-grid > a:nth-child(5n+3) .lab-label {
+    color: #7c3aed;
+  }
+
+  .lab-grid > a:nth-child(5n+4) .lab-card {
+    background-color: #FFF2E8; /* peach */
+  }
+  .lab-grid > a:nth-child(5n+4) .lab-label {
+    color: #ea580c;
+  }
+
+  .lab-grid > a:nth-child(5n+5) .lab-card {
+    background-color: #FFFBEA; /* yellow */
+  }
+  .lab-grid > a:nth-child(5n+5) .lab-label {
+    color: #d97706;
+  }
+</style>
+<style>
+#flashcard-container:hover {
+  transform: translateY(-3px);
+  box-shadow: 6px 6px 0 rgba(0,0,0,0.75);
+}
+
+#flashcard-container {
+  transition: 0.25s ease;
+}
+</style>
+
+
+<script>
+  // Move spotlight with cursor for all cards that have .hover-spotlight
+  document.addEventListener("mousemove", function (e) {
+    document.querySelectorAll(".hover-spotlight").forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty("--x", x + "px");
+      card.style.setProperty("--y", y + "px");
+    });
+  });
+</script>
+
   <head>
     <meta charset="utf-8" />
     <title>PQC Arcade — Quantum-Safe Code Generator</title>
@@ -162,6 +269,7 @@ img {
           <a href="{% url 'api_playground' %}" class="nav-link hover:text-[var(--pqc-accent)]">API Playground</a>
           <a href="{% url 'docs' %}" class="nav-link hover:text-[var(--pqc-accent)]">Docs</a>
           <a href="{% url 'blog' %}" class="nav-link hover:text-[var(--pqc-accent)]">Blog</a>
+          <a href="{% url 'labs_list' %}" class="nav-link hover:text-[var(--pqc-accent)]">Labs</a>
           <a href="{% url 'developer' %}" class="nav-link hover:text-[var(--pqc-accent)]">Developer</a>
         </div>
 
@@ -178,6 +286,7 @@ img {
           <a href="{% url 'api_playground' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">API Playground</a>
           <a href="{% url 'docs' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Docs</a>
           <a href="{% url 'blog' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Blog</a>
+          <a href="{% url 'labs_list' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Labs</a>
           <a href="{% url 'developer' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Dev</a>
         </div>
 

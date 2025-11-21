@@ -6,6 +6,53 @@ from .pqc_codegen import CodeGenConfig, generate_code
 from .utils_zip import make_zip_from_files
 import json
 
+LABS = [
+    {
+        "slug": "hybrid-tls-kyber-ecdhe",
+        "title": "PQC Lab 1 — Implement Hybrid TLS (Kyber + ECDHE)",
+        "duration": "30–60 minutes",
+        "difficulty": "Intermediate",
+        "tags": ["TLS", "Kyber", "Hybrid", "Docker"],
+        "summary": "Fix a broken TLS endpoint by enabling hybrid key exchange with Kyber + ECDHE.",
+        "asset_folder": "labs/lab1_hybrid_tls",
+    },
+    {
+        "slug": "pqc-signing-ci-cd",
+        "title": "PQC Lab 2 — PQC Signing in CI/CD",
+        "duration": "45–60 minutes",
+        "difficulty": "Intermediate",
+        "tags": ["CI/CD", "ML-DSA", "Signing"],
+        "summary": "Sign build artifacts using ML-DSA and deploy only signed images.",
+        "asset_folder": "labs/lab2_signing_cicd",
+    },
+    {
+        "slug": "pqc-blockchain-dilithium",
+        "title": "PQC Lab 3 — Blockchain / Distributed Systems PQC Demo",
+        "duration": "45–60 minutes",
+        "difficulty": "Advanced",
+        "tags": ["Blockchain", "Go", "Dilithium2"],
+        "summary": "Replace Ed25519 with Dilithium2 in a small Go-based blockchain demo.",
+        "asset_folder": "labs/lab3_blockchain_pqc",
+    },
+    {
+        "slug": "break-old-crypto-store-now-decrypt-later",
+        "title": "PQC Lab 4 — Break Old Crypto (Store-now-decrypt-later)",
+        "duration": "30–45 minutes",
+        "difficulty": "Beginner",
+        "tags": ["Risk", "RSA-2048", "SNDL"],
+        "summary": "Explore the store-now-decrypt-later threat model and quantify risk.",
+        "asset_folder": "labs/lab4_sndl",
+    },
+    {
+        "slug": "pqc-code-generator",
+        "title": "PQC Lab 5 — PQC Code Generator",
+        "duration": "30–45 minutes",
+        "difficulty": "Beginner",
+        "tags": ["Codegen", "Kyber", "Dilithium", "Falcon"],
+        "summary": "Use PQC Arcade to generate hybrid key exchange and signature code.",
+        "asset_folder": "labs/lab5_codegen",
+    },
+]
 
 # ------------------------------------------------------------
 # Basic page views
@@ -145,3 +192,14 @@ def api_generate_code(request):
 def api_playground_view(request):
     return render(request, "api_client.html")
 
+from django.http import Http404
+
+def labs_list_view(request):
+    return render(request, "labs_list.html", {"labs": LABS})
+
+
+def lab_detail_view(request, slug):
+    lab = next((l for l in LABS if l["slug"] == slug), None)
+    if not lab:
+        raise Http404("Lab not found")
+    return render(request, "lab_detail.html", {"lab": lab})

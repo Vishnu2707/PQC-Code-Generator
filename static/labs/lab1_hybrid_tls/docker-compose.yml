@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  tls-lab:
+    image: nginx:1.25-alpine
+    container_name: pqc-lab1-tls
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx/classic.conf:/etc/nginx/nginx.conf:ro   # <-- starts in 'broken' mode
+      - ./app:/usr/share/nginx/html:ro
+      - ./certs:/etc/nginx/certs:ro

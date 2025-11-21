@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="mt-6 px-2">
+  <h1 class="title-pixel text-sm text-[var(--pqc-accent-2)] mb-4">
+    PQC ARCADE · LABS
+  </h1>
+
+  <div class="lab-grid grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+
+    {% for lab in labs %}
+    <a href="{% url 'lab_detail' lab.slug %}" class="block group">
+
+      <div
+        class="lab-card rounded-xl border border-black/20 p-6 h-full
+               breathing tilt-card hover-spotlight transition-all duration-300">
+
+        <!-- Label -->
+        <p class="lab-label text-[11px] uppercase tracking-[0.18em] mb-3">
+          PQC LAB • MODULE
+        </p>
+
+        <!-- Title -->
+        <h2 class="text-xl font-semibold leading-snug mb-3">
+          {{ lab.title }}
+        </h2>
+
+        <!-- Summary -->
+        <p class="text-sm text-slate-700 mb-4">
+          {{ lab.summary }}
+        </p>
+
+        <!-- Tags -->
+        <div class="flex flex-wrap gap-2 mb-4">
+          {% for tag in lab.tags %}
+          <span class="text-[10px] px-2 py-[2px] rounded-md bg-black text-white">
+            {{ tag }}
+          </span>
+          {% endfor %}
+        </div>
+
+        <!-- Footer -->
+        <div class="flex justify-between items-center mt-auto pt-3">
+          <span class="bg-black text-white text-[11px] px-3 py-1 rounded-md">
+            {{ lab.duration }}
+          </span>
+          <span class="text-[12px] underline opacity-80 group-hover:opacity-100">
+            View →
+          </span>
+        </div>
+
+      </div>
+    </a>
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% endblock %}
