@@ -20,8 +20,19 @@ SECRET_KEY = os.environ.get(
 # DEBUG — disabled in production
 DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 
-# Allowed hosts (Render provides YOUR-SITE.onrender.com)
-ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+# # Allowed hosts (Render provides YOUR-SITE.onrender.com)
+# ALLOWED_HOSTS = os.environ.get("DJANGO_ALLOWED_HOSTS", "*").split(",")
+
+ALLOWED_HOSTS = [
+    # 1. The root domain
+    'pqcarcade.com',
+
+    # 2. The www subdomain
+    'www.pqcarcade.com',
+
+    # 3. The original Render subdomain (optional, but good for health checks)
+    'pqc-code-generator.onrender.com'
+]
 
 # CSRF for Render domains
 CSRF_TRUSTED_ORIGINS = [
