@@ -113,6 +113,14 @@
     <title>PQC Arcade — Quantum-Safe Code Generator</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'media/pqc-arcade-emblem.png' %}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'media/pqc-arcade-emblem.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'media/pqc-arcade-emblem.png' %}">
+    <link rel="shortcut icon" href="{% static 'media/pqc-arcade-emblem.png' %}">
+    <meta name="theme-color" content="#ffe8d6">
+
+
     <!-- Retro Pixel + Modern Sans -->
     <link
       href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
@@ -259,10 +267,24 @@ img {
   <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3">
 
     <!-- Logo -->
-    <a href="{% url 'home' %}" class="flex items-center gap-2">
+    <!-- <a href="{% url 'home' %}" class="flex items-center gap-2">
+
       <span class="w-7 h-7 bg-[var(--pqc-accent)] border-2 border-black"></span>
       <span class="title-pixel text-xs md:text-sm">PQC ARCADE</span>
-    </a>
+    </a> -->
+
+<a href="{% url 'home' %}" class="flex items-center gap-2">
+
+  {% load static %}
+  <img
+    src="{% static 'media/pqc-arcade-emblem.png' %}"
+    alt="PQC Arcade Emblem"
+    class="h-6 md:h-7 w-auto object-contain"
+  >
+
+  <span class="title-pixel text-xs md:text-sm">ARCADE</span>
+</a>
+
 
     <!-- DESKTOP MENU -->
     <div class="hidden md:flex items-center gap-6 text-xs font-medium">

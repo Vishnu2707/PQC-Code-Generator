@@ -31,7 +31,10 @@ ALLOWED_HOSTS = [
     'www.pqcarcade.com',
 
     # 3. The original Render subdomain (optional, but good for health checks)
-    'pqc-code-generator.onrender.com'
+    'pqc-code-generator.onrender.com',
+
+    '127.0.0.1',  # The specific IP address you are seeing in the browser
+    'localhost'
 ]
 
 # CSRF for Render domains
