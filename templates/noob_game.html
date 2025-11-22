@@ -1,0 +1,188 @@
+{% load static %}
+
+<!-- ================================
+     NOOB.EXE · PQC SNAKE · 3310 MODE
+     ================================ -->
+<div
+  id="noobGameOverlay"
+  class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm"
+>
+  <div
+    class="relative max-w-6xl mx-auto mt-6 bg-[#fdf5e6] border border-black rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden"
+    style="height: 80vh;"
+  >
+    <!-- Top Nokia-style strip -->
+    <div
+      class="absolute top-0 left-0 right-0 flex items-center justify-between bg-[#0d47a1] text-white text-[10px] font-mono uppercase tracking-[0.25em] px-4 py-2"
+    >
+      <span>noob.exe · pqc snake · 3310</span>
+      <button id="noobCloseBtn" class="hover:text-slate-200 transition">
+        [ close ]
+      </button>
+    </div>
+
+    <!-- Body (padding-top for strip) -->
+    <div class="flex flex-1 pt-8 flex-col md:flex-row">
+      <!-- GAME AREA -->
+      <div
+        class="flex-1 flex items-center justify-center px-4 pb-4 md:pb-6 md:pl-6"
+      >
+        <div
+          class="bg-[#b7b7b7] rounded-2xl px-4 py-4 shadow-[0_0_25px_rgba(0,0,0,0.35)] flex items-center justify-center w-full h-full max-h-[420px]"
+        >
+          <!-- LCD screen (auto-resizes on mobile via CSS width) -->
+          <canvas
+            id="noobGameCanvas"
+            width="540"
+            height="360"
+            class="border-[6px] border-[#2b2b2b] rounded-md shadow-inner w-full max-w-[540px] h-auto"
+            style="background:#dfe8c9;"
+          ></canvas>
+        </div>
+      </div>
+
+      <!-- SIDEBAR / ROADMAP -->
+      <aside
+        class="w-full md:w-80 lg:w-96 bg-[#fff7e3] border-t md:border-t-0 md:border-l border-black flex flex-col text-[11px] font-mono"
+      >
+        <div class="px-4 pt-4 pb-2 border-b border-black/40">
+          <!-- Thin Nokia blue header inside panel -->
+          <div
+            class="bg-[#0d47a1] text-white text-center py-1 text-[10px] uppercase tracking-[0.25em] rounded-sm mb-3"
+          >
+            pqc snake · roadmap
+          </div>
+
+          <p class="text-[10px] text-slate-800 leading-relaxed mb-3">
+            ↑ ↓ ← → move · <span class="font-bold">SPACE</span> start/pause.
+            Eat glowing nodes on the LCD grid to unlock each step of the PQC
+            journey.
+          </p>
+        </div>
+
+        <div class="px-4 py-3 flex-1 overflow-y-auto space-y-4">
+          <!-- Current concept -->
+          <section>
+            <h3 class="font-bold mb-1 text-slate-900">Current concept</h3>
+            <div
+              id="conceptTitle"
+              class="text-[12px] font-bold text-slate-900 mb-1 min-h-[1.2rem]"
+            >
+              —
+            </div>
+            <div
+              id="conceptDesc"
+              class="text-[10px] text-slate-900 leading-relaxed min-h-[5rem]"
+            >
+              Press SPACE to begin. Eat the first node to start your PQC
+              journey.
+            </div>
+          </section>
+
+          <!-- XP -->
+          <section>
+            <h3 class="font-bold mb-1 text-slate-900">XP Progress</h3>
+            <div class="w-full h-2 bg-black/10 rounded-full overflow-hidden">
+              <div
+                id="xpFill"
+                class="h-full bg-[#0d47a1]"
+                style="width:0%;"
+              ></div>
+            </div>
+            <p
+              id="xpLabel"
+              class="text-[10px] text-slate-800 mt-1"
+            >
+              0 / 0 unlocked
+            </p>
+          </section>
+
+          <!-- Info footer -->
+          <section class="border-t border-black/20 pt-2 text-[10px]">
+            <p class="text-slate-900">
+              Finish all nodes to complete the PQC roadmap: motivation →
+              classical crypto → quantum threat → Kyber → Dilithium → Falcon →
+              migration → PQC engineer.
+            </p>
+          </section>
+        </div>
+
+        <button
+          id="backToArcadeBtn"
+          class="mt-auto mx-4 mb-3 border border-black rounded-md bg-white hover:bg-black hover:text-white transition text-[11px] py-1 hidden"
+        >
+          ← Back to PQC Arcade
+        </button>
+      </aside>
+    </div>
+
+    <!-- POPUP CARD FOR INTERMEDIATE CONCEPTS -->
+    <div
+      id="conceptCard"
+      class="absolute inset-0 bg-black/70 hidden items-center justify-center"
+    >
+      <div
+        class="max-w-sm w-[85%] bg-[#fff7e3] p-4 rounded-xl border border-black shadow-[0_0_25px_rgba(0,0,0,0.6)] text-xs font-mono text-slate-900"
+      >
+        <div
+          class="text-[10px] uppercase tracking-[0.25em] text-slate-700 mb-2"
+        >
+          checkpoint unlocked
+        </div>
+        <div id="cardTitle" class="text-sm font-bold text-slate-900 mb-1"></div>
+        <div
+          id="cardBody"
+          class="text-[11px] text-slate-900 mb-3 leading-relaxed"
+        ></div>
+        <p class="text-[10px] text-slate-600">
+          Press ENTER or SPACE to continue playing.
+        </p>
+      </div>
+    </div>
+
+    <!-- FINAL ROADMAP COMPLETE POPUP -->
+    <div
+      id="finalCard"
+      class="absolute inset-0 bg-black/75 hidden items-center justify-center"
+    >
+      <div
+        class="max-w-sm w-[90%] bg-[#fff7e3] p-4 rounded-xl border border-black shadow-[0_0_30px_rgba(0,0,0,0.7)] text-xs font-mono text-slate-900"
+      >
+        <div
+          class="bg-[#0d47a1] text-white text-center py-1 text-[10px] uppercase tracking-[0.25em] rounded-sm mb-3"
+        >
+          roadmap complete
+        </div>
+        <div class="text-sm font-bold mb-2">
+          You mastered the PQC beginner roadmap!
+        </div>
+        <p class="text-[11px] leading-relaxed mb-3">
+          You’ve eaten every PQC node: motivation, classical cryptography,
+          quantum threat, Kyber, Dilithium, Falcon, migration strategy, and the
+          PQC engineer role.
+        </p>
+        <p class="text-[11px] leading-relaxed mb-4">
+          Next step: try the real PQC Arcade — generators, labs, and dashboards
+          that use these algorithms in actual systems.
+        </p>
+        <div class="flex gap-2 justify-end">
+          <button
+            id="finalPlayAgainBtn"
+            class="px-3 py-1 border border-black rounded-md bg-white hover:bg-black hover:text-white transition text-[11px]"
+          >
+            Play again
+          </button>
+          <button
+            id="finalBackBtn"
+            class="px-3 py-1 border border-black rounded-md bg-black text-white hover:bg-white hover:text-black transition text-[11px]"
+          >
+            ← Back to PQC Arcade
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Game script -->
+<script src="{% static 'js/noob_game.js' %}"></script>

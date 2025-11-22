@@ -248,47 +248,66 @@ img {
     </style>
   </head>
 
+  {% include 'noob_game.html' %}
+
   <body class="min-h-screen crt-grid flex flex-col relative">
 
     <!-- ---------------------------------------------------------------- -->
     <!-- NAVBAR -->
     <!-- ---------------------------------------------------------------- -->
     <nav class="border-b-4 border-black bg-[#ffe8d6] sticky top-0 z-40 backdrop-blur-md">
-      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+  <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+
+    <!-- Logo -->
+    <a href="{% url 'home' %}" class="flex items-center gap-2">
+      <span class="w-7 h-7 bg-[var(--pqc-accent)] border-2 border-black"></span>
+      <span class="title-pixel text-xs md:text-sm">PQC ARCADE</span>
+    </a>
+
+    <!-- DESKTOP MENU -->
+    <div class="hidden md:flex items-center gap-6 text-xs font-medium">
+      <a href="{% url 'generator' %}" class="nav-link">Generator</a>
+      <a href="{% url 'api_playground' %}" class="nav-link">API Playground</a>
+      <a href="{% url 'labs_list' %}" class="nav-link">Labs</a>
+      <a href="{% url 'docs' %}" class="nav-link">Docs</a>
+      <a href="{% url 'blog' %}" class="nav-link">Blog</a>
+      <a href="{% url 'developer' %}" class="nav-link">Developer</a>
+
+      <button id="noobModeBtn"
+        class="pixel-button bg-[var(--pqc-accent)] text-white text-xs md:text-sm px-3 py-1 rounded-sm">
+        noob.exe
+      </button>
+    </div>
+
+    <!-- MOBILE HEADER -->
+    <div class="md:hidden flex items-center gap-3">
+      <button id="mobileMenuToggle"
+        class="border-2 border-black bg-yellow-200 px-3 py-1 font-mono text-xs tracking-wider shadow-[3px_3px_0_#000]">
+        ▤ MENU
+      </button>
+
+      <button id="noobModeBtn"
+        class="pixel-button bg-[var(--pqc-accent)] text-white text-xs px-3 py-1 rounded-sm">
+        noob.exe
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU (must be OUTSIDE the nav) -->
+<div id="mobileMenu"
+  class="hidden md:hidden flex flex-col gap-2 bg-[#fff3cd] border-b-4 border-black px-4 py-4 shadow-[4px_4px_0_#000]">
+
+  <a href="{% url 'generator' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Generator</a>
+  <a href="{% url 'api_playground' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">API Playground</a>
+  <a href="{% url 'labs_list' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Labs</a>
+  <a href="{% url 'docs' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Docs</a>
+  <a href="{% url 'blog' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Blog</a>
+  <a href="{% url 'developer' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Developer</a>
+
+</div>
 
 
-        <!-- Logo -->
-        <a href="{% url 'home' %}" class="flex items-center gap-2">
-          <span class="w-7 h-7 bg-[var(--pqc-accent)] border-2 border-black"></span>
-          <span class="title-pixel text-xs md:text-sm">PQC ARCADE</span>
-        </a>
-
-        <!-- Desktop Menu -->
-        <div class="hidden md:flex items-center gap-6 text-xs font-medium">
-          <a href="{% url 'generator' %}" class="nav-link hover:text-[var(--pqc-accent)]">Generator</a>
-          <a href="{% url 'api_playground' %}" class="nav-link hover:text-[var(--pqc-accent)]">API Playground</a>
-          <a href="{% url 'docs' %}" class="nav-link hover:text-[var(--pqc-accent)]">Docs</a>
-          <a href="{% url 'blog' %}" class="nav-link hover:text-[var(--pqc-accent)]">Blog</a>
-          <a href="{% url 'labs_list' %}" class="nav-link hover:text-[var(--pqc-accent)]">Labs</a>
-          <a href="{% url 'developer' %}" class="nav-link hover:text-[var(--pqc-accent)]">Developer</a>
-        </div>
-
-        <!-- LOGIN CTA
-        <div class="hidden md:flex">
-          <button class="pixel-button login-btn bg-[var(--pqc-accent-2)] text-white text-xs px-4 py-2 rounded-sm">
-            LOGIN
-          </button>
-        </div> -->
-
-        <!-- Mobile -->
-        <div class="md:hidden flex gap-2 items-center">
-          <a href="{% url 'generator' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Generator</a>
-          <a href="{% url 'api_playground' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">API Playground</a>
-          <a href="{% url 'docs' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Docs</a>
-          <a href="{% url 'blog' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Blog</a>
-          <a href="{% url 'labs_list' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Labs</a>
-          <a href="{% url 'developer' %}" class="text-xs px-2 py-1 border-2 border-black bg-yellow-200">Dev</a>
-        </div>
 
       </div>
     </nav>
@@ -324,3 +343,11 @@ img {
 
   </body>
 </html>
+<script>
+  const toggle = document.getElementById("mobileMenuToggle");
+  const menu = document.getElementById("mobileMenu");
+
+  toggle.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+</script>
