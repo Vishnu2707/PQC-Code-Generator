@@ -20,3 +20,4 @@ venv/
 # Byte-compiled
 *.pyo
 *.pyd
+.render-liboqs/

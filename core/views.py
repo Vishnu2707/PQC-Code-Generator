@@ -4,7 +4,7 @@ from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
 from .pqc_codegen import ALGORITHM_LABELS, COMPATIBILITY, LANGUAGES, USE_CASES, CodeGenConfig, generate_code
 from .utils_zip import make_zip_from_files
-import json
+from .api import read_object
 
 LABS = [
     {
@@ -180,19 +180,16 @@ def api_generate_code(request):
     }
     """
 
-    try:
-        data = json.loads(request.body.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError):
-        return HttpResponseBadRequest("Invalid JSON")
-    if not isinstance(data, dict):
-        return HttpResponseBadRequest("Expected a JSON object")
+    data, error = read_object(request)
+    if error is not None:
+        return error
 
     algorithm = data.get("algorithm")
     language = data.get("language")
     use_case = data.get("use_case")
 
-    if not all([algorithm, language, use_case]):
-        return HttpResponseBadRequest("Missing algorithm/language/use_case")
+    if any(not isinstance(value, str) or not value for value in (algorithm, language, use_case)):
+        return HttpResponseBadRequest("Missing or invalid algorithm/language/use_case")
 
     cfg = CodeGenConfig(
         algorithm=algorithm,
@@ -215,9 +212,30 @@ def api_generate_code(request):
     })
 
 def api_playground_view(request):
-    return render(request, "api_client.html")
-
-from django.http import Http404
+    general = {"algorithm": "ml-kem-768", "language": "python", "use_case": "general"}
+    kem = {"algorithm": "ml-kem-768"}
+    signature = {"algorithm": "ml-dsa-44", "message": "PQC Arcade"}
+    return render(request, "api_client.html", {
+        "endpoints": [
+            {"method": "POST", "path": "/api/generate/", "body": general},
+            {"method": "GET", "path": "/api/algorithms/"},
+            {"method": "POST", "path": "/api/kem/demo", "body": kem},
+            {"method": "POST", "path": "/api/sign/demo", "body": signature},
+            {"method": "GET", "path": "/api/schema/"},
+        ],
+        "presets": [
+            {"label": "ML-KEM API encryption", "index": 0, "body": {**general, "use_case": "api_encryption"}},
+            {"label": "ML-DSA file signing", "index": 0, "body": {
+                **general, "algorithm": "ml-dsa-44", "use_case": "file_signing",
+            }},
+            {"label": "ML-KEM round trip", "index": 2, "body": kem},
+            {"label": "ML-DSA round trip", "index": 3, "body": signature},
+        ],
+        "extra_clients": [
+            {"label": "JavaScript", "id": "jsExample"},
+            {"label": "Go", "id": "goExample"},
+        ],
+    })
 
 def labs_list_view(request):
     return render(request, "labs_list.html", {"labs": LABS})

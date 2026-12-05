@@ -9,6 +9,7 @@ import os
 import socket
 import subprocess
 import time
+from pathlib import Path
 from tempfile import TemporaryDirectory
 
 GROUP = "X25519MLKEM768"
@@ -21,12 +22,17 @@ def round_trip():
             listener.bind(("127.0.0.1", 0))
             port = listener.getsockname()[1]
 
-        subprocess.run(
-            [OPENSSL, "req", "-x509", "-newkey", "rsa:2048", "-noenc",
+        Path(directory, "openssl.cnf").write_text(
+            "[req]\\ndistinguished_name = dn\\n[dn]\\n", encoding="ascii",
+        )
+        certificate = subprocess.run(
+            [OPENSSL, "req", "-config", "openssl.cnf", "-x509", "-newkey", "rsa:2048", "-noenc",
              "-keyout", "key.pem", "-out", "cert.pem", "-days", "1",
              "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost"],
-            cwd=directory, check=True, capture_output=True, timeout=10,
+            cwd=directory, capture_output=True, text=True, timeout=10,
         )
+        if certificate.returncode:
+            raise RuntimeError(certificate.stderr)
         server = subprocess.Popen(
             [OPENSSL, "s_server", "-accept", f"127.0.0.1:{port}", "-www",
              "-tls1_3", "-groups", GROUP, "-cert", "cert.pem", "-key", "key.pem"],

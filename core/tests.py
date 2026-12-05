@@ -2,8 +2,12 @@ import subprocess
 import sys
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from django.test import SimpleTestCase
+from django.test import SimpleTestCase, TestCase
+
+from .api import DEMO_LIMIT
+from .models import DemoBudget
 
 from .pqc_codegen import COMPATIBILITY, LEGACY_ALGORITHMS, CodeGenConfig, generate_code
 
@@ -46,3 +50,44 @@ class GeneratedPythonTests(SimpleTestCase):
                     timeout=15,
                 )
                 self.assertEqual(execution.returncode, 0, execution.stderr)
+
+
+class PlaygroundTests(TestCase):
+    def post(self, path, data):
+        return self.client.post(path, data, content_type="application/json")
+
+    def test_legacy_http_contract(self):
+        for legacy in LEGACY_ALGORITHMS:
+            response = self.post("/api/generate/", {
+                "algorithm": legacy, "language": "python", "use_case": "general",
+            })
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(response.json()["config"]["algorithm"], legacy)
+            self.assertIn("main.py", response.json()["files"])
+
+    def test_catalog_matches_schema_and_round_trips(self):
+        catalog = self.client.get("/api/algorithms/").json()
+        paths = self.client.get("/api/schema/").json()["paths"]
+        for kind, algorithms in catalog["demos"].items():
+            path = f"/api/{kind}/demo"
+            self.assertIn(path, paths)
+            for algorithm in algorithms:
+                with self.subTest(algorithm=algorithm):
+                    response = self.post(path, {"algorithm": algorithm})
+                    self.assertEqual(response.status_code, 200)
+                    result = response.json()
+                    self.assertIs(result["verified"], True)
+                    self.assertGreater(result["bytes"]["public_key"], 0)
+                    self.assertGreaterEqual(result["elapsed_ms"], 0)
+
+    def test_invalid_requests_and_worker_shared_quota(self):
+        path = "/api/kem/demo"
+        self.assertEqual(self.post(path, "[]").status_code, 400)
+        self.assertEqual(self.post(path, " " * 8193).status_code, 413)
+        self.assertEqual(self.post(path, {"algorithm": "ml-dsa-44"}).status_code, 400)
+        self.assertEqual(DemoBudget.objects.get(pk=1).used, 0)
+        DemoBudget.objects.filter(pk=1).update(window=10, used=DEMO_LIMIT)
+        with patch("core.api.time", return_value=601):
+            response = self.post(path, {"algorithm": "ml-kem-768"})
+        self.assertEqual(response.status_code, 429)
+        self.assertIn("Retry-After", response.headers)

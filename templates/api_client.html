@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block content %}
 
@@ -7,12 +8,12 @@
   <!-- TITLE -->
   <header class="space-y-1">
     <h1 class="title-pixel text-xs text-[var(--pqc-accent)]">
-      API PLAYGROUND • QUARDIAN PQC
+      API PLAYGROUND
     </h1>
-    <h2 class="text-2xl font-semibold">Test the Quardian Code Generator API</h2>
+    <h2 class="text-2xl font-semibold">Test the PQC Arcade API</h2>
     <p class="text-sm text-[var(--pqc-text-muted)] max-w-2xl">
-      Send JSON requests to the live backend. Preview responses instantly.
-      No API keys required. Perfect for beginners testing Kyber / Dilithium code generation.
+      Generate projects or run ephemeral ML-KEM (formerly Kyber) and ML-DSA demos.
+      The demos return byte counts, timing and verification results.
     </p>
   </header>
 
@@ -31,24 +32,14 @@
           ENDPOINT EXPLORER
         </p>
 
-        <p class="text-[11px] text-[var(--pqc-text-muted)]">
-          For now, everything talks to the Code Generator endpoint.
-          Extra PQC endpoints (KEM / signing) can be added later.
-        </p>
-
-        <div id="endpointList" class="mt-2 space-y-1">
-          <!-- Single real endpoint for now -->
-          <button
-            type="button"
-            data-endpoint="/api/generate/"
-            class="endpoint-btn w-full text-left px-3 py-2 rounded-sm border-2 border-black bg-[#ffe8a3] text-[11px] md:text-xs font-mono active-endpoint"
-          >
-            <span class="font-semibold text-green-700">POST</span>
-            <span class="ml-1">/api/generate/</span>
-            <div class="text-[10px] text-[var(--pqc-text-muted)]">
-              PQC Code Generator (Kyber / Dilithium → Python)
-            </div>
-          </button>
+        <div class="mt-2 space-y-1">
+          {% for endpoint in endpoints %}
+            <button type="button" data-index="{{ forloop.counter0 }}" aria-pressed="false"
+              class="endpoint-btn w-full text-left px-3 py-2 rounded-sm border-2 border-black bg-[#ffe8a3] text-[11px] md:text-xs font-mono">
+              <span class="font-semibold text-green-700">{{ endpoint.method }}</span>
+              <span>{{ endpoint.path }}</span>
+            </button>
+          {% endfor %}
         </div>
       </div>
 
@@ -57,31 +48,11 @@
         <p class="title-pixel text-[9px] text-[var(--pqc-accent)] tracking-widest">
           QUICK PRESETS
         </p>
-        <p class="text-[11px] text-[var(--pqc-text-muted)]">
-          One click to load common Kyber / Dilithium use-cases. All Python only.
-        </p>
-
         <div class="grid grid-cols-1 gap-2 mt-2">
-          <button type="button" class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]"
-                  data-preset="kyber-general">
-            Kyber-768 • general
-          </button>
-          <button type="button" class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]"
-                  data-preset="kyber-api">
-            Kyber-768 • API encryption
-          </button>
-          <button type="button" class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]"
-                  data-preset="kyber-tls">
-            Kyber-768 • TLS handshake
-          </button>
-          <button type="button" class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]"
-                  data-preset="dilithium-file">
-            Dilithium-2 • file_signing
-          </button>
-          <button type="button" class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]"
-                  data-preset="dilithium-api">
-            Dilithium-2 • API signing
-          </button>
+          {% for preset in presets %}
+            <button type="button" data-index="{{ forloop.counter0 }}"
+              class="pixel-button preset-btn bg-[#ffcb77] px-2 py-1 text-[11px]">{{ preset.label }}</button>
+          {% endfor %}
         </div>
       </div>
 
@@ -92,27 +63,23 @@
     <!-- ================================================================== -->
     <div class="pixel-border rounded-md bg-[#fff2cc] p-4 space-y-3">
       <div class="flex items-center justify-between">
-        <p class="font-mono text-xs">REQUEST BODY (JSON)</p>
-        <span id="jsonStatus" class="text-[10px] font-mono text-gray-600">
-          Idle – no validation yet
+        <label for="requestBody" class="font-mono text-xs">REQUEST BODY (JSON)</label>
+        <span id="jsonStatus" role="status" class="text-[10px] font-mono text-gray-600">
+
         </span>
       </div>
 
       <textarea id="requestBody"
         class="w-full h-72 p-3 font-mono text-xs border-2 border-black bg-white rounded-sm"
-        spellcheck="false">{
-  "algorithm": "kyber768",
-  "language": "python",
-  "use_case": "general"
-}</textarea>
+        spellcheck="false"></textarea>
 
       <button id="sendBtn"
         class="pixel-button bg-[#6aa84f] hover:bg-[#4e7e3a] text-white px-4 py-2 rounded w-full text-sm">
-        ▶ Send Request
+        Send request
       </button>
 
       <p class="text-[10px] text-[var(--pqc-text-muted)]">
-        Tip: edit the JSON and watch the cURL / Python examples on the right update automatically.
+        Edit the JSON to update the client examples.
       </p>
     </div>
 
@@ -131,12 +98,12 @@
               STATUS: idle
             </span>
             <span id="latencyBox" class="px-2 py-[2px] rounded-sm bg-gray-800 border border-gray-600">
-              LATENCY: —
+              LATENCY: idle
             </span>
           </div>
         </div>
 
-        <pre id="responseBox"
+        <pre id="responseBox" aria-live="polite"
           class="bg-[#0b1120] p-3 h-52 overflow-auto text-[11px] font-mono rounded-sm border border-gray-700">
 <!-- API response will appear here -->
         </pre>
@@ -153,7 +120,7 @@
             <span class="font-mono text-[10px]">cURL</span>
             <button id="copyCurl"
               class="pixel-button bg-[var(--pqc-accent-2)] text-white px-2 py-1 rounded text-[10px]">
-              ⧉ Copy curl
+              Copy curl
             </button>
           </div>
           <pre id="curlExample"
@@ -162,15 +129,26 @@
 
         <div class="space-y-2">
           <div class="flex items-center justify-between">
-            <span class="font-mono text-[10px]">Python (requests)</span>
+            <span class="font-mono text-[10px]">Python</span>
             <button id="copyPython"
               class="pixel-button bg-[#7d5ba6] text-white px-2 py-1 rounded text-[10px]">
-              ⧉ Copy Python
+              Copy Python
             </button>
           </div>
           <pre id="pythonExample"
             class="bg-[#fff7db] border-2 border-black rounded-sm p-2 overflow-auto text-[10px] font-mono"></pre>
         </div>
+        {% for client in extra_clients %}
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-[10px]">{{ client.label }}</span>
+              <button type="button" data-copy="{{ client.id }}"
+                class="pixel-button bg-[#7d5ba6] text-white px-2 py-1 rounded text-[10px]">Copy {{ client.label }}</button>
+            </div>
+            <pre id="{{ client.id }}"
+              class="bg-[#fff7db] border-2 border-black rounded-sm p-2 overflow-auto text-[10px] font-mono"></pre>
+          </div>
+        {% endfor %}
       </div>
 
     </div>
@@ -182,207 +160,9 @@
 <!-- ===================================================================== -->
 <!-- JAVASCRIPT                                                           -->
 <!-- ===================================================================== -->
-<script>
-(function () {
-  const requestBodyEl = document.getElementById("requestBody");
-  const sendBtn       = document.getElementById("sendBtn");
-  const responseBox   = document.getElementById("responseBox");
-  const jsonStatus    = document.getElementById("jsonStatus");
-  const httpStatus    = document.getElementById("httpStatus");
-  const latencyBox    = document.getElementById("latencyBox");
-  const curlExample   = document.getElementById("curlExample");
-  const pythonExample = document.getElementById("pythonExample");
-  const endpointBtns  = document.querySelectorAll(".endpoint-btn");
-  const presetBtns    = document.querySelectorAll(".preset-btn");
-
-  // Single real endpoint for now
-  let currentEndpoint = "/api/generate/";
-
-  // -----------------------------------------------------------------------
-  // Endpoint btn (if you add more later, this will still work)
-  // -----------------------------------------------------------------------
-  endpointBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      endpointBtns.forEach(b => b.classList.remove("active-endpoint"));
-      btn.classList.add("active-endpoint");
-      currentEndpoint = btn.getAttribute("data-endpoint") || "/api/generate/";
-      updateExamples();
-    });
-  });
-
-  // -----------------------------------------------------------------------
-  // Presets
-  // -----------------------------------------------------------------------
-  const presetPayloads = {
-    "kyber-general": `{
-  "algorithm": "kyber768",
-  "language": "python",
-  "use_case": "general"
-}`,
-    "kyber-api": `{
-  "algorithm": "kyber768",
-  "language": "python",
-  "use_case": "api_encryption"
-}`,
-    "kyber-tls": `{
-  "algorithm": "kyber768",
-  "language": "python",
-  "use_case": "tls_handshake"
-}`,
-    "dilithium-file": `{
-  "algorithm": "dilithium2",
-  "language": "python",
-  "use_case": "file_signing"
-}`,
-    "dilithium-api": `{
-  "algorithm": "dilithium2",
-  "language": "python",
-  "use_case": "api_encryption"
-}`
-  };
-
-  presetBtns.forEach(btn => {
-    btn.addEventListener("click", () => {
-      const key = btn.getAttribute("data-preset");
-      if (presetPayloads[key]) {
-        requestBodyEl.value = presetPayloads[key];
-        validateJSON();
-        updateExamples();
-      }
-    });
-  });
-
-  // -----------------------------------------------------------------------
-  // JSON validator
-  // -----------------------------------------------------------------------
-  function validateJSON() {
-    const text = requestBodyEl.value;
-    try {
-      JSON.parse(text);
-      jsonStatus.textContent = "Valid JSON ✓";
-      jsonStatus.style.color = "#15803d"; // green-700
-      requestBodyEl.classList.remove("border-red-500");
-      requestBodyEl.classList.add("border-black");
-      sendBtn.disabled = false;
-      return true;
-    } catch (err) {
-      jsonStatus.textContent = "Invalid JSON ✗ – " + err.message;
-      jsonStatus.style.color = "#b91c1c"; // red-700
-      requestBodyEl.classList.add("border-red-500");
-      sendBtn.disabled = true;
-      return false;
-    }
-  }
-
-  requestBodyEl.addEventListener("input", function () {
-    validateJSON();
-    updateExamples();
-  });
-
-  // -----------------------------------------------------------------------
-  // Dynamic examples (curl + Python)
-  // -----------------------------------------------------------------------
-  function updateExamples() {
-    const raw = requestBodyEl.value || "{}";
-    const baseUrl = window.location.origin || "http://127.0.0.1:8000";
-    const url = baseUrl + currentEndpoint.replace(/\/+$/, "/"); // normalize
-
-    // Compact JSON for curl body (single line)
-    const compact = raw.replace(/\s+/g, " ").trim();
-
-    curlExample.textContent =
-`curl -X POST "${url}" \\
-  -H "Content-Type: application/json" \\
-  -d '${compact}'`;
-
-    pythonExample.textContent =
-`import requests
-
-url = "${url}"
-payload = ${raw}
-
-resp = requests.post(url, json=payload)
-print("Status:", resp.status_code)
-try:
-    print(resp.json())
-except Exception:
-    print(resp.text)`;
-  }
-
-  // Initial examples + validation
-  validateJSON();
-  updateExamples();
-
-  // -----------------------------------------------------------------------
-  // Send request + measure latency + show status
-  // -----------------------------------------------------------------------
-  sendBtn.addEventListener("click", async () => {
-    if (!validateJSON()) {
-      return;
-    }
-
-    const bodyText = requestBodyEl.value;
-    responseBox.textContent = "Sending request…";
-    httpStatus.textContent  = "STATUS: sending…";
-    latencyBox.textContent  = "LATENCY: …";
-
-    const baseUrl = window.location.origin || "http://127.0.0.1:8000";
-    const url = baseUrl + currentEndpoint.replace(/\/+$/, "/");
-
-    let start = performance.now();
-    try {
-      const resp = await fetch(currentEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: bodyText
-      });
-      const end = performance.now();
-
-      const latencyMs = Math.round(end - start);
-      latencyBox.textContent = "LATENCY: " + latencyMs + " ms";
-      httpStatus.textContent = "STATUS: " + resp.status + " " + (resp.statusText || "");
-
-      const text = await resp.text();
-      try {
-        const json = JSON.parse(text);
-        responseBox.textContent = JSON.stringify(json, null, 2);
-      } catch {
-        responseBox.textContent = text;
-      }
-    } catch (err) {
-      const end = performance.now();
-      const latencyMs = Math.round(end - start);
-      latencyBox.textContent = "LATENCY: " + latencyMs + " ms";
-      httpStatus.textContent = "STATUS: network error";
-      responseBox.textContent = "Error: " + err;
-    }
-  });
-
-  // -----------------------------------------------------------------------
-  // Copy buttons (reuse generated examples)
-  // -----------------------------------------------------------------------
-  document.getElementById("copyCurl").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(curlExample.textContent);
-      alert("curl command copied!");
-    } catch (err) {
-      console.error(err);
-      alert("Copy failed (check browser permissions).");
-    }
-  });
-
-  document.getElementById("copyPython").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(pythonExample.textContent);
-      alert("Python snippet copied!");
-    } catch (err) {
-      console.error(err);
-      alert("Copy failed (check browser permissions).");
-    }
-  });
-
-})();
-</script>
+{{ endpoints|json_script:"api-endpoints" }}
+{{ presets|json_script:"api-presets" }}
+<script src="{% static 'js/api_playground.js' %}" defer></script>
 
 <style>
 /* Highlight the active endpoint button */

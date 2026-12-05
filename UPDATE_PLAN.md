@@ -69,3 +69,18 @@ After each approved phase, run `python manage.py check` and `python manage.py te
 - Use RFC 9881 for ML-DSA in X.509, RFC 10073 for the ML-DSA-65/Ed25519 composite profile and RFC 9964 for ML-DSA in JOSE/COSE. Enable only combinations with verified encoding and interoperability. Keep the TLS profile distinct from standalone KEM and AEAD examples. [RFC 9881](https://www.rfc-editor.org/rfc/rfc9881.html) · [RFC 10073](https://www.rfc-editor.org/rfc/rfc10073.html) · [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html)
 - Use final NIST IR 8547 from October 2026. Check the conditions and scope of the 2030/2035 dates before publishing tables. Give CNSA 2.0 its own scope, and distinguish it from NCSC's 2028/2031/2035 milestones and the EU roadmap. [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) · [NCSC milestones](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines) · [EU roadmap](https://digital-strategy.ec.europa.eu/en/policies/post-quantum-cryptography)
 - PyPI lists `pqcrypto==0.3.0`. The exact install failure still needs reproduction against the active Python, platform and package index. PyPI also lists `liboqs-python`, which needs a matching native library. Verify the native `cryptography` and OpenSSL API versions before publishing examples. [pqcrypto 0.3.0](https://pypi.org/project/pqcrypto/0.3.0/) · [liboqs-python releases](https://github.com/open-quantum-safe/liboqs-python/releases)
+
+## Progress
+
+| Phase | Status |
+| --- | --- |
+| 0. Boot | Pushed as `cbf4609`. Python 3.12 and Django 5.2 are active. Phase 2 adds the deferred production liboqs build. |
+| 1. Generator | Pushed as `3ae66a6`. Its Linux CI failed at OpenSSL certificate setup. Phase 2 makes the OpenSSL config explicit. TODO(verify) confirm the replacement hosted CI run. |
+| 2. API Playground | Implemented. Local Django check, six tests and live HTTP smoke passed. The Render build script and demo tests passed in Linux ARM64. Quota is service-wide (120 demos/minute) in the shared SQLite database, independent of proxy headers. TODO(verify) live Render build and proxy behavior before configuring any per-client quota. |
+| 3. Labs | Next. Five legacy cards and one full lab exist. Add all 22 packs and completion checks. TODO(verify) identify durable production storage before enabling public issuance. |
+| 4. Docs and SDKs | Pending. |
+| 5. Research Logs | Pending. Four exact titles supplied in the resume brief. |
+| 6. Developer profile and branding | Pending. Home author card already updated. |
+| 7. Release | Pending. |
+
+The full brief was supplied in chat. There is no checked-in brief file.
