@@ -277,7 +277,7 @@ This project is designed to grow with real-world usage.
 ## 11. About the Author
 
 **Vishnu Ajith**
-Founder — **Quardian**
+Creator of PQC Arcade
 
 Works across:
 

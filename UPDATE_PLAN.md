@@ -80,7 +80,7 @@ After each approved phase, run `python manage.py check` and `python manage.py te
 | 3. Labs | Pushed as `fa87085`. Delivered 22 packs, flashcards, quizzes, public verification and SVG badge downloads. Eight tests and live smoke passed. Lab 1 negotiated the hybrid group under nginx 1.30.8 and OpenSSL 3.5.9. An X25519-only client was rejected. TODO(verify) configure a persistent Render disk and set PQC_DATABASE_PATH before public issuance. TODO(verify) run the SSH, cosign and Tamarin exercises in their target environments. Audio and video slots await verified recordings. |
 | 4. Docs and SDKs | Completed. Rewritten manual and downloadable SDK ZIP. Django check, eight tests, live HTTP smoke and all three SDK smoke tests passed. TODO(verify) record replacement media and recheck browser and edge defaults. |
 | 5. Research Logs | Completed. Four research cartridges and obsolete public PDF removal. Django check, eight tests and live smoke passed. TODO(verify) confirm the infrastructure publication title, venue, year and link. TODO(verify) compare all titles with the missing author brief. |
-| 6. Developer profile and branding | Pending. Home author card already updated. |
+| 6. Developer profile and branding | Completed profile, curated project links and footer; verified removal of legacy branding from tracked text. Django check, eight tests and live smoke passed. TODO(verify) confirm the exact title, biography, energy and telecoms work, £2.5m consortium, standards roles, teaching details, Quentangle affiliation, portfolio URL and research venues against the missing author brief. |
 | 7. Release | Pending. |
 
 The full brief was supplied in chat. There is no checked-in brief file.
