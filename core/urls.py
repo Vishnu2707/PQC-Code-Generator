@@ -5,6 +5,7 @@ urlpatterns = [
     path("", views.home_view, name="home"),
     path("generator/", views.generator_view, name="generator"),
     path("docs/", views.docs_view, name="docs"),
+    path("docs/sdk.zip", views.download_sdk, name="download_sdk"),
     path("blog/", views.blog_list_view, name="blog"),
     path("developer/", views.developer_view, name="developer"),
     path("download-zip/", views.download_zip, name="download_zip"),

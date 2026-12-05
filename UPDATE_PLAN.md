@@ -32,8 +32,8 @@ Audit date: 5 December 2026. Implementation requires owner approval. The checkou
 | `manage.py`, `config/__init__.py`, `config/asgi.py`, `config/wsgi.py`, `config/settings.py` | Keep Django entry points. Replace obsolete static storage setting with Django 5.2 configuration. SQLite currently lives inside the app checkout. Verify a persistent production store before issuing public credentials. |
 | `requirements.txt`, `runtime.txt`, `render.yaml`, `Procfile`, `redeploy.txt` | Django currently targets 4.2 and Render uses Python 3.11.6. Render installs requirements, collects static and starts Gunicorn. Align version pins and test the production startup path. |
 | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE`, `.gitignore` | README has old branding, setup, API examples and screenshots. Align contributor and reporting instructions with current workflows. Preserve licensing. Add CHANGELOG and exclude generated artifacts. |
-| `sdk/python/quardian_pqc_client.py`, `sdk/python/test_client.py` | Rename branded module and update imports, examples, defaults and tests. |
-| `sdk/node/quardian.js`, `sdk/node/test.mjs`, `sdk/node/package.json`, `sdk/node/package-lock.json` | Rename branded entry point and package metadata. Update requests, examples, tests and lockfile. |
+| `sdk/python/pqc_arcade_client.py`, `sdk/python/test_client.py` | Rename branded module and update imports, examples, defaults and tests. |
+| `sdk/node/pqc_arcade.js`, `sdk/node/test.mjs`, `sdk/node/package.json`, `sdk/node/package-lock.json` | Rename branded entry point and package metadata. Update requests, examples, tests and lockfile. |
 | `sdk/go/client.go`, `sdk/go/examples/main.go`, `sdk/go/go.mod`, `sdk/go/go.sum` | Old module branding and generation examples. Update SDK coverage and verify module resolution. |
 | `static/js/noob_game.js` | Revise stale teaching claims, terminology and punctuation. Check mobile controls. |
 | `static/labs/lab1_hybrid_tls/README.md`, `flashcards.json` | Replace draft-era handshake instructions and questions with tested X25519MLKEM768 material. |
@@ -77,9 +77,9 @@ After each approved phase, run `python manage.py check` and `python manage.py te
 | 0. Boot | Pushed as `cbf4609`. Python 3.12 and Django 5.2 are active. Phase 2 adds the deferred production liboqs build. |
 | 1. Generator | Pushed as `3ae66a6`. Its Linux CI failed at OpenSSL certificate setup. Phase 2 makes the OpenSSL config explicit. TODO(verify) confirm the replacement hosted CI run. |
 | 2. API Playground | Pushed as `284a2f8`. Local Django check, six tests and live HTTP smoke passed. The Render build script and demo tests passed in Linux ARM64. Quota is service-wide (120 demos/minute) in the shared SQLite database, independent of proxy headers. TODO(verify) live Render build and proxy behavior before configuring any per-client quota. |
-| 3. Labs | Implemented 22 packs, flashcards, quizzes, public verification and SVG badge downloads. Eight tests and live smoke passed. Lab 1 negotiated the hybrid group under nginx 1.30.8 and OpenSSL 3.5.9. An X25519-only client was rejected. TODO(verify) configure a persistent Render disk and set PQC_DATABASE_PATH before public issuance. TODO(verify) run the SSH, cosign and Tamarin exercises in their target environments. Audio and video slots await verified recordings. |
-| 4. Docs and SDKs | Next. |
-| 5. Research Logs | Pending. Four exact titles supplied in the resume brief. |
+| 3. Labs | Pushed as `fa87085`. Delivered 22 packs, flashcards, quizzes, public verification and SVG badge downloads. Eight tests and live smoke passed. Lab 1 negotiated the hybrid group under nginx 1.30.8 and OpenSSL 3.5.9. An X25519-only client was rejected. TODO(verify) configure a persistent Render disk and set PQC_DATABASE_PATH before public issuance. TODO(verify) run the SSH, cosign and Tamarin exercises in their target environments. Audio and video slots await verified recordings. |
+| 4. Docs and SDKs | Completed. Rewritten manual and downloadable SDK ZIP. Django check, eight tests, live HTTP smoke and all three SDK smoke tests passed. TODO(verify) record replacement media and recheck browser and edge defaults. |
+| 5. Research Logs | Next. Four exact titles supplied in the resume brief. |
 | 6. Developer profile and branding | Pending. Home author card already updated. |
 | 7. Release | Pending. |
 

@@ -21,3 +21,4 @@ venv/
 *.pyo
 *.pyd
 .render-liboqs/
+node_modules/

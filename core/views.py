@@ -1,6 +1,8 @@
+from pathlib import Path
+
 from django.shortcuts import render
 from django.http import HttpResponse, Http404, JsonResponse, HttpResponseBadRequest
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import csrf_exempt
 from .pqc_codegen import ALGORITHM_LABELS, COMPATIBILITY, LANGUAGES, USE_CASES, CodeGenConfig, generate_code
 from .utils_zip import make_zip_from_files
@@ -23,6 +25,20 @@ def generator_view(request):
 
 def docs_view(request):
     return render(request, "docs.html")
+
+@require_GET
+def download_sdk(request):
+    sdk = Path(__file__).resolve().parents[1] / "sdk"
+    sources = (
+        "README.md", "python/pqc_arcade_client.py", "python/test_client.py",
+        "node/pqc_arcade.js", "node/test.mjs", "node/package.json", "node/package-lock.json",
+        "go/client.go", "go/go.mod", "go/examples/main.go",
+    )
+    files = {f"sdk/{name}": (sdk / name).read_text(encoding="utf-8") for name in sources}
+    return HttpResponse(make_zip_from_files(files), content_type="application/zip", headers={
+        "Content-Disposition": 'attachment; filename="pqc-arcade-sdk.zip"',
+    })
+
 
 def blog_list_view(request):
     return render(request, "blog_list.html")

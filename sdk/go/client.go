@@ -1,10 +1,14 @@
-// sdk/go/client.go
-package quardian
+// Package pqcarcade is a client for the PQC Arcade JSON API.
+package pqcarcade
 
 import (
+	"bytes"
+	"encoding/json"
 	"fmt"
-
-	"github.com/go-resty/resty/v2"
+	"io"
+	"net/http"
+	"strings"
+	"time"
 )
 
 type PQCConfig struct {
@@ -18,53 +22,86 @@ type PQCResponse struct {
 	Files  map[string]string `json:"files"`
 }
 
+type Catalog struct {
+	Algorithms    map[string]string              `json:"algorithms"`
+	Languages     map[string]string              `json:"languages"`
+	UseCases      map[string]string              `json:"use_cases"`
+	Compatibility map[string]map[string][]string `json:"compatibility"`
+	LegacyAliases map[string]string              `json:"legacy_aliases"`
+	Demos         map[string][]string            `json:"demos"`
+}
+
+type DemoResult struct {
+	Algorithm string         `json:"algorithm"`
+	Verified  bool           `json:"verified"`
+	Bytes     map[string]int `json:"bytes"`
+	ElapsedMS float64        `json:"elapsed_ms"`
+}
+
 type Client struct {
 	baseURL string
-	http    *resty.Client
+	http    *http.Client
 }
 
-// NewClient creates a new SDK client.
-// baseURL: e.g. "http://127.0.0.1:8000"
 func NewClient(baseURL string) *Client {
-	c := resty.New()
-	return &Client{
-		baseURL: trimTrailingSlash(baseURL),
-		http:    c,
-	}
+	return &Client{baseURL: strings.TrimRight(baseURL, "/"), http: &http.Client{Timeout: 15 * time.Second}}
 }
 
-func trimTrailingSlash(s string) string {
-	for len(s) > 0 && s[len(s)-1] == '/' {
-		s = s[:len(s)-1]
+func (c *Client) request(method, path string, payload, result any) error {
+	var body io.Reader
+	if payload != nil {
+		data, err := json.Marshal(payload)
+		if err != nil {
+			return err
+		}
+		body = bytes.NewReader(data)
 	}
-	return s
-}
-
-// GenerateCode calls the /api/generate/ endpoint.
-func (c *Client) GenerateCode(algorithm, language, useCase string) (*PQCResponse, error) {
-	url := fmt.Sprintf("%s/api/generate/", c.baseURL)
-
-	payload := map[string]string{
-		"algorithm": algorithm,
-		"language":  language,
-		"use_case":  useCase,
-	}
-
-	var result PQCResponse
-
-	resp, err := c.http.R().
-		SetHeader("Content-Type", "application/json").
-		SetBody(payload).
-		SetResult(&result).
-		Post(url)
-
+	request, err := http.NewRequest(method, c.baseURL+path, body)
 	if err != nil {
-		return nil, err
+		return err
 	}
-
-	if resp.IsError() {
-		return nil, fmt.Errorf("API error: %s", resp.String())
+	if payload != nil {
+		request.Header.Set("Content-Type", "application/json")
 	}
+	response, err := c.http.Do(request)
+	if err != nil {
+		return err
+	}
+	defer response.Body.Close()
+	if response.StatusCode < 200 || response.StatusCode >= 300 {
+		detail, _ := io.ReadAll(io.LimitReader(response.Body, 4096))
+		return fmt.Errorf("API error %d: %s", response.StatusCode, detail)
+	}
+	return json.NewDecoder(response.Body).Decode(result)
+}
 
-	return &result, nil
+func (c *Client) GenerateCode(algorithm, language, useCase string) (*PQCResponse, error) {
+	var result PQCResponse
+	err := c.request(http.MethodPost, "/api/generate/", PQCConfig{algorithm, language, useCase}, &result)
+	return &result, err
+}
+
+func (c *Client) Algorithms() (Catalog, error) {
+	var result Catalog
+	err := c.request(http.MethodGet, "/api/algorithms/", nil, &result)
+	return result, err
+}
+
+func (c *Client) KEMDemo(algorithm string) (DemoResult, error) {
+	var result DemoResult
+	err := c.request(http.MethodPost, "/api/kem/demo", map[string]string{"algorithm": algorithm}, &result)
+	return result, err
+}
+
+func (c *Client) SignDemo(algorithm, message string) (DemoResult, error) {
+	var result DemoResult
+	err := c.request(http.MethodPost, "/api/sign/demo",
+		map[string]string{"algorithm": algorithm, "message": message}, &result)
+	return result, err
+}
+
+func (c *Client) Schema() (json.RawMessage, error) {
+	var result json.RawMessage
+	err := c.request(http.MethodGet, "/api/schema/", nil, &result)
+	return result, err
 }

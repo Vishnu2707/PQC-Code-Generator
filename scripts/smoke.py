@@ -75,3 +75,7 @@ with client.open(request, timeout=10) as result:
     with client.open(result.url + "badge.svg", timeout=10) as svg:
         assert svg.headers.get_content_type() == "image/svg+xml"
         assert b"PQC ARCADE" in svg.read()
+
+with client.open(base + "/docs/sdk.zip", timeout=10) as result:
+    with ZipFile(BytesIO(result.read())) as archive:
+        assert {"sdk/python/pqc_arcade_client.py", "sdk/node/pqc_arcade.js", "sdk/go/client.go"} <= set(archive.namelist())
