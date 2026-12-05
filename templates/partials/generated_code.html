@@ -1,5 +1,9 @@
 {% load static %}
 
+{% if error %}
+<p class="p-4" role="alert">{{ error }}</p>
+{% else %}
+
 <div class="border-b-2 border-black flex text-[10px] md:text-xs">
 
   <!-- MAIN FILE TAB -->
@@ -16,7 +20,7 @@
     onclick="showTab('tests')"
     class="tab-btn px-4 py-2 border-r-2 border-black bg-[#ffeedd]"
   >
-    tests.py
+    {{ result.tests_filename }}
   </button>
   {% endif %}
 
@@ -33,7 +37,7 @@
     onclick="showTab('requirements')"
     class="tab-btn px-4 py-2 bg-[#ffeedd]"
   >
-    requirements.txt
+    {{ result.requirements_filename }}
   </button>
 </div>
 
@@ -42,19 +46,19 @@
 <div class="p-4 bg-[#fffdf3] min-h-[220px] font-mono text-[11px] md:text-xs leading-relaxed">
 
   <!-- MAIN FILE CONTENT -->
-  <pre id="tab-main" class="tab-content">{{ result.files.main|safe }}</pre>
+  <pre id="tab-main" class="tab-content">{{ result.files.main }}</pre>
 
   <!-- TESTS CONTENT -->
   {% if result.files.tests %}
-  <pre id="tab-tests" class="tab-content hidden">{{ result.files.tests|safe }}</pre>
+  <pre id="tab-tests" class="tab-content hidden">{{ result.files.tests }}</pre>
   {% endif %}
 
   <!-- README CONTENT -->
-  <pre id="tab-readme" class="tab-content hidden">{{ result.files.readme|safe }}</pre>
+  <pre id="tab-readme" class="tab-content hidden">{{ result.files.readme }}</pre>
 
   <!-- REQUIREMENTS.TXT CONTENT -->
   <pre id="tab-requirements" class="tab-content hidden">
-{{ result.files.requirements|safe }}
+{{ result.files.requirements }}
   </pre>
 </div>
 
@@ -71,3 +75,5 @@ function showTab(name) {
     }
 }
 </script>
+
+{% endif %}

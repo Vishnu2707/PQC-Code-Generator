@@ -2,7 +2,7 @@ from django.shortcuts import render
 from django.http import HttpResponse, Http404, JsonResponse, HttpResponseBadRequest
 from django.views.decorators.http import require_POST
 from django.views.decorators.csrf import csrf_exempt
-from .pqc_codegen import CodeGenConfig, generate_code
+from .pqc_codegen import ALGORITHM_LABELS, COMPATIBILITY, LANGUAGES, USE_CASES, CodeGenConfig, generate_code
 from .utils_zip import make_zip_from_files
 import json
 
@@ -62,7 +62,12 @@ def home_view(request):
     return render(request, "home.html")
 
 def generator_view(request):
-    return render(request, "generator.html")
+    return render(request, "generator.html", {
+        "algorithms": ALGORITHM_LABELS,
+        "languages": LANGUAGES,
+        "use_cases": USE_CASES,
+        "compatibility": COMPATIBILITY,
+    })
 
 def docs_view(request):
     return render(request, "docs.html")
@@ -92,7 +97,10 @@ def download_zip(request):
         use_case=use_case,
     )
 
-    result = generate_code(config)
+    try:
+        result = generate_code(config)
+    except ValueError as exc:
+        return HttpResponseBadRequest(str(exc))
     zip_bytes = make_zip_from_files(result.files)
 
     response = HttpResponse(zip_bytes, content_type="application/zip")
@@ -125,20 +133,32 @@ def htmx_generate(request):
         use_case=use_case,
     )
 
-    result = generate_code(config)
-    files = result.files
+    try:
+        result = generate_code(config)
+    except ValueError as exc:
+        return render(request, "partials/generated_code.html", {"error": str(exc)})
 
-    # ALWAYS use main.py
+    main, tests, requirements = {
+        "go": ("main.go", "main_test.go", "go.mod"),
+        "rust": ("src/main.rs", "src/tests.rs", "Cargo.toml"),
+        "java": ("Main.java", "TestMain.java", "pom.xml"),
+        "javascript": ("main.js", "main.test.js", "package.json"),
+        "typescript": ("main.ts", "main.test.ts", "package.json"),
+        "c": ("main.c", "tests.cmake", "CMakeLists.txt"),
+        "python": ("main.py", "tests.py", "requirements.txt"),
+    }[language]
     context = {
         "result": {
-            "main_filename": "main.py",
+            "main_filename": main,
+            "tests_filename": tests,
+            "requirements_filename": requirements,
             "files": {
-                "main": files.get("main.py"),
-                "tests": files.get("tests.py"),
-                "readme": files.get("README.md"),
-                "requirements": files.get("requirements.txt"),
-            }
-        }
+                "main": result.files[main],
+                "tests": result.files[tests] if request.POST.get("include_tests") else None,
+                "readme": result.files["README.md"],
+                "requirements": result.files[requirements],
+            },
+        },
     }
 
     return render(request, "partials/generated_code.html", context)
@@ -162,8 +182,10 @@ def api_generate_code(request):
 
     try:
         data = json.loads(request.body.decode("utf-8"))
-    except json.JSONDecodeError:
+    except (UnicodeDecodeError, json.JSONDecodeError):
         return HttpResponseBadRequest("Invalid JSON")
+    if not isinstance(data, dict):
+        return HttpResponseBadRequest("Expected a JSON object")
 
     algorithm = data.get("algorithm")
     language = data.get("language")
@@ -178,7 +200,10 @@ def api_generate_code(request):
         use_case=use_case,
     )
 
-    result = generate_code(cfg)
+    try:
+        result = generate_code(cfg)
+    except ValueError as exc:
+        return HttpResponseBadRequest(str(exc))
 
     return JsonResponse({
         "config": {

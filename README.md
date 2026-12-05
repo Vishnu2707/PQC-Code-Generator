@@ -106,6 +106,12 @@ source .venv312/bin/activate
 python -m pip install -r requirements.txt
 ```
 
+The generated Python projects use liboqs-python 0.16.0.2 with a matching
+liboqs 0.16.0 shared library. Install that native version and set
+`OQS_INSTALL_PATH` to its install prefix when running the generated examples
+or Django tests. The TLS example also needs OpenSSL 3.5 or newer. Set
+`OPENSSL` to the binary path if your shell selects an older version.
+
 ### Run the development server
 
 ```bash
