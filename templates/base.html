@@ -1,6 +1,8 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
+  <head>
+    <meta charset="utf-8" />
   <style>
   /* 3D Tilt Effect */
   .tilt-card {
@@ -108,9 +110,13 @@
   });
 </script>
 
-  <head>
-    <meta charset="utf-8" />
-    <title>PQC Arcade — Quantum-Safe Code Generator</title>
+    <title>{% block title %}PQC Arcade 2.0 · Post-Quantum Cryptography{% endblock %}</title>
+    <meta name="description" content="Generate post-quantum cryptography examples, test API demos, and complete hands-on labs.">
+    <meta property="og:title" content="PQC Arcade 2.0">
+    <meta property="og:type" content="website">
+    <meta property="og:description" content="Post-quantum code generation, API demos, and hands-on labs.">
+    <meta property="og:image" content="https://pqcarcade.com{% static 'media/pqc-arcade-emblem.png' %}">
+    <meta property="og:image:alt" content="PQC Arcade emblem">
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <!-- Favicon -->
@@ -295,21 +301,21 @@ img {
       <a href="{% url 'blog' %}" class="nav-link">Blog</a>
       <a href="{% url 'developer' %}" class="nav-link">Developer</a>
 
-      <button id="noobModeBtn"
-        class="pixel-button bg-[var(--pqc-accent)] text-white text-xs md:text-sm px-3 py-1 rounded-sm">
+      <button type="button" data-noob-mode aria-controls="noobGameOverlay" aria-haspopup="dialog"
+        class="pixel-button bg-[var(--pqc-accent)] text-black text-xs md:text-sm px-3 py-1 rounded-sm">
         noob.exe
       </button>
     </div>
 
     <!-- MOBILE HEADER -->
     <div class="md:hidden flex items-center gap-3">
-      <button id="mobileMenuToggle"
+      <button id="mobileMenuToggle" type="button" aria-controls="mobileMenu" aria-expanded="false"
         class="border-2 border-black bg-yellow-200 px-3 py-1 font-mono text-xs tracking-wider shadow-[3px_3px_0_#000]">
         ▤ MENU
       </button>
 
-      <button id="noobModeBtn"
-        class="pixel-button bg-[var(--pqc-accent)] text-white text-xs px-3 py-1 rounded-sm">
+      <button type="button" data-noob-mode aria-controls="noobGameOverlay" aria-haspopup="dialog"
+        class="pixel-button bg-[var(--pqc-accent)] text-black text-xs px-3 py-1 rounded-sm">
         noob.exe
       </button>
     </div>
@@ -363,13 +369,14 @@ img {
     <!-- Flowbite -->
     <script src="https://unpkg.com/flowbite@latest/dist/flowbite.bundle.js"></script>
 
-  </body>
-</html>
 <script>
   const toggle = document.getElementById("mobileMenuToggle");
   const menu = document.getElementById("mobileMenu");
 
   toggle.addEventListener("click", () => {
-    menu.classList.toggle("hidden");
+    const hidden = menu.classList.toggle("hidden");
+    toggle.setAttribute("aria-expanded", String(!hidden));
   });
 </script>
+  </body>
+</html>

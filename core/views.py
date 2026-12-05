@@ -1,9 +1,13 @@
+from io import StringIO
 from pathlib import Path
 
 from django.shortcuts import render
 from django.http import HttpResponse, Http404, JsonResponse, HttpResponseBadRequest
+from django.urls import reverse
+from django.utils.xmlutils import SimplerXMLGenerator
 from django.views.decorators.http import require_GET, require_POST
 from django.views.decorators.csrf import csrf_exempt
+from .lab_catalog import LABS
 from .pqc_codegen import ALGORITHM_LABELS, COMPATIBILITY, LANGUAGES, USE_CASES, CodeGenConfig, generate_code
 from .utils_zip import make_zip_from_files
 from .api import read_object
@@ -45,6 +49,24 @@ def blog_list_view(request):
 
 def developer_view(request):
     return render(request, "developer.html")
+
+
+@require_GET
+def sitemap_view(request):
+    pages = ("home", "generator", "api_playground", "labs_list", "docs", "blog", "developer")
+    paths = [reverse(page) for page in pages]
+    paths.extend(reverse("lab_detail", args=[lab["slug"]]) for lab in LABS)
+    output = StringIO()
+    xml = SimplerXMLGenerator(output, encoding="utf-8")
+    xml.startDocument()
+    xml.startElement("urlset", {"xmlns": "http://www.sitemaps.org/schemas/sitemap/0.9"})
+    for path in paths:
+        xml.startElement("url", {})
+        xml.addQuickElement("loc", f"https://pqcarcade.com{path}")
+        xml.endElement("url")
+    xml.endElement("urlset")
+    xml.endDocument()
+    return HttpResponse(output.getvalue(), content_type="application/xml")
 
 
 # ------------------------------------------------------------

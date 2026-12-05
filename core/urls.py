@@ -3,6 +3,7 @@ from . import api, lab_views, views
 
 urlpatterns = [
     path("", views.home_view, name="home"),
+    path("sitemap.xml", views.sitemap_view, name="sitemap"),
     path("generator/", views.generator_view, name="generator"),
     path("docs/", views.docs_view, name="docs"),
     path("docs/sdk.zip", views.download_sdk, name="download_sdk"),

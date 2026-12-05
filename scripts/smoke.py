@@ -7,6 +7,7 @@ from io import BytesIO
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, Request, build_opener
+from xml.etree import ElementTree
 from zipfile import ZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -28,6 +29,12 @@ for path in (
 
 with client.open(base + "/admin/", timeout=10) as result:
     assert "/admin/login/" in result.url
+
+with client.open(base + "/sitemap.xml", timeout=10) as result:
+    sitemap = ElementTree.fromstring(result.read())
+    locations = {node.text for node in sitemap.findall(".//{*}loc")}
+    assert "https://pqcarcade.com/" in locations
+    assert {f'https://pqcarcade.com/labs/{lab["slug"]}/' for lab in LABS} <= locations
 
 with client.open(base + "/generator/", timeout=10) as result:
     generator = result.read().decode()
