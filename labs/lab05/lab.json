@@ -1,0 +1,148 @@
+{
+  "slug": "pqc-code-generator",
+  "aliases": [],
+  "title": "Generate and test a PQC project",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "Generator",
+    "TLS",
+    "ML-DSA"
+  ],
+  "summary": "Generate separate examples for protected TLS key agreement and artifact authentication.",
+  "revision": 1,
+  "prerequisites": [
+    "PQC Arcade Generator",
+    "Python 3.12",
+    "OpenSSL 3.5 or later",
+    "A matching liboqs install for signing"
+  ],
+  "objectives": [
+    "Download a Python project for X25519MLKEM768 and TLS handshake, then run its tests.",
+    "Download a separate Python project for ML-DSA-44 and file signing. Install its pinned requirements and run the tests."
+  ],
+  "tasks": [
+    {
+      "instruction": "Download a Python project for X25519MLKEM768 and TLS handshake, then run its tests.",
+      "command": "python tests.py",
+      "expected": "The TLS project confirms the hybrid group and verifies localhost."
+    },
+    {
+      "instruction": "Download a separate Python project for ML-DSA-44 and file signing. Install its pinned requirements and run the tests.",
+      "command": "python -m pip install -r requirements.txt\npython tests.py",
+      "expected": "The signature project verifies the original data and rejects changed data."
+    },
+    {
+      "instruction": "Compare the generated READMEs and name the trust inputs in each run.",
+      "command": "",
+      "expected": "The TLS example trusts a local certificate and hostname. The signing example uses a trusted verification key."
+    }
+  ],
+  "verification": "The TLS example trusts a local certificate and hostname. The signing example uses a trusted verification key.",
+  "troubleshooting": "Use separate directories so the two projects do not overwrite main.py or tests.py.",
+  "reflect": "Explain where each verification key or trust anchor would come from in a deployment.",
+  "portfolio": "Share both generated configurations and recorded outputs.",
+  "instructor": "Have learners state which project handles key establishment before running code.",
+  "references": [
+    {
+      "title": "RFC 10024",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.html"
+    },
+    {
+      "title": "FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What does a generator compatibility matrix list?",
+      "Supported combinations of profile, language and use case."
+    ],
+    [
+      "Why separate the downloads?",
+      "Both projects use common filenames."
+    ],
+    [
+      "What does a TLS test establish?",
+      "It tests negotiation and authentication under its local configuration."
+    ],
+    [
+      "What does an artifact signature establish?",
+      "Integrity under the selected trusted public key."
+    ],
+    [
+      "What does a pinned version do?",
+      "It selects a specific dependency release."
+    ],
+    [
+      "What does a smoke test exercise?",
+      "A working path through the app without claiming exhaustive verification."
+    ],
+    [
+      "What should you observe after this task? Download a Python project for X25519MLKEM768 and TLS handshake, then run its tests.",
+      "The TLS project confirms the hybrid group and verifies localhost."
+    ],
+    [
+      "What should you observe after this task? Download a separate Python project for ML-DSA-44 and file signing. Install its pinned requirements and run the tests.",
+      "The signature project verifies the original data and rejects changed data."
+    ],
+    [
+      "What should you observe after this task? Compare the generated READMEs and name the trust inputs in each run.",
+      "The TLS example trusts a local certificate and hostname. The signing example uses a trusted verification key."
+    ],
+    [
+      "What do you need before starting?",
+      "PQC Arcade Generator; Python 3.12; OpenSSL 3.5 or later; A matching liboqs install for signing."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Download a Python project for X25519MLKEM768 and TLS handshake, then run its tests."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Download a separate Python project for ML-DSA-44 and file signing. Install its pinned requirements and run the tests."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Use separate directories so the two projects do not overwrite main.py or tests.py."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share both generated configurations and recorded outputs."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Explain where each verification key or trust anchor would come from in a deployment."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which project negotiates a TLS group?",
+      "choices": [
+        "A ZIP checksum",
+        "X25519MLKEM768 TLS handshake",
+        "ML-DSA file signing"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What should happen when signed data changes?",
+      "choices": [
+        "Verification should fail",
+        "The signature should grow",
+        "The KEM should rekey the file"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What drives available language choices?",
+      "choices": [
+        "The browser font",
+        "The ZIP filename",
+        "The compatibility matrix"
+      ],
+      "correct": 2
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Generate and test a PQC project. My completion record covers the lab quiz."
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "sigstore-container-signing",
+  "aliases": [],
+  "title": "Verify container provenance with Sigstore",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "Sigstore",
+    "Cosign",
+    "Containers"
+  ],
+  "summary": "Sign a local build blob with cosign and outline how production image admission checks trust.",
+  "revision": 1,
+  "prerequisites": [
+    "cosign CLI",
+    "A disposable directory and key password"
+  ],
+  "objectives": [
+    "Generate local cosign keys and create a test manifest.",
+    "Sign and verify without uploading this lab's signature."
+  ],
+  "tasks": [
+    {
+      "instruction": "Generate local cosign keys and create a test manifest.",
+      "command": "cosign generate-key-pair\nprintf 'image manifest sample\\n' > manifest.txt",
+      "expected": "The test directory contains cosign.key, cosign.pub and manifest.txt."
+    },
+    {
+      "instruction": "Sign and verify without uploading this lab's signature.",
+      "command": "cosign sign-blob --key cosign.key --tlog-upload=false --bundle manifest.bundle manifest.txt\ncosign verify-blob --key cosign.pub --insecure-ignore-tlog=true --bundle manifest.bundle manifest.txt",
+      "expected": "Verification succeeds under the lab's local key policy."
+    },
+    {
+      "instruction": "Change one byte and re-run verification.",
+      "command": "printf 'changed\\n' >> manifest.txt\ncosign verify-blob --key cosign.pub --insecure-ignore-tlog=true --bundle manifest.bundle manifest.txt",
+      "expected": "Verification rejects the changed blob."
+    }
+  ],
+  "verification": "Verification rejects the changed blob.",
+  "troubleshooting": "Check your cosign version supports bundles. These flags deliberately use a key-only local test.",
+  "reflect": "List the identity, digest and transparency evidence a production admission policy should evaluate.",
+  "portfolio": "Share a redacted successful and failed verification plus your policy.",
+  "instructor": "The cosign example does not demonstrate a PQC signing profile. TODO(verify) assess current cosign PQC interoperability.",
+  "references": [
+    {
+      "title": "Sigstore signing blobs",
+      "url": "https://docs.sigstore.dev/cosign/signing/signing_with_blobs/"
+    }
+  ],
+  "flashcards": [
+    [
+      "What identifies immutable content?",
+      "A digest of its bytes."
+    ],
+    [
+      "What is a bundle?",
+      "A file carrying signature and relevant verification material."
+    ],
+    [
+      "What is an admission policy?",
+      "A rule that decides what may enter a deployment environment."
+    ],
+    [
+      "What can a transparency log support?",
+      "Auditing published signing events."
+    ],
+    [
+      "Why protect signing keys?",
+      "Anyone with the key can produce signatures under that identity."
+    ],
+    [
+      "Does a filename prove provenance?",
+      "Provenance depends on verified content and trust policy."
+    ],
+    [
+      "What should you observe after this task? Generate local cosign keys and create a test manifest.",
+      "The test directory contains cosign.key, cosign.pub and manifest.txt."
+    ],
+    [
+      "What should you observe after this task? Sign and verify without uploading this lab's signature.",
+      "Verification succeeds under the lab's local key policy."
+    ],
+    [
+      "What should you observe after this task? Change one byte and re-run verification.",
+      "Verification rejects the changed blob."
+    ],
+    [
+      "What do you need before starting?",
+      "cosign CLI; A disposable directory and key password."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Generate local cosign keys and create a test manifest."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Sign and verify without uploading this lab's signature."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Check your cosign version supports bundles. These flags deliberately use a key-only local test."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a redacted successful and failed verification plus your policy."
+    ],
+    [
+      "What assumption should you revisit?",
+      "List the identity, digest and transparency evidence a production admission policy should evaluate."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What does the modified blob do?",
+      "choices": [
+        "Rotates the key",
+        "Automatically updates the signature",
+        "Fails verification"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What should identify an image in an admission check?",
+      "choices": [
+        "A directory name",
+        "An immutable digest",
+        "A mutable latest tag alone"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Which role does the lab public key serve?",
+      "choices": [
+        "Trusted verifier input",
+        "Secret signing material",
+        "A container runtime"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Verify container provenance with Sigstore. My completion record covers the lab quiz."
+}

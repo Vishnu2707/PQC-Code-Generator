@@ -1,0 +1,146 @@
+{
+  "slug": "pqc-iot",
+  "aliases": [],
+  "title": "Budget PQC for constrained devices",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "IoT",
+    "Firmware",
+    "Memory"
+  ],
+  "summary": "Estimate firmware update transfer and verify which resource limit dominates on a toy constrained device.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "The supplied budget.py model"
+  ],
+  "objectives": [
+    "Run the toy link and update model.",
+    "Lower the payload per frame and rerun."
+  ],
+  "tasks": [
+    {
+      "instruction": "Run the toy link and update model.",
+      "command": "python budget.py",
+      "expected": "The script prints total update bytes and transmission time for each signature size."
+    },
+    {
+      "instruction": "Lower the payload per frame and rerun.",
+      "command": "",
+      "expected": "The number of frames increases or stays the same for the same update."
+    },
+    {
+      "instruction": "Record what still needs measurement on the real device.",
+      "command": "",
+      "expected": "The checklist includes stack, flash, verification time, trust anchor rotation and interrupted updates."
+    }
+  ],
+  "verification": "The checklist includes stack, flash, verification time, trust anchor rotation and interrupted updates.",
+  "troubleshooting": "Keep bytes, bits per second and frame overhead units distinct.",
+  "reflect": "Compare splitting an update into chunks with validating the full firmware image before boot.",
+  "portfolio": "Share your measured or simulated resource budget and list the assumptions behind it.",
+  "instructor": "Treat all output as planning data until measured on the actual MCU.",
+  "references": [
+    {
+      "title": "FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "title": "FIPS 205",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is peak RAM?",
+      "The maximum working memory used during an operation."
+    ],
+    [
+      "What affects update transmission time?",
+      "Payload size, overhead, loss and link throughput."
+    ],
+    [
+      "What must secure boot verify?",
+      "Firmware authenticity and integrity under device trust policy."
+    ],
+    [
+      "Why plan key rotation?",
+      "Devices may outlive one signing key or algorithm."
+    ],
+    [
+      "What can a rollback counter protect against?",
+      "Booting an older unauthorised firmware image."
+    ],
+    [
+      "Why test interrupted updates?",
+      "A device must recover safely from partial writes or power loss."
+    ],
+    [
+      "What should you observe after this task? Run the toy link and update model.",
+      "The script prints total update bytes and transmission time for each signature size."
+    ],
+    [
+      "What should you observe after this task? Lower the payload per frame and rerun.",
+      "The number of frames increases or stays the same for the same update."
+    ],
+    [
+      "What should you observe after this task? Record what still needs measurement on the real device.",
+      "The checklist includes stack, flash, verification time, trust anchor rotation and interrupted updates."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; The supplied budget.py model."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Run the toy link and update model."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Lower the payload per frame and rerun."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Keep bytes, bits per second and frame overhead units distinct."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share your measured or simulated resource budget and list the assumptions behind it."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Compare splitting an update into chunks with validating the full firmware image before boot."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What happens to the frame count when payload per frame shrinks?",
+      "choices": [
+        "It must always decrease",
+        "It becomes the signature length",
+        "It can increase"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which limit requires real board measurements?",
+      "choices": [
+        "The lab number",
+        "Peak verification RAM and stack",
+        "Standard signature size"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "When should a device trust firmware?",
+      "choices": [
+        "After verification and policy checks",
+        "When the file downloads quickly",
+        "When its filename matches"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Budget PQC for constrained devices. My completion record covers the lab quiz."
+}

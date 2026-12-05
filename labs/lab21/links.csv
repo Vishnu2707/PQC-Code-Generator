@@ -1,0 +1,3 @@
+link,physical_path,operator,recovery_path
+campus,controlled metro fibre,organisation,secondary site path
+remote,public routed networks,multiple carriers,alternate ISP

@@ -1,0 +1,142 @@
+{
+  "slug": "stateful-firmware",
+  "aliases": [],
+  "title": "Stateful LMS and XMSS for firmware",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "LMS",
+    "XMSS",
+    "Firmware"
+  ],
+  "summary": "Use a signer state worksheet to plan safe allocation and recovery of one-time signing indices.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "The supplied state.py simulation"
+  ],
+  "objectives": [
+    "Run the signing-state simulator.",
+    "Trace a crash after reservation and before output."
+  ],
+  "tasks": [
+    {
+      "instruction": "Run the signing-state simulator.",
+      "command": "python state.py",
+      "expected": "The simulated signer allocates index 0 then 1."
+    },
+    {
+      "instruction": "Trace a crash after reservation and before output.",
+      "command": "",
+      "expected": "A reserved index stays spent and the next request advances."
+    },
+    {
+      "instruction": "Review a stale backup plan and write the recovery rule.",
+      "command": "",
+      "expected": "Recovery must prevent reusing any index that may already have been consumed."
+    }
+  ],
+  "verification": "Recovery must prevent reusing any index that may already have been consumed.",
+  "troubleshooting": "Ensure one state owner and durable writes before releasing signatures.",
+  "reflect": "Design a migration from a single signer to two sites without shared-index reuse.",
+  "portfolio": "Share a state diagram with a recovery and key exhaustion path.",
+  "instructor": "The simulator has no signing primitive. Review SP 800-208 implementation constraints before deployment.",
+  "references": [
+    {
+      "title": "SP 800-208",
+      "url": "https://csrc.nist.gov/pubs/sp/800/208/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is state in LMS or XMSS?",
+      "The position of the next safe one-time signing index."
+    ],
+    [
+      "Why is rollback dangerous?",
+      "An already-used one-time index could be reused."
+    ],
+    [
+      "When should an index be reserved?",
+      "Before the signer makes its use externally observable."
+    ],
+    [
+      "What is key exhaustion?",
+      "All allowed signing indices have been consumed."
+    ],
+    [
+      "What is safe to do with an unused reserved index after a crash?",
+      "Skip it when its status is uncertain."
+    ],
+    [
+      "What does the simulator verify?",
+      "Index bookkeeping in a toy system."
+    ],
+    [
+      "What should you observe after this task? Run the signing-state simulator.",
+      "The simulated signer allocates index 0 then 1."
+    ],
+    [
+      "What should you observe after this task? Trace a crash after reservation and before output.",
+      "A reserved index stays spent and the next request advances."
+    ],
+    [
+      "What should you observe after this task? Review a stale backup plan and write the recovery rule.",
+      "Recovery must prevent reusing any index that may already have been consumed."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; The supplied state.py simulation."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Run the signing-state simulator."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Trace a crash after reservation and before output."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Ensure one state owner and durable writes before releasing signatures."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a state diagram with a recovery and key exhaustion path."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Design a migration from a single signer to two sites without shared-index reuse."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What must a restore prevent?",
+      "choices": [
+        "Index reuse",
+        "Measuring signatures",
+        "Reading public keys"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Which event requires a fresh signing key?",
+      "choices": [
+        "Downloading a verifier",
+        "Printing a log",
+        "Exhausting the allowed indices"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Where does the learner find the NIST guidance?",
+      "choices": [
+        "RFC 10024",
+        "SP 800-208",
+        "FIPS 203"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Stateful LMS and XMSS for firmware. My completion record covers the lab quiz."
+}

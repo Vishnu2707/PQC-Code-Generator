@@ -4,17 +4,22 @@ import json
 import re
 import sys
 from io import BytesIO
+from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from core.lab_catalog import LABS
 
 base = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8765"
 client = build_opener(HTTPCookieProcessor())
 for path in (
     "/", "/generator/", "/api-playground/", "/labs/", "/docs/", "/blog/", "/developer/",
-    "/labs/hybrid-tls-kyber-ecdhe/", "/labs/pqc-signing-ci-cd/",
-    "/labs/pqc-blockchain-dilithium/", "/labs/break-old-crypto-store-now-decrypt-later/",
-    "/labs/pqc-code-generator/", "/static/js/noob_game.js", "/static/js/api_playground.js",
+    "/labs/hybrid-tls-kyber-ecdhe/",
+    "/static/js/noob_game.js", "/static/js/api_playground.js",
+    *(f'/labs/{lab["slug"]}/' for lab in LABS),
     "/static/admin/css/base.css",
 ):
     with client.open(base + path, timeout=10) as result:
@@ -53,3 +58,20 @@ for path, data, field in (
     with client.open(request, timeout=10) as result:
         assert json.load(result)[field]
         print("POST", path, result.status)
+
+lab = LABS[0]
+lab_path = f'/labs/{lab["slug"]}/'
+with client.open(base + lab_path + "download/", timeout=10) as result:
+    with ZipFile(BytesIO(result.read())) as archive:
+        assert {"README.md", "compose.yaml", "nginx.conf", "setup.sh"} <= set(archive.namelist())
+        assert not any(name.endswith(".key") for name in archive.namelist())
+with client.open(base + lab_path, timeout=10) as result:
+    token = re.search(r'name="csrfmiddlewaretoken" value="([^"]+)"', result.read().decode())[1]
+answers = {f"answer{i}": question["correct"] for i, question in enumerate(lab["quiz"], 1)}
+request = Request(base + lab_path, urlencode({**answers, "csrfmiddlewaretoken": token}).encode())
+with client.open(request, timeout=10) as result:
+    assert "/labs/verify/" in result.url
+    assert b"LAB COMPLETION RECORD" in result.read()
+    with client.open(result.url + "badge.svg", timeout=10) as svg:
+        assert svg.headers.get_content_type() == "image/svg+xml"
+        assert b"PQC ARCADE" in svg.read()

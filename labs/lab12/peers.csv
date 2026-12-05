@@ -1,0 +1,3 @@
+pair,protocol,owner_a,owner_b
+branch-to-hq,WireGuard,Branch IT,Network Ops
+partner-to-hq,IKEv2,Partner IT,Network Ops

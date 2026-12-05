@@ -76,9 +76,9 @@ After each approved phase, run `python manage.py check` and `python manage.py te
 | --- | --- |
 | 0. Boot | Pushed as `cbf4609`. Python 3.12 and Django 5.2 are active. Phase 2 adds the deferred production liboqs build. |
 | 1. Generator | Pushed as `3ae66a6`. Its Linux CI failed at OpenSSL certificate setup. Phase 2 makes the OpenSSL config explicit. TODO(verify) confirm the replacement hosted CI run. |
-| 2. API Playground | Implemented. Local Django check, six tests and live HTTP smoke passed. The Render build script and demo tests passed in Linux ARM64. Quota is service-wide (120 demos/minute) in the shared SQLite database, independent of proxy headers. TODO(verify) live Render build and proxy behavior before configuring any per-client quota. |
-| 3. Labs | Next. Five legacy cards and one full lab exist. Add all 22 packs and completion checks. TODO(verify) identify durable production storage before enabling public issuance. |
-| 4. Docs and SDKs | Pending. |
+| 2. API Playground | Pushed as `284a2f8`. Local Django check, six tests and live HTTP smoke passed. The Render build script and demo tests passed in Linux ARM64. Quota is service-wide (120 demos/minute) in the shared SQLite database, independent of proxy headers. TODO(verify) live Render build and proxy behavior before configuring any per-client quota. |
+| 3. Labs | Implemented 22 packs, flashcards, quizzes, public verification and SVG badge downloads. Eight tests and live smoke passed. Lab 1 negotiated the hybrid group under nginx 1.30.8 and OpenSSL 3.5.9. An X25519-only client was rejected. TODO(verify) configure a persistent Render disk and set PQC_DATABASE_PATH before public issuance. TODO(verify) run the SSH, cosign and Tamarin exercises in their target environments. Audio and video slots await verified recordings. |
+| 4. Docs and SDKs | Next. |
 | 5. Research Logs | Pending. Four exact titles supplied in the resume brief. |
 | 6. Developer profile and branding | Pending. Home author card already updated. |
 | 7. Release | Pending. |

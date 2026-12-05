@@ -1,0 +1,146 @@
+{
+  "slug": "migration-roadmap",
+  "aliases": [],
+  "title": "Plan an organisational PQC migration",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "Migration",
+    "NIST",
+    "NCSC"
+  ],
+  "summary": "Prioritise a fictional migration inventory and map it to owners, checks and deployment checkpoints.",
+  "revision": 1,
+  "prerequisites": [
+    "Lab 4 or equivalent",
+    "The supplied services.csv"
+  ],
+  "objectives": [
+    "Group services by data retention, owner and dependency.",
+    "Choose a pilot and record acceptance and rollback criteria."
+  ],
+  "tasks": [
+    {
+      "instruction": "Group services by data retention, owner and dependency.",
+      "command": "cat services.csv",
+      "expected": "The archive, admin access and firmware paths have different priorities."
+    },
+    {
+      "instruction": "Choose a pilot and record acceptance and rollback criteria.",
+      "command": "",
+      "expected": "The pilot defines how to verify negotiation, availability and support."
+    },
+    {
+      "instruction": "Map milestones to the organisation and regulator in scope.",
+      "command": "",
+      "expected": "The roadmap distinguishes NIST guidance from UK NCSC milestones and records dates as planning inputs."
+    }
+  ],
+  "verification": "The roadmap distinguishes NIST guidance from UK NCSC milestones and records dates as planning inputs.",
+  "troubleshooting": "If scope or ownership is unclear, assign a follow-up and avoid claiming the service is migrated.",
+  "reflect": "Decide how to report progress when a supplier blocks one portfolio item.",
+  "portfolio": "Share a fictional milestone table with owners, evidence and dependencies.",
+  "instructor": "Ask teams to explain why a deadline from one authority does not automatically apply to every service.",
+  "references": [
+    {
+      "title": "NIST IR 8547",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/final"
+    },
+    {
+      "title": "NCSC migration timelines",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is the first migration deliverable?",
+      "An inventory and an agreed plan."
+    ],
+    [
+      "What is a pilot for?",
+      "Testing assumptions on a bounded service."
+    ],
+    [
+      "What is an external dependency?",
+      "A supplier, protocol, or service your team cannot change alone."
+    ],
+    [
+      "What evidence validates a migration?",
+      "Observed protocol and recovery behaviour under the new policy."
+    ],
+    [
+      "Why record data retention?",
+      "The required confidentiality lifetime affects urgency."
+    ],
+    [
+      "What is a rollback trigger?",
+      "A defined condition for reverting a rollout."
+    ],
+    [
+      "What should you observe after this task? Group services by data retention, owner and dependency.",
+      "The archive, admin access and firmware paths have different priorities."
+    ],
+    [
+      "What should you observe after this task? Choose a pilot and record acceptance and rollback criteria.",
+      "The pilot defines how to verify negotiation, availability and support."
+    ],
+    [
+      "What should you observe after this task? Map milestones to the organisation and regulator in scope.",
+      "The roadmap distinguishes NIST guidance from UK NCSC milestones and records dates as planning inputs."
+    ],
+    [
+      "What do you need before starting?",
+      "Lab 4 or equivalent; The supplied services.csv."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Group services by data retention, owner and dependency."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Choose a pilot and record acceptance and rollback criteria."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "If scope or ownership is unclear, assign a follow-up and avoid claiming the service is migrated."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a fictional milestone table with owners, evidence and dependencies."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Decide how to report progress when a supplier blocks one portfolio item."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What should each roadmap item have?",
+      "choices": [
+        "A generic final date",
+        "An owner, milestones and acceptance evidence",
+        "Only a font colour"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Which service gets confidentiality priority?",
+      "choices": [
+        "A long-lived confidential archive",
+        "A public brochure",
+        "All public status pages first"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does a supplier blocker require?",
+      "choices": [
+        "An unreported delay",
+        "Automatic deprecation of every certificate",
+        "A tracked dependency and mitigation"
+      ],
+      "correct": 2
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Plan an organisational PQC migration. My completion record covers the lab quiz."
+}

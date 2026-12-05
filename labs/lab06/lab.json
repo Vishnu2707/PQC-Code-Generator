@@ -1,0 +1,142 @@
+{
+  "slug": "cbom-inventory",
+  "aliases": [],
+  "title": "Build a cryptographic inventory",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "CBOM",
+    "CycloneDX",
+    "Inventory"
+  ],
+  "summary": "Turn sample observations into a cryptographic bill of materials and map them to an owner.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "The supplied observations.csv"
+  ],
+  "objectives": [
+    "Inspect observations.csv and count services with quantum-vulnerable public-key mechanisms.",
+    "Group rows by purpose, then create a draft inventory with service, algorithm, owner and evidence."
+  ],
+  "tasks": [
+    {
+      "instruction": "Inspect observations.csv and count services with quantum-vulnerable public-key mechanisms.",
+      "command": "cat observations.csv",
+      "expected": "Two rows use RSA or X25519. The AES row has a different review concern."
+    },
+    {
+      "instruction": "Group rows by purpose, then create a draft inventory with service, algorithm, owner and evidence.",
+      "command": "",
+      "expected": "At least one key establishment, authentication and data encryption asset are listed."
+    },
+    {
+      "instruction": "Mark missing evidence and schedule a runtime check.",
+      "command": "",
+      "expected": "The unknown owner and any version assumptions are tracked as review items."
+    }
+  ],
+  "verification": "The unknown owner and any version assumptions are tracked as review items.",
+  "troubleshooting": "One observed algorithm may be enabled and still unused. Record both configuration and runtime evidence.",
+  "reflect": "Decide how the inventory is refreshed after each deploy.",
+  "portfolio": "Publish an anonymised inventory with a short note on evidence confidence.",
+  "instructor": "Have learners label observed facts and inferred dependencies separately.",
+  "references": [
+    {
+      "title": "CycloneDX CBOM",
+      "url": "https://cyclonedx.org/capabilities/cbom/"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a CBOM?",
+      "An inventory of cryptographic assets and relationships."
+    ],
+    [
+      "What makes an observation actionable?",
+      "A named owner and evidence."
+    ],
+    [
+      "Why record purpose?",
+      "One algorithm can be used in different contexts."
+    ],
+    [
+      "What is a discovery blind spot?",
+      "An asset that scans or observations fail to cover."
+    ],
+    [
+      "Why collect runtime evidence?",
+      "Configuration does not establish what was negotiated."
+    ],
+    [
+      "What should an inventory avoid storing?",
+      "Private keys or secret values."
+    ],
+    [
+      "What should you observe after this task? Inspect observations.csv and count services with quantum-vulnerable public-key mechanisms.",
+      "Two rows use RSA or X25519. The AES row has a different review concern."
+    ],
+    [
+      "What should you observe after this task? Group rows by purpose, then create a draft inventory with service, algorithm, owner and evidence.",
+      "At least one key establishment, authentication and data encryption asset are listed."
+    ],
+    [
+      "What should you observe after this task? Mark missing evidence and schedule a runtime check.",
+      "The unknown owner and any version assumptions are tracked as review items."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; The supplied observations.csv."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Inspect observations.csv and count services with quantum-vulnerable public-key mechanisms."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Group rows by purpose, then create a draft inventory with service, algorithm, owner and evidence."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "One observed algorithm may be enabled and still unused. Record both configuration and runtime evidence."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Publish an anonymised inventory with a short note on evidence confidence."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Decide how the inventory is refreshed after each deploy."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which evidence best supports a negotiated group?",
+      "choices": [
+        "A verified handshake observation",
+        "A project logo",
+        "A package name alone"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Who acts on an inventory issue?",
+      "choices": [
+        "The spreadsheet file itself",
+        "Every end user",
+        "The assigned service owner"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which entry calls for a separate symmetric review?",
+      "choices": [
+        "X25519",
+        "AES",
+        "RSA"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Build a cryptographic inventory. My completion record covers the lab quiz."
+}

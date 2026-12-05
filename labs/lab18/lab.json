@@ -1,0 +1,142 @@
+{
+  "slug": "hybrid-tamarin",
+  "aliases": [],
+  "title": "Model a hybrid handshake in Tamarin",
+  "duration": "45 minutes",
+  "difficulty": "Advanced",
+  "tags": [
+    "Tamarin",
+    "FormalMethods",
+    "TLS"
+  ],
+  "summary": "Check a symbolic model that releases a combined secret only when both modelled components are known.",
+  "revision": 1,
+  "prerequisites": [
+    "Tamarin Prover installed",
+    "The supplied hybrid.spthy toy model"
+  ],
+  "objectives": [
+    "Read the rules and identify the two fresh inputs.",
+    "Run the proof."
+  ],
+  "tasks": [
+    {
+      "instruction": "Read the rules and identify the two fresh inputs.",
+      "command": "cat hybrid.spthy",
+      "expected": "The model uses two fresh symbolic secrets and a public combining function."
+    },
+    {
+      "instruction": "Run the proof.",
+      "command": "tamarin-prover --prove hybrid.spthy",
+      "expected": "The baseline secrecy lemma is verified. TODO(verify) confirm output on the target Tamarin version."
+    },
+    {
+      "instruction": "Explain how revealing both inputs would change the expected result.",
+      "command": "",
+      "expected": "Knowledge of both inputs would permit computing the same symbolic output."
+    }
+  ],
+  "verification": "Knowledge of both inputs would permit computing the same symbolic output.",
+  "troubleshooting": "Check the file with the target Tamarin version and treat unfinished proof output as unresolved.",
+  "reflect": "Describe assumptions the toy model makes about primitives, authentication and the combiner.",
+  "portfolio": "Save the model and result with a paragraph on its limits.",
+  "instructor": "Ask learners to identify what the lemma quantifies over. A symbolic result does not verify a TLS implementation.",
+  "references": [
+    {
+      "title": "Tamarin manual",
+      "url": "https://tamarin-prover.com/manual/"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a symbolic model?",
+      "A model that represents cryptographic operations and messages as terms."
+    ],
+    [
+      "What is a lemma?",
+      "A stated property to verify over model traces."
+    ],
+    [
+      "What is a trace?",
+      "An execution sequence allowed by the model."
+    ],
+    [
+      "What does fresh mean?",
+      "A newly generated symbolic value."
+    ],
+    [
+      "Does this toy model authenticate peers?",
+      "It models confidentiality of a combined symbolic term."
+    ],
+    [
+      "What is revealed publicly in the baseline?",
+      "Only one of the two inputs."
+    ],
+    [
+      "What should you observe after this task? Read the rules and identify the two fresh inputs.",
+      "The model uses two fresh symbolic secrets and a public combining function."
+    ],
+    [
+      "What should you observe after this task? Run the proof.",
+      "The baseline secrecy lemma is verified. TODO(verify) confirm output on the target Tamarin version."
+    ],
+    [
+      "What should you observe after this task? Explain how revealing both inputs would change the expected result.",
+      "Knowledge of both inputs would permit computing the same symbolic output."
+    ],
+    [
+      "What do you need before starting?",
+      "Tamarin Prover installed; The supplied hybrid.spthy toy model."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Read the rules and identify the two fresh inputs."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Run the proof."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Check the file with the target Tamarin version and treat unfinished proof output as unresolved."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Save the model and result with a paragraph on its limits."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Describe assumptions the toy model makes about primitives, authentication and the combiner."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What does a verified lemma cover?",
+      "choices": [
+        "Traces of the model and its assumptions",
+        "Every implementation of TLS",
+        "A production deployment by default"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does the baseline reveal?",
+      "choices": [
+        "Both component secrets",
+        "The combined key",
+        "One symbolic component"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What should accompany a proof result?",
+      "choices": [
+        "The private keys of a live server",
+        "The model and scope assumptions",
+        "Only a screenshot"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Model a hybrid handshake in Tamarin. My completion record covers the lab quiz."
+}

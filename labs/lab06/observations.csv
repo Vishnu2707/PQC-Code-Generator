@@ -1,0 +1,4 @@
+service,purpose,observed_algorithm,owner,evidence
+web-gateway,key establishment,X25519,Platform,client handshake
+firmware-update,authentication,RSA,Devices,verified release manifest
+archive,data encryption,AES,unknown,configuration label

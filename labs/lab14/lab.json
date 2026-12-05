@@ -1,0 +1,144 @@
+{
+  "slug": "mldsa-jose-cose",
+  "aliases": [],
+  "title": "Verify ML-DSA in JWT and COSE",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "JWT",
+    "JOSE",
+    "COSE",
+    "ML-DSA"
+  ],
+  "summary": "Compare RFC 9964 token encodings and test a generator example against changed payloads.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "Matching liboqs install",
+    "PQC Arcade Generator"
+  ],
+  "objectives": [
+    "Download Python, ML-DSA-44, JWT and COSE signing. Install dependencies in a virtual environment.",
+    "Run the generated source and test suite."
+  ],
+  "tasks": [
+    {
+      "instruction": "Download Python, ML-DSA-44, JWT and COSE signing. Install dependencies in a virtual environment.",
+      "command": "python -m pip install -r requirements.txt",
+      "expected": "The dependencies install from the generated pins."
+    },
+    {
+      "instruction": "Run the generated source and test suite.",
+      "command": "python main.py\npython tests.py",
+      "expected": "JWT and COSE examples round trip and reject changed data."
+    },
+    {
+      "instruction": "Write a verifier policy for the application.",
+      "command": "",
+      "expected": "The policy pins acceptable algorithm and key and checks JWT issuer, audience and expiry."
+    }
+  ],
+  "verification": "The policy pins acceptable algorithm and key and checks JWT issuer, audience and expiry.",
+  "troubleshooting": "Inspect the output and the selected token format. Check both peers implement the same RFC profile.",
+  "reflect": "Decide how to handle older clients during key and algorithm rotation.",
+  "portfolio": "Show a token acceptance table with claims and trust policy.",
+  "instructor": "Use local test keys only. A verified JWT can still be expired or intended for another audience.",
+  "references": [
+    {
+      "title": "RFC 9964",
+      "url": "https://www.rfc-editor.org/rfc/rfc9964.html"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is JOSE?",
+      "A family of JSON-based signing and encryption formats."
+    ],
+    [
+      "What format does COSE use?",
+      "CBOR."
+    ],
+    [
+      "Is every signed JWT confidential?",
+      "Signing provides integrity and authenticity under a key."
+    ],
+    [
+      "What does aud represent?",
+      "The intended audience."
+    ],
+    [
+      "Why pin an acceptable algorithm?",
+      "A token header is input and cannot choose policy."
+    ],
+    [
+      "What is a COSE signing input built from?",
+      "A defined structure incorporating headers and payload."
+    ],
+    [
+      "What should you observe after this task? Download Python, ML-DSA-44, JWT and COSE signing. Install dependencies in a virtual environment.",
+      "The dependencies install from the generated pins."
+    ],
+    [
+      "What should you observe after this task? Run the generated source and test suite.",
+      "JWT and COSE examples round trip and reject changed data."
+    ],
+    [
+      "What should you observe after this task? Write a verifier policy for the application.",
+      "The policy pins acceptable algorithm and key and checks JWT issuer, audience and expiry."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; Matching liboqs install; PQC Arcade Generator."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Download Python, ML-DSA-44, JWT and COSE signing. Install dependencies in a virtual environment."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Run the generated source and test suite."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Inspect the output and the selected token format. Check both peers implement the same RFC profile."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Show a token acceptance table with claims and trust policy."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Decide how to handle older clients during key and algorithm rotation."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What must a JWT consumer still check after signature verification?",
+      "choices": [
+        "The original ZIP download time",
+        "Issuer, audience and expiry policy",
+        "Font size"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What encoding family underlies COSE?",
+      "choices": [
+        "CBOR",
+        "CSV",
+        "SMTP"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Which RFC covers ML-DSA in both formats?",
+      "choices": [
+        "RFC 10024",
+        "RFC 8446",
+        "RFC 9964"
+      ],
+      "correct": 2
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Verify ML-DSA in JWT and COSE. My completion record covers the lab quiz."
+}

@@ -91,3 +91,47 @@ class PlaygroundTests(TestCase):
             response = self.post(path, {"algorithm": "ml-kem-768"})
         self.assertEqual(response.status_code, 429)
         self.assertIn("Retry-After", response.headers)
+
+
+class LabTests(TestCase):
+    def test_curriculum_and_repeatable_downloads(self):
+        from io import BytesIO
+        from zipfile import ZipFile
+
+        from .lab_catalog import LABS, lab_zip
+
+        self.assertEqual(len(LABS), 22)
+        self.assertEqual(len({lab["slug"] for lab in LABS}), 22)
+        for lab in LABS:
+            with self.subTest(lab=lab["slug"]):
+                self.assertIn(len(lab["flashcards"]), range(15, 31))
+                self.assertEqual(self.client.get(f'/labs/{lab["slug"]}/').status_code, 200)
+                archive = lab_zip(lab)
+                self.assertEqual(archive, lab_zip(lab))
+                with ZipFile(BytesIO(archive)) as records:
+                    self.assertIn("README.md", records.namelist())
+        self.assertRedirects(self.client.get("/labs/hybrid-tls-kyber-ecdhe/"), "/labs/hybrid-tls/", status_code=301)
+
+    def test_credential_pass_failure_retry_and_public_verification(self):
+        from .lab_catalog import LAB_BY_SLUG
+        from .models import LabCompletion
+
+        path = "/labs/hybrid-tls/"
+        answers = {
+            f"answer{i}": question["correct"]
+            for i, question in enumerate(LAB_BY_SLUG["hybrid-tls"]["quiz"], start=1)
+        }
+        with self.settings(LAB_CREDENTIALS_ENABLED=False):
+            self.assertEqual(self.client.post(path, answers).status_code, 200)
+            self.assertFalse(LabCompletion.objects.exists())
+        with self.settings(LAB_CREDENTIALS_ENABLED=True):
+            self.assertEqual(self.client.post(path, {}).status_code, 200)
+            self.assertFalse(LabCompletion.objects.exists())
+            first = self.client.post(path, answers)
+            self.assertEqual(first.status_code, 302)
+            self.assertRedirects(self.client.post(path, answers), first.url)
+            self.assertEqual(LabCompletion.objects.count(), 1)
+            self.assertContains(self.client.get("/labs/"), "Completed")
+        self.client.cookies.clear()
+        self.assertContains(self.client.get(first.url), "LAB COMPLETION RECORD")
+        self.assertEqual(self.client.get(first.url + "badge.svg")["Content-Type"], "image/svg+xml")

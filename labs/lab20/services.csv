@@ -1,0 +1,4 @@
+service,purpose,confidentiality_years,owner,dependency
+archive,confidential data transfer,12,Records,Managed transport
+admin,persistent administrator access,0,Platform,SSH client fleet
+firmware,release authentication,0,Devices,Bootloader support

@@ -45,7 +45,7 @@
             {{ lab.duration }}
           </span>
           <span class="text-[12px] underline opacity-80 group-hover:opacity-100">
-            View →
+            {% if lab.passed %}Completed{% else %}View{% endif %}
           </span>
         </div>
 

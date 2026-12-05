@@ -1,0 +1,141 @@
+{
+  "slug": "hybrid-ssh",
+  "aliases": [],
+  "title": "Hybrid key exchange in SSH",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "SSH",
+    "ML-KEM"
+  ],
+  "summary": "Inspect OpenSSH capabilities and verify a negotiated group on an authorised test server. The profile combines X25519 and ML-KEM (formerly Kyber).",
+  "revision": 1,
+  "prerequisites": [
+    "OpenSSH 10 client",
+    "An SSH account on a local test VM with a verified host key"
+  ],
+  "objectives": [
+    "List supported key exchange methods.",
+    "Connect to your local VM using only the hybrid option. Replace lab-vm with its configured local alias."
+  ],
+  "tasks": [
+    {
+      "instruction": "List supported key exchange methods.",
+      "command": "ssh -Q kex | grep -Fx mlkem768x25519-sha256",
+      "expected": "The client lists mlkem768x25519-sha256."
+    },
+    {
+      "instruction": "Connect to your local VM using only the hybrid option. Replace lab-vm with its configured local alias.",
+      "command": "ssh -v -o KexAlgorithms=mlkem768x25519-sha256 lab-vm true",
+      "expected": "The debug output names the requested KEX algorithm. Host authentication also succeeds."
+    },
+    {
+      "instruction": "Read the host key line and record both mechanisms.",
+      "command": "",
+      "expected": "Your worksheet names a KEX method and a separate server host key algorithm."
+    }
+  ],
+  "verification": "Your worksheet names a KEX method and a separate server host key algorithm.",
+  "troubleshooting": "Confirm the VM also offers the method and resolve host key mismatches through the lab's trusted setup.",
+  "reflect": "Decide how to detect any fallback before changing fleet-wide SSH policy.",
+  "portfolio": "Record client and server versions with redacted negotiation logs.",
+  "instructor": "Use only hosts assigned for the lab. Keep host key checks enabled.",
+  "references": [
+    {
+      "title": "OpenSSH release notes",
+      "url": "https://www.openssh.com/releasenotes.html"
+    }
+  ],
+  "flashcards": [
+    [
+      "What does ssh -Q kex show?",
+      "Key exchange algorithms supported by the local client."
+    ],
+    [
+      "What shows the selected algorithm?",
+      "The negotiation line in verbose output."
+    ],
+    [
+      "What authenticates the remote endpoint?",
+      "A host key trusted by the client."
+    ],
+    [
+      "Why use an isolated VM?",
+      "You can test policy without locking out production."
+    ],
+    [
+      "What is an offered list?",
+      "The mechanisms a peer proposes in negotiation."
+    ],
+    [
+      "Why record versions?",
+      "Support and defaults change across releases."
+    ],
+    [
+      "What should you observe after this task? List supported key exchange methods.",
+      "The client lists mlkem768x25519-sha256."
+    ],
+    [
+      "What should you observe after this task? Connect to your local VM using only the hybrid option. Replace lab-vm with its configured local alias.",
+      "The debug output names the requested KEX algorithm. Host authentication also succeeds."
+    ],
+    [
+      "What should you observe after this task? Read the host key line and record both mechanisms.",
+      "Your worksheet names a KEX method and a separate server host key algorithm."
+    ],
+    [
+      "What do you need before starting?",
+      "OpenSSH 10 client; An SSH account on a local test VM with a verified host key."
+    ],
+    [
+      "What is the lab's first objective?",
+      "List supported key exchange methods."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Connect to your local VM using only the hybrid option. Replace lab-vm with its configured local alias."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Confirm the VM also offers the method and resolve host key mismatches through the lab's trusted setup."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Record client and server versions with redacted negotiation logs."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Decide how to detect any fallback before changing fleet-wide SSH policy."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What verifies a negotiated KEX?",
+      "choices": [
+        "The hostname length",
+        "The debug negotiation line",
+        "An installed package name alone"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Does the hybrid KEX replace host authentication?",
+      "choices": [
+        "Host key validation remains separate",
+        "All host keys are replaced automatically",
+        "Host identity is read from the KEX label"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Which target belongs in the command?",
+      "choices": [
+        "An arbitrary internet host",
+        "The local public key path",
+        "An authorised local test VM"
+      ],
+      "correct": 2
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Hybrid key exchange in SSH. My completion record covers the lab quiz."
+}

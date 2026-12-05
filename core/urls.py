@@ -1,5 +1,5 @@
 from django.urls import path
-from . import api, views
+from . import api, lab_views, views
 
 urlpatterns = [
     path("", views.home_view, name="home"),
@@ -15,6 +15,9 @@ urlpatterns = [
     path("api/sign/demo", api.demo, {"kind": "sign"}, name="api_sign_demo"),
     path("api/schema/", api.schema, name="api_schema"),
     path("api-playground/", views.api_playground_view, name="api_playground"),
-    path("labs/", views.labs_list_view, name="labs_list"),
-    path("labs/<slug:slug>/", views.lab_detail_view, name="lab_detail"),
+    path("labs/", lab_views.index, name="labs_list"),
+    path("labs/verify/<uuid:credential>/", lab_views.certificate, name="lab_certificate"),
+    path("labs/verify/<uuid:credential>/badge.svg", lab_views.badge, name="lab_badge"),
+    path("labs/<slug:slug>/download/", lab_views.download, name="lab_download"),
+    path("labs/<slug:slug>/", lab_views.detail, name="lab_detail"),
 ]

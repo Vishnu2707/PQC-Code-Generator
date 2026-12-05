@@ -1,0 +1,18 @@
+theory HybridToy
+begin
+
+functions: combine/2
+
+rule Establish:
+  [ Fr(~first), Fr(~second) ]
+  --[ Established(combine(~first, ~second)) ]->
+  [ Out(~first) ]
+
+lemma established_example:
+  exists-trace
+  "Ex secret #i. Established(secret) @ i"
+
+lemma secrecy:
+  "All secret #i. Established(secret) @ i ==> not (Ex #j. K(secret) @ j)"
+
+end
