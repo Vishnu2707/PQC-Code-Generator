@@ -7,6 +7,8 @@ db.sqlite3
 
 # Virtual env
 venv/
+.venv/
+.venv312/
 .env
 
 # VSCode

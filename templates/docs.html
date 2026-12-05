@@ -356,7 +356,7 @@ assert ok
     <h2 id="usecases" class="crt-title mt-10 mb-2">Core PQC use cases in real systems</h2>
 
     <ul>
-      <li><strong>TLS &amp; VPNs</strong> — hybrid key exchange (X25519 + Kyber).</li>
+      <li><strong>TLS &amp; VPNs</strong> — hybrid key exchange (X25519MLKEM768).</li>
       <li><strong>APIs</strong> — PQC-based mTLS, signed JWTs with ML-DSA/Falcon.</li>
       <li><strong>DevOps</strong> — signed container images, artefacts, and manifests.</li>
       <li><strong>IoT / Edge</strong> — firmware updates signed with Dilithium/Falcon.</li>
@@ -377,7 +377,7 @@ assert ok
         (health, finance, government, identity).
       </li>
       <li>
-        <strong>Pilot hybrid</strong> — enable X25519+Kyber in one environment,
+        <strong>Pilot hybrid</strong> — enable X25519MLKEM768 in one environment,
         and ECDSA+Dilithium signatures where possible.
       </li>
       <li>
@@ -395,6 +395,8 @@ assert ok
     </p>
 
 
+    <p>For US federal transition guidance, see the <a href="https://csrc.nist.gov/pubs/ir/8547/final">final NIST IR 8547</a>.</p>
+
     <!-- HYBRID -->
     <h2 id="hybrid" class="crt-title mt-10 mb-2">Hybrid crypto — don’t rip, layer</h2>
 
@@ -404,7 +406,7 @@ assert ok
     </p>
 
     <ul>
-      <li><strong>Key exchange:</strong> X25519 + Kyber → combine both shared secrets into one.</li>
+      <li><strong>Key exchange:</strong> <a href="https://www.rfc-editor.org/rfc/rfc10024.html">X25519MLKEM768 (RFC 10024)</a> combines X25519 and ML-KEM-768 in TLS 1.3.</li>
       <li><strong>Signatures:</strong> ECDSA + Dilithium → send both signatures for a transition period.</li>
     </ul>
 
@@ -450,7 +452,7 @@ assert ok
     </p>
 
     <ul>
-      <li><strong>Transport</strong> — mTLS with hybrid X25519+Kyber key exchange.</li>
+      <li><strong>Transport</strong> — mTLS with hybrid X25519MLKEM768 key exchange.</li>
       <li><strong>Application</strong> — signed tokens or signed requests using Dilithium/Falcon.</li>
     </ul>
 
@@ -525,29 +527,22 @@ assert ss_client == ss_server
     <h2 id="diagrams" class="crt-title mt-12 mb-3 tracking-widest">ASCII diagrams</h2>
 
     <p class="text-[13px]">
-      High-level view of a hybrid TLS handshake with Kyber:
+      TLS 1.3 key shares for X25519MLKEM768:
     </p>
 
 <pre class="pixel-border bg-[#fff7db] p-3 md:p-4 text-[11px] leading-relaxed overflow-x-auto"><code>
 Client                                     Server
 ------                                     ------
 
-ClientHello  --------------------------&gt;  supported: X25519 + Kyber
-                       (classical + PQC suites advertised)
+ClientHello  --------------------------&gt;  ML-KEM-768 encapsulation key
+                                           and client X25519 share
 
-                     &lt;------------------  ServerHello + Kyber public key
+             &lt;--------------------------  ServerHello with ML-KEM-768
+                                           ciphertext and server X25519 share
 
-# Classical ECDH key
-ECDH(X25519)  ------------------------->  shared_secret_classical
-
-# PQC KEM key
-Kyber.encaps(pk_server)  ------------->  ciphertext, ss_client
-Kyber.decaps(ciphertext, sk_server)  --  ss_server
-
-# Combine
-master_secret = HKDF(ss_classical || ss_pqc)
-
-... derive TLS keys and start encrypted application data ...
+The client decapsulates the ciphertext. Both peers compute the X25519
+shared secret and feed ML-KEM secret || X25519 secret into the TLS 1.3
+key schedule. TLS authentication and Finished messages still apply.
 </code></pre>
 
 
@@ -573,7 +568,7 @@ master_secret = HKDF(ss_classical || ss_pqc)
       </div>
       <div>
         <dt class="font-semibold">Hybrid</dt>
-        <dd>Combining classical and PQC algorithms (for example X25519 + Kyber).</dd>
+        <dd>Combining classical and PQC algorithms (for example X25519MLKEM768).</dd>
       </div>
       <div>
         <dt class="font-semibold">HNDL</dt>

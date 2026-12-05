@@ -174,8 +174,10 @@ if __name__ == "__main__":
 '''
 
 
-PYTHON_REQUIREMENTS = """pqcrypto>=0.3.0
-cryptography>=42.0.0
+PYTHON_REQUIREMENTS = """pqcrypto==0.4.0
+cryptography==51.0.1
+cffi==2.1.1
+pycparser==3.12
 """
 
 
@@ -410,9 +412,6 @@ def generate_code(config: CodeGenConfig) -> CodeGenResult:
         scenario_line = use_case_description
         demo_body = _kem_demo_body(use_case)
 
-        # Indent body inside demo()
-        indented_demo_body = "\n".join("    " + line for line in demo_body.splitlines())
-
         # Build main.py content
         main_py = PYTHON_KEM_TEMPLATE.format(
             kem_module=kem_module,
@@ -420,7 +419,7 @@ def generate_code(config: CodeGenConfig) -> CodeGenResult:
             use_case_description=use_case_description,
             demo_title=demo_title,
             scenario_line=scenario_line,
-            demo_body=indented_demo_body,
+            demo_body=demo_body,
         )
 
         # Tests

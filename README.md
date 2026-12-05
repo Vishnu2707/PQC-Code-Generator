@@ -99,7 +99,11 @@ cd PQC-Code-Generator
 ### Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pyenv install -s 3.12.16
+pyenv shell 3.12.16
+python -m venv .venv312
+source .venv312/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ### Run the development server
@@ -198,7 +202,8 @@ General advice:
 * Never log private keys
 * Validate key sizes & parameters
 * Benchmark in your environment
-* Use hybrid mode during migration (X25519 + Kyber)
+* For hybrid TLS 1.3, use X25519MLKEM768 ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)).
+* For US federal transition guidance, see the [final NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final).
 * Treat PQC as part of a *defence-in-depth* strategy
 * Review generated code for production deployments
 
