@@ -1,0 +1,146 @@
+{
+  "slug": "pqc-x509",
+  "aliases": [],
+  "title": "ML-DSA and composite X.509 certificates",
+  "duration": "45 minutes",
+  "difficulty": "Advanced",
+  "tags": [
+    "X.509",
+    "ML-DSA",
+    "PKI"
+  ],
+  "summary": "Issue a disposable ML-DSA certificate and inspect the algorithms used for public key and signature fields.",
+  "revision": 1,
+  "prerequisites": [
+    "OpenSSL 3.5 or later",
+    "Local shell"
+  ],
+  "objectives": [
+    "Generate a temporary ML-DSA certificate and private key.",
+    "Inspect its fields and verify it under explicit local trust."
+  ],
+  "tasks": [
+    {
+      "instruction": "Generate a temporary ML-DSA certificate and private key.",
+      "command": "openssl req -x509 -newkey ML-DSA-44 -noenc -subj /CN=lab.example -addext subjectAltName=DNS:lab.example -days 1 -keyout key.pem -out cert.pem",
+      "expected": "A one-day self-signed certificate and private key."
+    },
+    {
+      "instruction": "Inspect its fields and verify it under explicit local trust.",
+      "command": "openssl x509 -in cert.pem -noout -text\nopenssl verify -CAfile cert.pem -verify_hostname lab.example cert.pem",
+      "expected": "ML-DSA-44 appears in the certificate and local verification returns OK."
+    },
+    {
+      "instruction": "Compare the single algorithm profile with ML-DSA-65 plus Ed25519 in RFC 10073.",
+      "command": "",
+      "expected": "The composite profile uses its own identifier and encoding."
+    }
+  ],
+  "verification": "The composite profile uses its own identifier and encoding.",
+  "troubleshooting": "If verification fails, compare the expected hostname and the subject alternative name.",
+  "reflect": "List all verifiers that would need support before changing a real CA profile.",
+  "portfolio": "Share a redacted certificate inspection and compatibility checklist.",
+  "instructor": "Use a disposable trust store. Explain the difference between a lab trust anchor and public trust.",
+  "references": [
+    {
+      "title": "RFC 9881",
+      "url": "https://www.rfc-editor.org/rfc/rfc9881.html"
+    },
+    {
+      "title": "RFC 10073",
+      "url": "https://www.rfc-editor.org/rfc/rfc10073.html"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is SubjectPublicKeyInfo?",
+      "The certificate field carrying the key and algorithm identifier."
+    ],
+    [
+      "What does a signature algorithm identifier describe?",
+      "The mechanism used for the certificate signature."
+    ],
+    [
+      "What is a SAN?",
+      "A subject alternative name, such as a DNS identity."
+    ],
+    [
+      "What is a trust anchor?",
+      "A key or certificate accepted by local policy as a starting point for trust."
+    ],
+    [
+      "What is a composite signature profile?",
+      "A standardised combination with specific key and signature encodings."
+    ],
+    [
+      "What can block certificate deployment?",
+      "A verifier without support for the selected identifiers or encodings."
+    ],
+    [
+      "What should you observe after this task? Generate a temporary ML-DSA certificate and private key.",
+      "A one-day self-signed certificate and private key."
+    ],
+    [
+      "What should you observe after this task? Inspect its fields and verify it under explicit local trust.",
+      "ML-DSA-44 appears in the certificate and local verification returns OK."
+    ],
+    [
+      "What should you observe after this task? Compare the single algorithm profile with ML-DSA-65 plus Ed25519 in RFC 10073.",
+      "The composite profile uses its own identifier and encoding."
+    ],
+    [
+      "What do you need before starting?",
+      "OpenSSL 3.5 or later; Local shell."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Generate a temporary ML-DSA certificate and private key."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Inspect its fields and verify it under explicit local trust."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "If verification fails, compare the expected hostname and the subject alternative name."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a redacted certificate inspection and compatibility checklist."
+    ],
+    [
+      "What assumption should you revisit?",
+      "List all verifiers that would need support before changing a real CA profile."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What must match for hostname validation?",
+      "choices": [
+        "The ZIP name and key path",
+        "The hostname and KEM bytes",
+        "The expected hostname and a certificate DNS SAN"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which RFC covers the composite profiles?",
+      "choices": [
+        "FIPS 203",
+        "RFC 10073",
+        "RFC 10024"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What does -CAfile provide here?",
+      "choices": [
+        "An explicit trust anchor for the lab",
+        "A private key",
+        "A new signature algorithm"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on ML-DSA and composite X.509 certificates. My completion record covers the lab quiz."
+}

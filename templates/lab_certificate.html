@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="pixel-border bg-[#fffdf3] p-6 space-y-4 mt-6">
+  <h1 class="title-pixel text-sm text-[var(--pqc-accent-2)]">LAB COMPLETION RECORD</h1>
+  <h2 class="text-2xl font-semibold">{{ award.lab_title }}</h2>
+  <p>PQC Arcade recorded a passing score on this lab's server-checked quiz.</p>
+  <dl class="font-mono text-sm space-y-1">
+    <dt>Credential ID</dt><dd class="break-all">{{ award.pk }}</dd>
+    <dt>Lab revision</dt><dd>{{ award.lab_revision }}</dd>
+    <dt>Issued on</dt><dd>{{ award.issued_at|date:"Y-m-d" }} UTC</dd>
+    <dt>Verification URL</dt><dd class="break-all">{{ verify_url }}</dd>
+  </dl>
+  <a href="{% url 'lab_badge' award.pk %}" class="pixel-button bg-[#ffcb77] px-4 py-2 inline-block" download>Download SVG badge</a>
+  <a href="{% url 'lab_detail' award.lab_slug %}" class="underline px-2">Open lab</a>
+</section>
+{% endblock %}

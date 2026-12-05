@@ -13,6 +13,7 @@ def make_zip_from_files(files_dict: dict) -> bytes:
 
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as zipf:
         for filename, content in files_dict.items():
-            zipf.writestr(filename, content)
+            entry = zipfile.ZipInfo(filename, date_time=(1980, 1, 1, 0, 0, 0))
+            zipf.writestr(entry, content, compress_type=zipfile.ZIP_DEFLATED)
 
     return buffer.getvalue()

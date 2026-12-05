@@ -1,0 +1,143 @@
+{
+  "slug": "harvest-now-decrypt-later",
+  "aliases": [
+    "break-old-crypto-store-now-decrypt-later"
+  ],
+  "title": "Harvest-now-decrypt-later risk",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "Risk",
+    "Inventory"
+  ],
+  "summary": "Use a time-to-exposure worksheet to prioritise confidential data for migration.",
+  "revision": 1,
+  "prerequisites": [
+    "Spreadsheet or paper",
+    "A fictional inventory"
+  ],
+  "objectives": [
+    "Record 12 years of confidentiality and 4 years to migrate against a 10-year threat scenario.",
+    "Repeat for a public brochure with a confidentiality lifetime of zero and a one-year change window."
+  ],
+  "tasks": [
+    {
+      "instruction": "Record 12 years of confidentiality and 4 years to migrate against a 10-year threat scenario.",
+      "command": "",
+      "expected": "The planning inequality is 12 + 4 > 10."
+    },
+    {
+      "instruction": "Repeat for a public brochure with a confidentiality lifetime of zero and a one-year change window.",
+      "command": "",
+      "expected": "The total is 1 year, below the same ten-year scenario."
+    },
+    {
+      "instruction": "Change the threat scenario to five years and record which results change.",
+      "command": "",
+      "expected": "The archive still exceeds the horizon. The public brochure still falls below it."
+    }
+  ],
+  "verification": "The archive still exceeds the horizon. The public brochure still falls below it.",
+  "troubleshooting": "Use the same unit for all terms. Treat the threat horizon as a scenario with uncertainty.",
+  "reflect": "Recalculate after splitting migration into a quick transport upgrade and a slower archival redesign.",
+  "portfolio": "Share a prioritised matrix using fictional inputs and the assumptions behind the ordering.",
+  "instructor": "Ask learners to separate data confidentiality lifetime from certificate validity.",
+  "references": [
+    {
+      "title": "NCSC migration timelines",
+      "url": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines"
+    }
+  ],
+  "flashcards": [
+    [
+      "What can an adversary harvest today?",
+      "Encrypted traffic that they can record and retain."
+    ],
+    [
+      "What does data lifetime mean?",
+      "How long the data needs confidentiality."
+    ],
+    [
+      "What does migration time cover?",
+      "Discovery, changes, testing and deployment."
+    ],
+    [
+      "Is the threat horizon a forecast?",
+      "It is a scenario input with uncertainty."
+    ],
+    [
+      "Why are archives different from public brochures?",
+      "The archive can remain sensitive long after capture."
+    ],
+    [
+      "Which variable can a team influence directly?",
+      "Migration time through planning and execution."
+    ],
+    [
+      "What should you observe after this task? Record 12 years of confidentiality and 4 years to migrate against a 10-year threat scenario.",
+      "The planning inequality is 12 + 4 > 10."
+    ],
+    [
+      "What should you observe after this task? Repeat for a public brochure with a confidentiality lifetime of zero and a one-year change window.",
+      "The total is 1 year, below the same ten-year scenario."
+    ],
+    [
+      "What should you observe after this task? Change the threat scenario to five years and record which results change.",
+      "The archive still exceeds the horizon. The public brochure still falls below it."
+    ],
+    [
+      "What do you need before starting?",
+      "Spreadsheet or paper; A fictional inventory."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Record 12 years of confidentiality and 4 years to migrate against a 10-year threat scenario."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Repeat for a public brochure with a confidentiality lifetime of zero and a one-year change window."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Use the same unit for all terms. Treat the threat horizon as a scenario with uncertainty."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a prioritised matrix using fictional inputs and the assumptions behind the ordering."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Recalculate after splitting migration into a quick transport upgrade and a slower archival redesign."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which case gets priority in the worksheet?",
+      "choices": [
+        "The public brochure",
+        "Both are already public",
+        "The 12-year confidential archive"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What does the ten-year horizon represent?",
+      "choices": [
+        "The certificate expiry date",
+        "A scenario to test",
+        "A guaranteed quantum computer delivery date"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What do you add on the left?",
+      "choices": [
+        "Confidentiality lifetime and migration lead time",
+        "Number of users and key bytes",
+        "Certificate validity and signature length"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Harvest-now-decrypt-later risk. My completion record covers the lab quiz."
+}

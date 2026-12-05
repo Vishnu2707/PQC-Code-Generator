@@ -1,0 +1,147 @@
+{
+  "slug": "kat-verification",
+  "aliases": [],
+  "title": "Known-answer and rejection tests for signatures",
+  "duration": "45 minutes",
+  "difficulty": "Advanced",
+  "tags": [
+    "KAT",
+    "ML-DSA",
+    "Verification"
+  ],
+  "summary": "Run a fixed valid verification fixture and controlled rejection cases through liboqs.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "liboqs 0.16.0 and liboqs-python 0.16.0.2",
+    "The supplied fixture.json"
+  ],
+  "objectives": [
+    "Read the fixture source note and identify algorithm, public key, message and signature.",
+    "Run the positive check and fixed negative cases."
+  ],
+  "tasks": [
+    {
+      "instruction": "Read the fixture source note and identify algorithm, public key, message and signature.",
+      "command": "",
+      "expected": "The fixture contains one ML-DSA-44 verification case and no private key."
+    },
+    {
+      "instruction": "Run the positive check and fixed negative cases.",
+      "command": "python verify.py",
+      "expected": "The fixture verifies. A changed message and truncated signature are rejected."
+    },
+    {
+      "instruction": "Add an input-size test at the application boundary before handing bytes to the library.",
+      "command": "",
+      "expected": "An out-of-range length fails normal validation."
+    }
+  ],
+  "verification": "An out-of-range length fails normal validation.",
+  "troubleshooting": "Keep fixture bytes unchanged. Confirm the fixture provenance and library version before baselining results.",
+  "reflect": "Propose a test corpus containing valid cases, boundary lengths and expected rejection cases.",
+  "portfolio": "Share a fixture inventory and CI verification summary.",
+  "instructor": "This locally generated fixed fixture checks regression behavior. Use official conformance vectors for validation work.",
+  "references": [
+    {
+      "title": "FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    },
+    {
+      "title": "Open Quantum Safe liboqs",
+      "url": "https://github.com/open-quantum-safe/liboqs"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a known-answer test?",
+      "A check with fixed inputs and a known expected result."
+    ],
+    [
+      "What is a negative test?",
+      "A test expecting a controlled rejection."
+    ],
+    [
+      "What does the verification fixture contain?",
+      "A message, public key and signature."
+    ],
+    [
+      "Why check input sizes at the boundary?",
+      "Early validation gives a defined rejection path."
+    ],
+    [
+      "Why retain provenance?",
+      "Reviewers need to reproduce or trust the fixture source."
+    ],
+    [
+      "What does a passing fixture cover?",
+      "The supplied case for the tested implementation."
+    ],
+    [
+      "What should you observe after this task? Read the fixture source note and identify algorithm, public key, message and signature.",
+      "The fixture contains one ML-DSA-44 verification case and no private key."
+    ],
+    [
+      "What should you observe after this task? Run the positive check and fixed negative cases.",
+      "The fixture verifies. A changed message and truncated signature are rejected."
+    ],
+    [
+      "What should you observe after this task? Add an input-size test at the application boundary before handing bytes to the library.",
+      "An out-of-range length fails normal validation."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; liboqs 0.16.0 and liboqs-python 0.16.0.2; The supplied fixture.json."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Read the fixture source note and identify algorithm, public key, message and signature."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Run the positive check and fixed negative cases."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Keep fixture bytes unchanged. Confirm the fixture provenance and library version before baselining results."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a fixture inventory and CI verification summary."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Propose a test corpus containing valid cases, boundary lengths and expected rejection cases."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What should happen to a changed message?",
+      "choices": [
+        "The verifier silently signs it",
+        "It becomes a new approved vector",
+        "Signature verification rejects it"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What secret does a verifier fixture need?",
+      "choices": [
+        "The service secret key",
+        "No private signing key",
+        "The production signing key"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Where should size limits be checked?",
+      "choices": [
+        "At the application parsing boundary",
+        "After deployment only",
+        "Only in the README"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Known-answer and rejection tests for signatures. My completion record covers the lab quiz."
+}

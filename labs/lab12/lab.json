@@ -1,0 +1,146 @@
+{
+  "slug": "pqc-vpn",
+  "aliases": [],
+  "title": "Plan a hybrid VPN rollout",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "VPN",
+    "WireGuard",
+    "IPsec"
+  ],
+  "summary": "Compare how a WireGuard pre-shared key path and an IKEv2 multiple key exchange path fit different networks.",
+  "revision": 1,
+  "prerequisites": [
+    "VPN fundamentals",
+    "The supplied peers.csv worksheet"
+  ],
+  "objectives": [
+    "Classify lab peers by protocol and ownership.",
+    "For WireGuard, map the Rosenpass supplied pre-shared key lifecycle. For IKEv2, map negotiation capability at both peers."
+  ],
+  "tasks": [
+    {
+      "instruction": "Classify lab peers by protocol and ownership.",
+      "command": "cat peers.csv",
+      "expected": "Both a WireGuard pair and an IKEv2 pair are identified."
+    },
+    {
+      "instruction": "For WireGuard, map the Rosenpass supplied pre-shared key lifecycle. For IKEv2, map negotiation capability at both peers.",
+      "command": "",
+      "expected": "Each path names the change to evaluate and its prerequisites."
+    },
+    {
+      "instruction": "Write a rollback condition and verification plan for each pair.",
+      "command": "",
+      "expected": "The plan includes evidence of key updates or negotiated transforms, plus tunnel health."
+    }
+  ],
+  "verification": "The plan includes evidence of key updates or negotiated transforms, plus tunnel health.",
+  "troubleshooting": "Pin versions and review supported profiles at both peers before treating support as established.",
+  "reflect": "Explain how rollback would be recorded without hiding an unintended downgrade.",
+  "portfolio": "Share a compatibility matrix with a staged rollout and verification evidence fields.",
+  "instructor": "Use this planning lab before changing any live tunnel configuration.",
+  "references": [
+    {
+      "title": "Rosenpass documentation",
+      "url": "https://rosenpass.eu/docs/"
+    },
+    {
+      "title": "IKEv2 multiple key exchanges",
+      "url": "https://www.rfc-editor.org/rfc/rfc9370.html"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a VPN peer?",
+      "One endpoint of an authenticated tunnel."
+    ],
+    [
+      "How can Rosenpass supply a fresh key to WireGuard?",
+      "It can update WireGuard's configured pre-shared key."
+    ],
+    [
+      "What does RFC 9370 cover?",
+      "Use of multiple key exchanges in IKEv2."
+    ],
+    [
+      "What is an interoperability constraint?",
+      "Both ends must support the chosen mechanism and configuration."
+    ],
+    [
+      "What is downgrade monitoring for?",
+      "Detecting negotiation of an older or less preferred path."
+    ],
+    [
+      "What should a rollout preserve?",
+      "Reachability, authentication and a tested recovery route."
+    ],
+    [
+      "What should you observe after this task? Classify lab peers by protocol and ownership.",
+      "Both a WireGuard pair and an IKEv2 pair are identified."
+    ],
+    [
+      "What should you observe after this task? For WireGuard, map the Rosenpass supplied pre-shared key lifecycle. For IKEv2, map negotiation capability at both peers.",
+      "Each path names the change to evaluate and its prerequisites."
+    ],
+    [
+      "What should you observe after this task? Write a rollback condition and verification plan for each pair.",
+      "The plan includes evidence of key updates or negotiated transforms, plus tunnel health."
+    ],
+    [
+      "What do you need before starting?",
+      "VPN fundamentals; The supplied peers.csv worksheet."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Classify lab peers by protocol and ownership."
+    ],
+    [
+      "What is the lab's second objective?",
+      "For WireGuard, map the Rosenpass supplied pre-shared key lifecycle. For IKEv2, map negotiation capability at both peers."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Pin versions and review supported profiles at both peers before treating support as established."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a compatibility matrix with a staged rollout and verification evidence fields."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Explain how rollback would be recorded without hiding an unintended downgrade."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What confirms a VPN profile works?",
+      "choices": [
+        "Evidence from both endpoints and tunnel tests",
+        "A feature checkbox alone",
+        "A ZIP download"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What does Rosenpass update for WireGuard?",
+      "choices": [
+        "A DNS SAN",
+        "An SSH host certificate",
+        "The pre-shared key"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What can a rollback plan prevent?",
+      "choices": [
+        "Need for endpoint testing",
+        "Untracked downgrade and service loss",
+        "All future implementation bugs"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Plan a hybrid VPN rollout. My completion record covers the lab quiz."
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "module-lattice-intuition",
+  "aliases": [],
+  "title": "ML-KEM and noisy equations",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "ML-KEM",
+    "LWE",
+    "Mathematics"
+  ],
+  "summary": "Use tiny modular equations to see why secret recovery with noise differs from exact linear solving. ML-KEM (formerly Kyber) uses structured module lattices.",
+  "revision": 1,
+  "prerequisites": [
+    "Basic modular arithmetic",
+    "Python 3.12"
+  ],
+  "objectives": [
+    "Run the tiny modular equation worksheet.",
+    "Remove the second noisy observation and run it again."
+  ],
+  "tasks": [
+    {
+      "instruction": "Run the tiny modular equation worksheet.",
+      "command": "python toy.py",
+      "expected": "The exact and noisy equations each produce a small set of candidate values."
+    },
+    {
+      "instruction": "Remove the second noisy observation and run it again.",
+      "command": "",
+      "expected": "The candidate set becomes larger or stays the same."
+    },
+    {
+      "instruction": "Compare candidate counts as you increase the allowed error.",
+      "command": "",
+      "expected": "The allowed set cannot shrink when the tolerance increases."
+    }
+  ],
+  "verification": "The allowed set cannot shrink when the tolerance increases.",
+  "troubleshooting": "Use circular distance modulo the public modulus. Compare values near 0 and q - 1.",
+  "reflect": "Explain why brute force in this toy says nothing about practical ML-KEM security.",
+  "portfolio": "Keep a one-page diagram showing exact constraints and noisy bands.",
+  "instructor": "Treat the toy strictly as arithmetic intuition. Use a reviewed library for real KEM work.",
+  "references": [
+    {
+      "title": "FIPS 203",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a modulus?",
+      "The integer that wraps the arithmetic."
+    ],
+    [
+      "What is a noise term?",
+      "A small error added to a relation."
+    ],
+    [
+      "What is the toy secret?",
+      "A single residue chosen from a small set."
+    ],
+    [
+      "What is a module in this setting?",
+      "An algebraic structure supporting combinations over a ring."
+    ],
+    [
+      "What does a KEM output?",
+      "A shared secret via encapsulation and decapsulation."
+    ],
+    [
+      "Is the worksheet an implementation?",
+      "It is a small educational equation exercise."
+    ],
+    [
+      "What should you observe after this task? Run the tiny modular equation worksheet.",
+      "The exact and noisy equations each produce a small set of candidate values."
+    ],
+    [
+      "What should you observe after this task? Remove the second noisy observation and run it again.",
+      "The candidate set becomes larger or stays the same."
+    ],
+    [
+      "What should you observe after this task? Compare candidate counts as you increase the allowed error.",
+      "The allowed set cannot shrink when the tolerance increases."
+    ],
+    [
+      "What do you need before starting?",
+      "Basic modular arithmetic; Python 3.12."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Run the tiny modular equation worksheet."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Remove the second noisy observation and run it again."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Use circular distance modulo the public modulus. Compare values near 0 and q - 1."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Keep a one-page diagram showing exact constraints and noisy bands."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Explain why brute force in this toy says nothing about practical ML-KEM security."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What can happen when tolerance grows?",
+      "choices": [
+        "The modulus must disappear",
+        "The secret must be zero",
+        "More candidates can fit"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What role does noise play?",
+      "choices": [
+        "It signs a certificate",
+        "It changes exact relations into approximate ones",
+        "It supplies a network hostname"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What does ML-KEM establish?",
+      "choices": [
+        "A shared secret",
+        "A verified legal identity",
+        "An artifact signature"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on ML-KEM and noisy equations. My completion record covers the lab quiz."
+}

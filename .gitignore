@@ -4,9 +4,12 @@ __pycache__/
 
 # Django
 db.sqlite3
+staticfiles/
 
 # Virtual env
 venv/
+.venv/
+.venv312/
 .env
 
 # VSCode
@@ -18,3 +21,5 @@ venv/
 # Byte-compiled
 *.pyo
 *.pyd
+.render-liboqs/
+node_modules/

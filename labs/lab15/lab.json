@@ -1,0 +1,142 @@
+{
+  "slug": "crypto-agility",
+  "aliases": [],
+  "title": "Design a swappable crypto layer",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "Agility",
+    "Policy",
+    "Testing"
+  ],
+  "summary": "Use a small policy worksheet to separate algorithm selection, key management and byte encoding.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "The supplied policy.py"
+  ],
+  "objectives": [
+    "Run the explicit allowlist example.",
+    "Add an alternate allowed profile with a distinct key identifier."
+  ],
+  "tasks": [
+    {
+      "instruction": "Run the explicit allowlist example.",
+      "command": "python policy.py",
+      "expected": "The current signer is accepted and an unknown profile is rejected."
+    },
+    {
+      "instruction": "Add an alternate allowed profile with a distinct key identifier.",
+      "command": "",
+      "expected": "Both explicit profiles can be selected and the unknown profile still fails."
+    },
+    {
+      "instruction": "Record first-use and retirement tests for the alternate profile.",
+      "command": "",
+      "expected": "A test plan covers activation, dual verification and legacy retirement."
+    }
+  ],
+  "verification": "A test plan covers activation, dual verification and legacy retirement.",
+  "troubleshooting": "Do not default to a legacy algorithm after validation fails.",
+  "reflect": "Consider when existing signatures still need verification after new signing ends.",
+  "portfolio": "Share an interface sketch with policy and format version responsibilities.",
+  "instructor": "Have learners describe what can be swapped and which protocol wire formats constrain the change.",
+  "references": [
+    {
+      "title": "NIST crypto agility considerations",
+      "url": "https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is crypto agility?",
+      "The ability to replace cryptography in a controlled way."
+    ],
+    [
+      "What does an allowlist do?",
+      "It limits selection to reviewed profiles."
+    ],
+    [
+      "Why version an encoding?",
+      "Verifiers need to determine how to parse existing records."
+    ],
+    [
+      "What does dual verification mean here?",
+      "A verifier accepts two approved profiles during migration."
+    ],
+    [
+      "Why track old verification needs?",
+      "Existing signed artifacts may outlive a rotation window."
+    ],
+    [
+      "What does a rollback rule include?",
+      "When to revert and what evidence determines safety."
+    ],
+    [
+      "What should you observe after this task? Run the explicit allowlist example.",
+      "The current signer is accepted and an unknown profile is rejected."
+    ],
+    [
+      "What should you observe after this task? Add an alternate allowed profile with a distinct key identifier.",
+      "Both explicit profiles can be selected and the unknown profile still fails."
+    ],
+    [
+      "What should you observe after this task? Record first-use and retirement tests for the alternate profile.",
+      "A test plan covers activation, dual verification and legacy retirement."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; The supplied policy.py."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Run the explicit allowlist example."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Add an alternate allowed profile with a distinct key identifier."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Do not default to a legacy algorithm after validation fails."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share an interface sketch with policy and format version responsibilities."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Consider when existing signatures still need verification after new signing ends."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What should happen on an unknown profile?",
+      "choices": [
+        "Reject it explicitly",
+        "Use a silent fallback",
+        "Generate a new key automatically"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What can remain needed after retiring a signer?",
+      "choices": [
+        "New keys for every read",
+        "A different application hostname",
+        "Verification of historical artifacts"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which artifact captures supported choices?",
+      "choices": [
+        "Public marketing copy",
+        "A versioned policy allowlist",
+        "An unreviewed request header"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Design a swappable crypto layer. My completion record covers the lab quiz."
+}

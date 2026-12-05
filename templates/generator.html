@@ -12,9 +12,8 @@
       Choose your algorithm. Press start. Get code.
     </h2>
     <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-3xl">
-      Configure a quantum-safe “build” like selecting a character in an old-school RPG.
-      Pick your algorithm, choose your language and use case, and PQC Arcade generates
-      production-ready Kyber or Dilithium templates — with tests and README included.
+      Generate examples with tests and a README. ML-KEM (formerly Kyber) establishes shared keys.
+      ML-DSA and SLH-DSA sign and verify messages.
     </p>
   </header>
 
@@ -36,12 +35,9 @@
           id="algorithm-select"
           class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
-          <option value="kyber512">Kyber-512 (KEM)</option>
-          <option value="kyber768" selected>Kyber-768 (KEM)</option>
-          <option value="kyber1024">Kyber-1024 (KEM)</option>
-          <option value="dilithium2">Dilithium-2 (Signature)</option>
-          <option value="dilithium3">Dilithium-3 (Signature)</option>
-          <option value="dilithium5">Dilithium-5 (Signature)</option>
+          {% for algorithm, label in algorithms.items %}
+          <option value="{{ algorithm }}"{% if algorithm == "ml-kem-768" %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
         </select>
       </div>
 
@@ -55,7 +51,9 @@
           id="language-select"
           class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
-          <option value="python" selected>Python</option>
+          {% for language, label in languages.items %}
+          <option value="{{ language }}"{% if language == "python" %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
         </select>
       </div>
 
@@ -69,11 +67,9 @@
           id="usecase-select"
           class="pixel-select w-full text-xs md:text-sm px-3 py-2 border-2 border-black rounded-sm bg-white"
         >
-          <option value="general" selected>General</option>
-          <option value="api_encryption">API encryption</option>
-          <option value="tls_handshake">TLS handshake</option>
-          <option value="file_signing">File signing</option>
-          <option value="key_exchange">Key exchange</option>
+          {% for use_case, label in use_cases.items %}
+          <option value="{{ use_case }}"{% if use_case == "general" %} selected{% endif %}>{{ label }}</option>
+          {% endfor %}
         </select>
       </div>
 
@@ -87,7 +83,7 @@
           checked
         />
         <label for="include-tests" class="text-xs md:text-sm">
-          Include test file
+          Show test file in preview
         </label>
       </div>
 
@@ -102,7 +98,7 @@
         <button
           class="pixel-button bg-[#f38181] hover:bg-[#e26d6d] text-white px-4 py-2 rounded w-full text-xs md:text-sm"
         >
-          ⬇ Download full ZIP (code + tests + README)
+          Download ZIP
         </button>
 
         <p class="text-[10px] text-[var(--pqc-text-muted)]">
@@ -136,7 +132,7 @@
             type="button"
             class="pixel-button text-[9px] px-2 py-1 bg-[#111827] text-[#e5e7eb] rounded-sm hidden md:inline-flex"
           >
-            ☾ Dark
+            Dark
           </button>
 
           <!-- Copy button -->
@@ -145,7 +141,7 @@
             type="button"
             class="pixel-button text-[9px] px-2 py-1 bg-[var(--pqc-accent-2)] text-white rounded-sm"
           >
-            ⧉ Copy main file
+            Copy main file
           </button>
         </div>
       </div>
@@ -161,6 +157,7 @@
         class="bg-[#0b1120] text-[11px] md:text-xs font-mono min-h-[260px] p-3 md:p-4 code-preview-area transition-colors duration-150"
         hx-post="{% url 'htmx_generate' %}"
         hx-trigger="
+          load,
           change from:#algorithm-select,
           change from:#language-select,
           change from:#usecase-select,
@@ -173,7 +170,7 @@
       >
         <div class="text-[#9ca3af]">
           // Select options on the left to generate PQC code.<br>
-          // Live previews for Kyber &amp; Dilithium templates will appear here.<br>
+          // Code will appear here as you change options.<br>
           // Includes main file, tests, README and requirements.
         </div>
       </div>
@@ -277,6 +274,7 @@
 <!-- ===================================================================== -->
 <!-- GENERATOR PAGE SCRIPT                                                 -->
 <!-- ===================================================================== -->
+{{ compatibility|json_script:"generator-compatibility" }}
 <script>
   // --- Keep ZIP form in sync with dropdowns -----------------------------
   function syncZipValues() {
@@ -305,40 +303,39 @@
     const langSel = document.getElementById("language-select");
     const useSel  = document.getElementById("usecase-select");
 
-    function updateSummary() {
-      const algoMap = {
-        "kyber512":   "Kyber-512 (ML-KEM)",
-        "kyber768":   "Kyber-768 (ML-KEM)",
-        "kyber1024":  "Kyber-1024 (ML-KEM)",
-        "dilithium2": "Dilithium-2 (ML-DSA)",
-        "dilithium3": "Dilithium-3 (ML-DSA)",
-        "dilithium5": "Dilithium-5 (ML-DSA)"
-      };
-      const langMap = {
-        "python": "Python"
-      };
-      const useMap = {
-        "general":        "General template",
-        "api_encryption": "API-level encryption / KEM",
-        "tls_handshake":  "Hybrid TLS / VPN handshake",
-        "file_signing":   "File / artefact signing",
-        "key_exchange":   "Session key exchange"
-      };
+    const compatibility = JSON.parse(document.getElementById("generator-compatibility").textContent);
 
-      const algoText = algoMap[algoSel.value] || algoSel.value;
-      const langText = langMap[langSel.value] || langSel.value;
-      const useText  = useMap[useSel.value] || useSel.value;
+    function updateSummary() {
+      const available = compatibility[algoSel.value];
+      const supportedCases = new Set(Object.values(available).flat());
+      for (const option of useSel.options) {
+        option.disabled = !supportedCases.has(option.value);
+      }
+      if (useSel.selectedOptions[0]?.disabled) {
+        useSel.value = "general";
+      }
+      for (const option of langSel.options) {
+        option.disabled = !available[option.value]?.includes(useSel.value);
+      }
+      if (langSel.selectedOptions[0]?.disabled) {
+        langSel.value = Array.from(langSel.options).find(option => !option.disabled).value;
+      }
+      syncZipValues();
+
+      const algoText = algoSel.selectedOptions[0].text;
+      const langText = langSel.selectedOptions[0].text;
+      const useText = useSel.selectedOptions[0].text;
 
       document.querySelector('[data-summary="algo"]').textContent    = algoText;
       document.querySelector('[data-summary="lang"]').textContent    = langText;
       document.querySelector('[data-summary="usecase"]').textContent = useText;
     }
 
-    ["change", "input"].forEach(evt => {
-      algoSel.addEventListener(evt, updateSummary);
-      langSel.addEventListener(evt, updateSummary);
-      useSel.addEventListener(evt, updateSummary);
-    });
+    document.addEventListener("change", event => {
+      if ([algoSel, langSel, useSel].includes(event.target)) {
+        updateSummary();
+      }
+    }, true);
     updateSummary();
 
     // Dark-mode toggle for console preview
@@ -348,8 +345,8 @@
       themeToggle.addEventListener("click", function () {
         previewArea.classList.toggle("dark-mode");
         themeToggle.textContent = previewArea.classList.contains("dark-mode")
-          ? "☀ Light"
-          : "☾ Dark";
+          ? "Light"
+          : "Dark";
       });
     }
 
@@ -370,12 +367,12 @@
         const text = pre.innerText || pre.textContent || "";
         try {
           await navigator.clipboard.writeText(text);
-          copyBtn.textContent = "✓ Copied!";
-          setTimeout(() => (copyBtn.textContent = "⧉ Copy main file"), 1200);
+          copyBtn.textContent = "Copied";
+          setTimeout(() => (copyBtn.textContent = "Copy main file"), 1200);
         } catch (err) {
           console.error("Clipboard error:", err);
-          copyBtn.textContent = "⚠ Copy failed";
-          setTimeout(() => (copyBtn.textContent = "⧉ Copy main file"), 1500);
+          copyBtn.textContent = "Copy failed";
+          setTimeout(() => (copyBtn.textContent = "Copy main file"), 1500);
         }
       });
     }

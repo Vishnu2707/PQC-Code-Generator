@@ -1,0 +1,145 @@
+{
+  "slug": "pqc-ledger",
+  "aliases": [
+    "pqc-blockchain-dilithium"
+  ],
+  "title": "ML-DSA for a toy Go ledger",
+  "duration": "45 minutes",
+  "difficulty": "Advanced",
+  "tags": [
+    "Go",
+    "Blockchain",
+    "ML-DSA"
+  ],
+  "summary": "Use an ML-DSA signature to defend the integrity of a toy transaction passed to a Go verifier.",
+  "revision": 1,
+  "prerequisites": [
+    "Go 1.24 or later",
+    "OpenSSL 3.5 or later",
+    "Lab 2 or equivalent"
+  ],
+  "objectives": [
+    "Create and sign a canonical transaction file.",
+    "Run the Go ledger intake check."
+  ],
+  "tasks": [
+    {
+      "instruction": "Create and sign a canonical transaction file.",
+      "command": "printf 'from=alice;to=bob;amount=5\\n' > artifact.txt\nopenssl genpkey -algorithm ML-DSA-44 -out signing.pem\nopenssl pkey -in signing.pem -pubout -out verify.pem\nopenssl pkeyutl -sign -rawin -inkey signing.pem -in artifact.txt -out artifact.sig",
+      "expected": "A signed transaction and pinned public key."
+    },
+    {
+      "instruction": "Run the Go ledger intake check.",
+      "command": "go run verify.go",
+      "expected": "The verifier accepts and prints the signed transaction."
+    },
+    {
+      "instruction": "Change amount and replay the original signature.",
+      "command": "printf 'from=alice;to=bob;amount=50\\n' > artifact.txt\ngo run verify.go",
+      "expected": "The program returns a nonzero status and prints no accepted transaction."
+    }
+  ],
+  "verification": "The program returns a nonzero status and prints no accepted transaction.",
+  "troubleshooting": "Use the transaction bytes verbatim. Even a changed trailing newline affects verification.",
+  "reflect": "Describe how to include chain ID and nonce in the signed bytes to limit replay.",
+  "portfolio": "Keep a short migration note comparing legacy and upgraded verifier requirements.",
+  "instructor": "Explain that this intake check does not implement consensus or transaction replay prevention.",
+  "references": [
+    {
+      "title": "FIPS 204",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a canonical encoding?",
+      "One agreed byte representation for a transaction."
+    ],
+    [
+      "Does a valid signature prove a balance?",
+      "Balance checks are a separate ledger rule."
+    ],
+    [
+      "What is a chain ID for?",
+      "It separates signing contexts across ledgers."
+    ],
+    [
+      "Why include a nonce?",
+      "It gives the verifier a value to track for replay prevention."
+    ],
+    [
+      "What changes when the signature grows?",
+      "Transaction bandwidth, storage and validation costs can grow."
+    ],
+    [
+      "Why pin the public key?",
+      "The signer identity must come from the ledger's trust policy."
+    ],
+    [
+      "What should you observe after this task? Create and sign a canonical transaction file.",
+      "A signed transaction and pinned public key."
+    ],
+    [
+      "What should you observe after this task? Run the Go ledger intake check.",
+      "The verifier accepts and prints the signed transaction."
+    ],
+    [
+      "What should you observe after this task? Change amount and replay the original signature.",
+      "The program returns a nonzero status and prints no accepted transaction."
+    ],
+    [
+      "What do you need before starting?",
+      "Go 1.24 or later; OpenSSL 3.5 or later; Lab 2 or equivalent."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Create and sign a canonical transaction file."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Run the Go ledger intake check."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Use the transaction bytes verbatim. Even a changed trailing newline affects verification."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Keep a short migration note comparing legacy and upgraded verifier requirements."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Describe how to include chain ID and nonce in the signed bytes to limit replay."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which step decides whether an amount is signed?",
+      "choices": [
+        "Verifying the exact transaction bytes",
+        "Checking file creation time",
+        "Reading a service port"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What protects against cross-chain replay?",
+      "choices": [
+        "Renaming the signature file",
+        "Using Docker",
+        "Signing a chain ID and enforcing it"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "Which property requires a separate ledger rule?",
+      "choices": [
+        "Whether the bytes changed after signing",
+        "Whether the sender has enough funds",
+        "Whether the signature matches"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on ML-DSA for a toy Go ledger. My completion record covers the lab quiz."
+}

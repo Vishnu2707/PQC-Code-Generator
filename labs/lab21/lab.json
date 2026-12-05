@@ -1,0 +1,141 @@
+{
+  "slug": "qkd-and-pqc",
+  "aliases": [],
+  "title": "Compare QKD and PQC for key distribution",
+  "duration": "45 minutes",
+  "difficulty": "Beginner",
+  "tags": [
+    "QKD",
+    "Planning"
+  ],
+  "summary": "Compare deployment assumptions for two fictional links and identify which still need authentication.",
+  "revision": 1,
+  "prerequisites": [
+    "Basic key agreement concepts",
+    "The supplied links.csv"
+  ],
+  "objectives": [
+    "Classify both sample links by physical path and operator.",
+    "Map deployment needs for QKD and a PQC-enabled protocol."
+  ],
+  "tasks": [
+    {
+      "instruction": "Classify both sample links by physical path and operator.",
+      "command": "cat links.csv",
+      "expected": "One link is controlled metro fibre. The other spans public networks."
+    },
+    {
+      "instruction": "Map deployment needs for QKD and a PQC-enabled protocol.",
+      "command": "",
+      "expected": "QKD needs an appropriate physical channel and devices. Software-based PQC fits existing network paths where protocols support it."
+    },
+    {
+      "instruction": "Write an authentication and availability plan for each link.",
+      "command": "",
+      "expected": "Both plans name an authentication mechanism and recovery path."
+    }
+  ],
+  "verification": "Both plans name an authentication mechanism and recovery path.",
+  "troubleshooting": "Keep a separate line for hardware assumptions and vendor validation.",
+  "reflect": "Explain what happens when a physical link is unavailable or routing changes.",
+  "portfolio": "Share a decision matrix with requirements and measurable acceptance checks.",
+  "instructor": "Focus on operational fit. Require students to specify the assumed channel and authentication.",
+  "references": [
+    {
+      "title": "NCSC quantum security technologies",
+      "url": "https://www.ncsc.gov.uk/whitepaper/quantum-security-technologies"
+    }
+  ],
+  "flashcards": [
+    [
+      "What does QKD distribute?",
+      "Key material through a quantum communication system with supporting channels."
+    ],
+    [
+      "What does PQC mean?",
+      "Cryptography intended to resist relevant quantum attacks."
+    ],
+    [
+      "What does a classical channel still need in QKD?",
+      "Authentication."
+    ],
+    [
+      "Why does network topology matter?",
+      "QKD depends on suitable physical paths and equipment."
+    ],
+    [
+      "What matters for service availability?",
+      "Link reliability, monitoring and recovery."
+    ],
+    [
+      "What is a deployment assumption?",
+      "A condition the design depends on to work."
+    ],
+    [
+      "What should you observe after this task? Classify both sample links by physical path and operator.",
+      "One link is controlled metro fibre. The other spans public networks."
+    ],
+    [
+      "What should you observe after this task? Map deployment needs for QKD and a PQC-enabled protocol.",
+      "QKD needs an appropriate physical channel and devices. Software-based PQC fits existing network paths where protocols support it."
+    ],
+    [
+      "What should you observe after this task? Write an authentication and availability plan for each link.",
+      "Both plans name an authentication mechanism and recovery path."
+    ],
+    [
+      "What do you need before starting?",
+      "Basic key agreement concepts; The supplied links.csv."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Classify both sample links by physical path and operator."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Map deployment needs for QKD and a PQC-enabled protocol."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Keep a separate line for hardware assumptions and vendor validation."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a decision matrix with requirements and measurable acceptance checks."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Explain what happens when a physical link is unavailable or routing changes."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What must the QKD design include besides key distribution?",
+      "choices": [
+        "Authentication and availability planning",
+        "A public SSH private key",
+        "A certificate with no identity"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "Which fixture might support a dedicated QKD evaluation?",
+      "choices": [
+        "Uncontrolled public routing",
+        "No physical connection",
+        "Controlled metro fibre"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What should drive the choice?",
+      "choices": [
+        "Key length alone",
+        "Requirements and deployment evidence",
+        "A name containing quantum"
+      ],
+      "correct": 1
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Compare QKD and PQC for key distribution. My completion record covers the lab quiz."
+}

@@ -1,0 +1,149 @@
+{
+  "slug": "hybrid-tls",
+  "aliases": [
+    "hybrid-tls-kyber-ecdhe"
+  ],
+  "title": "Hybrid TLS with X25519MLKEM768",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "TLS",
+    "ML-KEM",
+    "Docker"
+  ],
+  "summary": "Negotiate a hybrid TLS 1.3 group in nginx and verify the server certificate. The group combines X25519 and ML-KEM-768 (formerly Kyber).",
+  "revision": 1,
+  "prerequisites": [
+    "Docker with Compose",
+    "OpenSSL 3.5 or later",
+    "Local port 8443 free"
+  ],
+  "objectives": [
+    "Generate a local certificate and start nginx.",
+    "Connect with the hybrid group and verify trust and hostname."
+  ],
+  "tasks": [
+    {
+      "instruction": "Generate a local certificate and start nginx.",
+      "command": "sh setup.sh\ndocker compose up -d\ndocker compose exec nginx nginx -V",
+      "expected": "nginx starts on 127.0.0.1:8443 and reports its OpenSSL build information."
+    },
+    {
+      "instruction": "Connect with the hybrid group and verify trust and hostname.",
+      "command": "openssl s_client -connect 127.0.0.1:8443 -tls1_3 -groups X25519MLKEM768 -CAfile certs/server.crt -verify_hostname localhost -verify_return_error -brief </dev/null",
+      "expected": "The output names X25519MLKEM768 and reports Verification: OK."
+    },
+    {
+      "instruction": "Offer only the classical group, then stop the server.",
+      "command": "openssl s_client -connect 127.0.0.1:8443 -tls1_3 -groups X25519 -CAfile certs/server.crt -verify_hostname localhost -verify_return_error -brief </dev/null\ndocker compose down",
+      "expected": "The classical-only connection fails because the nginx lab config permits only the hybrid group."
+    }
+  ],
+  "verification": "The classical-only connection fails because the nginx lab config permits only the hybrid group.",
+  "troubleshooting": "If nginx cannot configure the group, check its linked OpenSSL version. Check the client binary separately.",
+  "reflect": "If you add X25519 fallback, decide how to measure how often it gets selected.",
+  "portfolio": "Save a successful hybrid and failed classical-only handshake transcript. Keep the private key local.",
+  "instructor": "Ask learners to point to independent evidence for the negotiated group and certificate verification.",
+  "references": [
+    {
+      "title": "RFC 10024",
+      "url": "https://www.rfc-editor.org/rfc/rfc10024.html"
+    },
+    {
+      "title": "nginx TLS module",
+      "url": "https://nginx.org/en/docs/http/ngx_http_ssl_module.html"
+    }
+  ],
+  "flashcards": [
+    [
+      "What does a TLS group negotiate?",
+      "A key agreement mechanism."
+    ],
+    [
+      "What does a server certificate do?",
+      "It binds a server identity to an authentication key under the trust policy."
+    ],
+    [
+      "Why bind to loopback?",
+      "Only local clients need to reach the exercise."
+    ],
+    [
+      "What does the DNS SAN contain?",
+      "The hostname localhost."
+    ],
+    [
+      "What differs between the two probes?",
+      "The set of groups offered by the client."
+    ],
+    [
+      "When can defaults vary?",
+      "Across nginx configurations, OpenSSL versions and clients."
+    ],
+    [
+      "What should you observe after this task? Generate a local certificate and start nginx.",
+      "nginx starts on 127.0.0.1:8443 and reports its OpenSSL build information."
+    ],
+    [
+      "What should you observe after this task? Connect with the hybrid group and verify trust and hostname.",
+      "The output names X25519MLKEM768 and reports Verification: OK."
+    ],
+    [
+      "What should you observe after this task? Offer only the classical group, then stop the server.",
+      "The classical-only connection fails because the nginx lab config permits only the hybrid group."
+    ],
+    [
+      "What do you need before starting?",
+      "Docker with Compose; OpenSSL 3.5 or later; Local port 8443 free."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Generate a local certificate and start nginx."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Connect with the hybrid group and verify trust and hostname."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "If nginx cannot configure the group, check its linked OpenSSL version. Check the client binary separately."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Save a successful hybrid and failed classical-only handshake transcript. Keep the private key local."
+    ],
+    [
+      "What assumption should you revisit?",
+      "If you add X25519 fallback, decide how to measure how often it gets selected."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which group must appear in the successful probe?",
+      "choices": [
+        "X25519",
+        "ML-DSA-44",
+        "X25519MLKEM768"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What does -verify_hostname check?",
+      "choices": [
+        "The client's packet size",
+        "The expected server hostname",
+        "The KEM security category"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "Why does the X25519-only probe fail?",
+      "choices": [
+        "The lab server allows only the hybrid group",
+        "X25519 requires UDP",
+        "The CA file enables only signatures"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Hybrid TLS with X25519MLKEM768. My completion record covers the lab quiz."
+}

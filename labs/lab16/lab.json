@@ -1,0 +1,142 @@
+{
+  "slug": "constant-time-defence",
+  "aliases": [],
+  "title": "Review constant-time pitfalls",
+  "duration": "45 minutes",
+  "difficulty": "Advanced",
+  "tags": [
+    "Defence",
+    "Timing",
+    "Review"
+  ],
+  "summary": "Review secret-dependent operations and validate a fixed-length comparison with a library primitive.",
+  "revision": 1,
+  "prerequisites": [
+    "Python 3.12",
+    "Basic code review"
+  ],
+  "objectives": [
+    "Run positive and negative tests of a fixed-length comparison.",
+    "Document public and secret inputs and the length policy."
+  ],
+  "tasks": [
+    {
+      "instruction": "Run positive and negative tests of a fixed-length comparison.",
+      "command": "python checks.py",
+      "expected": "The equal case passes and the changed case is rejected."
+    },
+    {
+      "instruction": "Document public and secret inputs and the length policy.",
+      "command": "",
+      "expected": "Tags are fixed-length. Secret values never select application branches before the comparison."
+    },
+    {
+      "instruction": "Write a review gate for the compiled library path.",
+      "command": "",
+      "expected": "The gate requires implementation review and treats timing tests as supporting evidence."
+    }
+  ],
+  "verification": "The gate requires implementation review and treats timing tests as supporting evidence.",
+  "troubleshooting": "Keep the tag format fixed and check its public length before the library comparison.",
+  "reflect": "List compiler, library and hardware assumptions you would need for a side-channel review.",
+  "portfolio": "Share a defensive code review checklist with a before and after decision record.",
+  "instructor": "Use KyberSlash as a documented reason to review secret-dependent operations. Keep work focused on defensive code review.",
+  "references": [
+    {
+      "title": "KyberSlash project description",
+      "url": "https://kyberslash.cr.yp.to/"
+    }
+  ],
+  "flashcards": [
+    [
+      "What is a timing side channel?",
+      "Information revealed by differences in runtime."
+    ],
+    [
+      "Why use a library comparison?",
+      "It provides a primitive designed for sensitive equality checks."
+    ],
+    [
+      "What should be considered public here?",
+      "The required tag length."
+    ],
+    [
+      "What can secret-dependent branches affect?",
+      "Execution paths and timing."
+    ],
+    [
+      "Does functional testing establish constant time?",
+      "Timing behavior needs a separate analysis."
+    ],
+    [
+      "Why review compiler output?",
+      "Optimisation can change the machine instructions that run."
+    ],
+    [
+      "What should you observe after this task? Run positive and negative tests of a fixed-length comparison.",
+      "The equal case passes and the changed case is rejected."
+    ],
+    [
+      "What should you observe after this task? Document public and secret inputs and the length policy.",
+      "Tags are fixed-length. Secret values never select application branches before the comparison."
+    ],
+    [
+      "What should you observe after this task? Write a review gate for the compiled library path.",
+      "The gate requires implementation review and treats timing tests as supporting evidence."
+    ],
+    [
+      "What do you need before starting?",
+      "Python 3.12; Basic code review."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Run positive and negative tests of a fixed-length comparison."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Document public and secret inputs and the length policy."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Keep the tag format fixed and check its public length before the library comparison."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Share a defensive code review checklist with a before and after decision record."
+    ],
+    [
+      "What assumption should you revisit?",
+      "List compiler, library and hardware assumptions you would need for a side-channel review."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "What primitive does the lab use?",
+      "choices": [
+        "Sorting tags by secret prefix",
+        "Comparing only the first byte",
+        "compare_digest on fixed-length tags"
+      ],
+      "correct": 2
+    },
+    {
+      "question": "What do functional tests establish?",
+      "choices": [
+        "A real-world attack workflow",
+        "Acceptance and rejection results",
+        "A formal constant-time proof"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What should a reviewer examine?",
+      "choices": [
+        "Operations whose behaviour can depend on secrets",
+        "Only file names",
+        "The website theme"
+      ],
+      "correct": 0
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on Review constant-time pitfalls. My completion record covers the lab quiz."
+}

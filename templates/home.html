@@ -19,8 +19,8 @@
     </h2>
 
     <p class="text-sm md:text-base text-[var(--pqc-text-muted)] max-w-xl">
-      Spin up Kyber and Dilithium templates for Python —
-      as if you're loading cartridges into a retro cryptography console.
+      Generate examples for ML-KEM (formerly Kyber), ML-DSA and SLH-DSA.
+      Each example includes tests and setup instructions.
     </p>
 
     <div class="flex flex-wrap gap-4">
@@ -42,7 +42,7 @@
         <span class="w-2 h-2 bg-green-500 border border-black"></span>
         Django 5 · HTMX · Tailwind
       </span>
-      <span>Kyber · Dilithium · PQC-ready</span>
+      <span>ML-KEM · ML-DSA · SLH-DSA</span>
     </div>
   </div>
 
@@ -61,14 +61,13 @@
       </div>
 
 <pre class="text-[11px] leading-relaxed font-mono text-[var(--pqc-text-main)] overflow-x-auto">
-from pqcrypto.kem.kyber768 import generate_keypair, encrypt, decrypt
+import oqs
 
-alice_pk, alice_sk = generate_keypair()
-ciphertext, ss_bob = encrypt(alice_pk)
-ss_alice = decrypt(ciphertext, alice_sk)
-
-assert ss_alice == ss_bob
-print("🎮 quantum-safe session started!")
+with oqs.KeyEncapsulation("ML-KEM-768") as alice:
+    public_key = alice.generate_keypair()
+    with oqs.KeyEncapsulation("ML-KEM-768") as bob:
+        ciphertext, bob_secret = bob.encap_secret(public_key)
+    assert alice.decap_secret(ciphertext) == bob_secret
 </pre>
     </div>
   </div>
@@ -78,7 +77,7 @@ print("🎮 quantum-safe session started!")
 
 <!-- STATUS BAR -->
 <div class="pixel-border bg-[#fffdf3] text-[10px] p-2 mt-10 text-center">
-  SYSTEM STATUS: ✓ PQC modules loaded · Version 1.0.0 · Kyber/Dilithium ready
+  SYSTEM STATUS: Version 2.0.0 · ML-KEM / ML-DSA / SLH-DSA ready
 </div>
 
 
@@ -91,7 +90,7 @@ print("🎮 quantum-safe session started!")
 
     <!-- Title -->
     <span class="title-pixel text-[10px] tracking-wider text-[var(--pqc-accent-2)]">
-      PQC_MAINFRAME — SECURE CONSOLE • T3 MODE
+      PQC_MAINFRAME · SECURE CONSOLE • T3 MODE
     </span>
 
     <!-- Window Controls -->
@@ -119,23 +118,23 @@ print("🎮 quantum-safe session started!")
     <pre class="relative z-10 text-[11px] sm:text-[13px] font-mono leading-relaxed text-[#333] overflow-x-auto">
 
 
-<span class="text-[var(--pqc-accent)]">> booting quardian.mainframe ... OK</span>
+<span class="text-[var(--pqc-accent)]">> booting pqc-arcade.mainframe ... OK</span>
 <span class="text-[var(--pqc-accent-green)]">> loading secure modules ... SUCCESS</span>
-<span class="text-[#555]">> initializing kyber768:dilithium2 pipelines ... READY</span>
+<span class="text-[#555]">> initializing ML-KEM and ML-DSA demos ... READY</span>
 <span class="text-[#555]">> enabling developer_t3_mode ... ACTIVE</span>
 <span class="text-[#555]">> unlocking business_value() ... COMPUTED</span>
 
 ──────────────────────────────────────────────
-<strong>PQC Arcade — why engineers & companies rely on it</strong>
+<strong>PQC Arcade learning tools</strong>
 ──────────────────────────────────────────────
 
-<span class="text-[var(--pqc-accent-green)]">[engineers]</span>    ready-to-run templates, tests, examples  
-<span class="text-[var(--pqc-accent)]">[security]</span>     NIST-aligned, audit-ready, consistent crypto  
-<span class="text-[var(--pqc-accent-2)]">[ops]</span>          standardized integrations across languages  
-<span class="text-[#9b5de5]">[enterprise]</span>   SDK suite, hybrid crypto, API-first foundation  
+<span class="text-[var(--pqc-accent-green)]">[engineers]</span>    ready-to-run templates, tests, examples
+<span class="text-[var(--pqc-accent)]">[security]</span>     examples of NIST-standard algorithms
+<span class="text-[var(--pqc-accent-2)]">[ops]</span>          examples to run and verify locally
+<span class="text-[#9b5de5]">[enterprise]</span>   SDK suite, hybrid crypto, API-first foundation
 
 ──────────────────────────────────────────────
-system integrity: PQC engine stable — safe for production.
+system status: example code for learning.
     </pre>
 
     <!-- Cursor -->
@@ -144,18 +143,15 @@ system integrity: PQC engine stable — safe for production.
   </div>
 </section>
 
-<!-- QUARDIAN STRIP -->
+<!-- AUTHOR STRIP -->
 <section class="pixel-border rounded-md bg-[#ffeada] p-6 mt-20 text-center">
   <h3 class="title-pixel text-[10px] text-[var(--pqc-accent-2)] mb-4">
-    POWERED BY QUARDIAN
+    Built by Vishnu Ajith
   </h3>
   <p class="text-sm text-[var(--pqc-text-muted)] max-w-3xl mx-auto">
-    PQC Arcade is a sub-project of 
-    <a href="https://vishnu2707.github.io/Quardian/"
-       class="text-[var(--pqc-accent)] underline">
-      Quardian — Quantum-Safe Systems & Secure Automation
-    </a>.
-    Our mission: make secure distributed systems quantum-resistant and developer-friendly.
+    <a href="https://github.com/Vishnu2707" class="text-[var(--pqc-accent)] underline">GitHub</a>
+    ·
+    <a href="{% url 'developer' %}" class="text-[var(--pqc-accent)] underline">Developer profile</a>
   </p>
 </section>
 

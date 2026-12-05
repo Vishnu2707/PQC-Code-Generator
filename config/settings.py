@@ -111,7 +111,7 @@ TEMPLATES = [
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": os.environ.get("PQC_DATABASE_PATH", BASE_DIR / "db.sqlite3"),
     }
 }
 
@@ -153,7 +153,10 @@ STATICFILES_DIRS = [
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 # WhiteNoise static file compression + hashing
-STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
+STORAGES = {
+    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
+}
 
 
 
@@ -162,3 +165,6 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedStaticFilesStorage"
 # ---------------------------------------------------------
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+# Set PQC_DATABASE_PATH to a database on a persistent disk before issuing public credentials.
+LAB_CREDENTIALS_ENABLED = DEBUG or bool(os.environ.get("PQC_DATABASE_PATH"))

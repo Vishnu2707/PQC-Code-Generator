@@ -1,0 +1,142 @@
+{
+  "slug": "slh-dsa-tradeoffs",
+  "aliases": [],
+  "title": "SLH-DSA signature trade-offs",
+  "duration": "45 minutes",
+  "difficulty": "Intermediate",
+  "tags": [
+    "SLH-DSA",
+    "Hashes",
+    "Signing"
+  ],
+  "summary": "Compare hash-based signature sizes and verification results for two FIPS 205 profiles.",
+  "revision": 1,
+  "prerequisites": [
+    "OpenSSL 3.5 or later",
+    "Local shell"
+  ],
+  "objectives": [
+    "Generate SHA2-128s and SHA2-128f keys and sign the same message.",
+    "Measure the signatures."
+  ],
+  "tasks": [
+    {
+      "instruction": "Generate SHA2-128s and SHA2-128f keys and sign the same message.",
+      "command": "printf 'manifest\\n' > message.txt\nfor p in s f; do\n  openssl genpkey -algorithm SLH-DSA-SHA2-128$p -out $p.pem\n  openssl pkey -in $p.pem -pubout -out $p.pub\n  openssl pkeyutl -sign -rawin -inkey $p.pem -in message.txt -out $p.sig\ndone",
+      "expected": "Two signature files exist."
+    },
+    {
+      "instruction": "Measure the signatures.",
+      "command": "wc -c s.sig f.sig",
+      "expected": "SHA2-128s is 7,856 bytes and SHA2-128f is 17,088 bytes."
+    },
+    {
+      "instruction": "Verify each signature and compare the results.",
+      "command": "for p in s f; do openssl pkeyutl -verify -rawin -pubin -inkey $p.pub -in message.txt -sigfile $p.sig; done",
+      "expected": "Both signatures verify against the matching public keys."
+    }
+  ],
+  "verification": "Both signatures verify against the matching public keys.",
+  "troubleshooting": "Run openssl list -signature-algorithms and confirm that your provider exposes both profiles.",
+  "reflect": "Which profile fits if signing latency matters more than transmission size? Measure on your own host.",
+  "portfolio": "Save the byte counts and the exact tool version used to get them.",
+  "instructor": "Have learners distinguish specification byte sizes from machine-specific timings.",
+  "references": [
+    {
+      "title": "FIPS 205",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final"
+    }
+  ],
+  "flashcards": [
+    [
+      "What does SLH-DSA stand for?",
+      "Stateless hash-based digital signature algorithm."
+    ],
+    [
+      "What trade-off does s indicate?",
+      "A parameter set favouring smaller signatures."
+    ],
+    [
+      "What trade-off does f indicate?",
+      "A parameter set favouring faster signing."
+    ],
+    [
+      "Which hash families does FIPS 205 include?",
+      "SHA2 and SHAKE."
+    ],
+    [
+      "Does stateless mean the private key is public?",
+      "The signing key remains private."
+    ],
+    [
+      "Why measure actual encodings separately?",
+      "Wrappers such as certificates can add bytes."
+    ],
+    [
+      "What should you observe after this task? Generate SHA2-128s and SHA2-128f keys and sign the same message.",
+      "Two signature files exist."
+    ],
+    [
+      "What should you observe after this task? Measure the signatures.",
+      "SHA2-128s is 7,856 bytes and SHA2-128f is 17,088 bytes."
+    ],
+    [
+      "What should you observe after this task? Verify each signature and compare the results.",
+      "Both signatures verify against the matching public keys."
+    ],
+    [
+      "What do you need before starting?",
+      "OpenSSL 3.5 or later; Local shell."
+    ],
+    [
+      "What is the lab's first objective?",
+      "Generate SHA2-128s and SHA2-128f keys and sign the same message."
+    ],
+    [
+      "What is the lab's second objective?",
+      "Measure the signatures."
+    ],
+    [
+      "Which failure should you investigate first?",
+      "Run openssl list -signature-algorithms and confirm that your provider exposes both profiles."
+    ],
+    [
+      "What should your portfolio evidence show?",
+      "Save the byte counts and the exact tool version used to get them."
+    ],
+    [
+      "What assumption should you revisit?",
+      "Which profile fits if signing latency matters more than transmission size? Measure on your own host."
+    ]
+  ],
+  "quiz": [
+    {
+      "question": "Which tested signature is smaller?",
+      "choices": [
+        "They are the same",
+        "SHA2-128s",
+        "SHA2-128f"
+      ],
+      "correct": 1
+    },
+    {
+      "question": "What does FIPS 205 specify?",
+      "choices": [
+        "SLH-DSA",
+        "ML-KEM",
+        "X25519"
+      ],
+      "correct": 0
+    },
+    {
+      "question": "What establishes validity?",
+      "choices": [
+        "Signature length alone",
+        "File extension",
+        "Successful verification with the matching public key"
+      ],
+      "correct": 2
+    }
+  ],
+  "share": "I completed the PQC Arcade lab on SLH-DSA signature trade-offs. My completion record covers the lab quiz."
+}

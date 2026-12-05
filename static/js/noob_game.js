@@ -33,27 +33,54 @@ function stopPqcSnake() {
 // Open/close wiring
 document.addEventListener("DOMContentLoaded", () => {
   const overlay = document.getElementById("noobGameOverlay");
-  const openBtn = document.getElementById("noobModeBtn");
+  const triggers = document.querySelectorAll("[data-noob-mode]");
   const closeBtn = document.getElementById("noobCloseBtn");
 
-  if (!overlay || !openBtn || !closeBtn) return;
+  if (!overlay || !closeBtn) return;
 
-  openBtn.addEventListener("click", (e) => {
-    e.preventDefault();
-    overlay.classList.remove("hidden");
-    startPqcSnake();
-  });
-
-  closeBtn.addEventListener("click", () => {
+  let opener;
+  function closeGame() {
     overlay.classList.add("hidden");
     stopPqcSnake();
+    opener?.focus();
+  }
+
+  for (const trigger of triggers) {
+    trigger.addEventListener("click", () => {
+      opener = trigger;
+      overlay.classList.remove("hidden");
+      startPqcSnake(closeGame);
+      closeBtn.focus();
+    });
+  }
+
+  closeBtn.addEventListener("click", closeGame);
+  overlay.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeGame();
+    }
+    if (event.key === "Tab") {
+      const controls = [...overlay.querySelectorAll("button")].filter(
+        (button) => !button.disabled && button.getClientRects().length,
+      );
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 });
 
 /* ==============================================
    MAIN GAME LOGIC
    ============================================== */
-function startPqcSnake() {
+function startPqcSnake(closeGame) {
   stopPqcSnake(); // reset any previous game
 
   const overlay = document.getElementById("noobGameOverlay");
@@ -97,11 +124,11 @@ function startPqcSnake() {
   const roadmap = [
     {
       label: "Why PQC now?",
-      desc: "2015: AI felt niche. 2025: AI runs the world. PQC is at that early stage today — learn it before everyone else has to.",
+      desc: "Encrypted traffic collected today may still be sensitive when powerful quantum computers become available.",
     },
     {
       label: "What is cryptography?",
-      desc: "The art of locking/unlocking information. Logins, payments, WhatsApp, HTTPS — everything relies on modern crypto.",
+      desc: "Cryptography helps keep messages private, detect tampering, and authenticate software and connections.",
     },
     {
       label: "Quantum threat",
@@ -112,20 +139,20 @@ function startPqcSnake() {
       desc: "New algorithms built on lattices, codes and hashes, designed to resist both classical and quantum attacks.",
     },
     {
-      label: "Kyber (ML-KEM)",
-      desc: "NIST’s standard for quantum-safe key exchange. Future TLS handshakes and VPNs will quietly use Kyber instead of RSA/ECC.",
+      label: "ML-KEM (formerly Kyber)",
+      desc: "NIST’s key encapsulation standard. TLS can combine ML-KEM with classical X25519 for hybrid key establishment.",
     },
     {
-      label: "Dilithium (ML-DSA)",
+      label: "ML-DSA",
       desc: "PQC signature scheme for signing software, firmware and certificates in a quantum-safe way.",
     },
     {
       label: "Falcon",
-      desc: "Compact-signature PQC scheme, ideal for constrained devices, but tricky to implement correctly.",
+      desc: "An experimental signature option with compact signatures. Check formats and interoperability before use.",
     },
     {
       label: "PQC migration & careers",
-      desc: "Engineers who can audit crypto, roll out hybrid TLS and integrate PQC into real systems will be in huge demand.",
+      desc: "Start with a cryptographic inventory. Test hybrid TLS and signing changes before deployment.",
     },
   ];
 
@@ -214,8 +241,7 @@ function startPqcSnake() {
 
   if (backBtn) {
     backBtn.onclick = () => {
-      overlay.classList.add("hidden");
-      stopPqcSnake();
+      closeGame();
     };
   }
 
@@ -231,8 +257,7 @@ function startPqcSnake() {
   if (finalBackBtn) {
     finalBackBtn.onclick = () => {
       hideFinalCard();
-      overlay.classList.add("hidden");
-      stopPqcSnake();
+      closeGame();
     };
   }
 
@@ -359,7 +384,7 @@ function startPqcSnake() {
       gameOver = true;
       conceptTitle.textContent = "You hit yourself!";
       conceptDesc.textContent =
-        "Classic Snake moment. Press SPACE (or tap swipe again) to restart the snake — your unlocked PQC concepts stay.";
+        "Classic Snake moment. Press SPACE (or tap swipe again) to restart the snake. Your unlocked PQC concepts stay.";
       return;
     }
 

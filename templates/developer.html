@@ -8,7 +8,7 @@
   <!-- HEADER + THEME TOGGLE -->
   <div class="flex items-center justify-between gap-4 mb-6">
     <h1 class="title-pixel text-[14px] tracking-wider text-[var(--pqc-accent-2)]">
-      Developer Profile — Player One
+      Developer Profile · Player One
     </h1>
 
     <button
@@ -32,21 +32,16 @@
     <!-- BIO TEXT -->
     <div class="flex-1">
       <h2 class="text-[22px] font-bold mb-1">Vishnu Ajith</h2>
-      <p class="text-[13px] mb-3 font-medium">Founder &amp; Research Lead — Quardian</p>
+      <p class="text-[13px] mb-3 font-medium">Post-Quantum Security Engineer · London, UK</p>
 
       <p class="text-[13px] leading-relaxed mb-2">
-        I spend my days upgrading the internet’s armour, building quantum-safe
-        infrastructure, distributed systems, and developer tooling that doesn’t
-        fight you back. As the founder of <strong>Quardian</strong>, I’m on a simple
-        mission: turn PQC and secure automation from “complex standards”
-        into something engineers can ship before their coffee gets cold.
+        I build and test post-quantum cryptography tooling for engineers moving existing systems to quantum-safe protocols.
+        My work spans hybrid TLS, cryptographic inventory, and signing in CI/CD.
       </p>
 
       <p class="mt-2 text-[12px] text-gray-700 leading-relaxed">
-        Right now I’m deep into ML-KEM / ML-DSA (Kyber, Dilithium), quantum-safe
-        DevOps pipelines, and distributed architecture experiments. On the side,
-        I explore quantum-inspired optimisation (QAOA / VQC) to see how far we
-        can push intelligent systems before actual quantum hardware catches up.
+        My research uses Tamarin to model migration paths and known-answer tests to strengthen signature verification.
+        Find the papers and coordinated-disclosure research in <a class="underline" href="{% url 'blog' %}">Research Logs</a>.
       </p>
 
       <!-- SOCIAL LINKS -->
@@ -80,26 +75,26 @@
       <div class="mb-2 dev-terminal-line">> loading cryptographic modules...</div>
       <div class="mb-2 dev-terminal-line">> PQC_engine enabled</div>
       <div class="mb-2 dev-terminal-line">> cloud_automation online</div>
-      <div class="mb-2 dev-terminal-line blinking-cursor">> access granted — profile unlocked</div>
+      <div class="mb-2 dev-terminal-line blinking-cursor">> access granted · profile unlocked</div>
 
       <pre class="mt-6 whitespace-pre-wrap dev-terminal-block">
 name: Vishnu Ajith
-role: Founder @ Quardian
+role: Post-Quantum Security Engineer
 focus: PQC, hybrid crypto, distributed systems
-research: Kyber, Dilithium, PQC DevOps, QAOA, VQC
+research: ML-KEM, ML-DSA, Tamarin, signature verification
 location: London, UK
 active_projects:
     - PQC Arcade (code generator & api playground)
     - Quantum-Safe DevOps Pipeline
-    - Secure Distributed Systems patterns
-    - Quantum-inspired optimisation for analytics
+    - OWASP OpenShield
+    - Lattence
       </pre>
     </div>
 
     <!-- ASCII Avatar -->
     <pre class="whitespace-pre text-center dev-avatar-anim">
          ╔════════════════════════╗
-         ║   FOUNDER: VISHNU A.   ║
+         ║   PLAYER:  VISHNU A.   ║
          ╠════════════════════════╣
          ║        (•_•)           ║
          ║       <)   )╯          ║
@@ -109,10 +104,10 @@ active_projects:
          ║         Engineer       ║
          ║  LEVEL: 27.07          ║
          ║  SKILLS:               ║
-         ║   • Kyber / Dilithium  ║
+         ║   • ML-KEM / ML-DSA    ║
          ║   • DevOps / CI/CD     ║
          ║   • Distributed Sys    ║
-         ║   • QAOA + VQC         ║
+         ║   • Tamarin            ║
          ║                        ║
          ╚════════════════════════╝
     </pre>
@@ -128,7 +123,7 @@ active_projects:
       <h3 class="crt-title mb-3 text-[var(--pqc-accent)]">Teaching &amp; Academic Work</h3>
 
       <p class="text-[12px] text-[var(--pqc-text-muted)] mb-3">
-        I teach and mentor the next generation of engineers — turning cloud, cyber, automation and DevOps concepts
+        I teach and mentor the next generation of engineers through hands-on labs, turning cloud, cyber, automation and DevOps concepts
         into hands-on missions instead of textbook theory. Students get real tools, real deployments, and
         real flavour of tech sprinkled in.
       </p>
@@ -146,34 +141,53 @@ active_projects:
       <h3 class="crt-title mb-3 text-[var(--pqc-accent)]">Research Focus</h3>
 
       <ul class="text-[12px] space-y-2">
-        <li><strong>Post-Quantum Cryptography:</strong> Kyber (ML-KEM), Dilithium (ML-DSA), hybrid designs.</li>
+        <li><strong>Post-Quantum Cryptography:</strong> ML-KEM (formerly Kyber), ML-DSA, and hybrid designs.</li>
         <li><strong>Quantum-Safe DevOps:</strong> pipelines that integrate PQC into build, deploy, and runtime checks.</li>
         <li><strong>Secure Distributed Systems:</strong> lattice-based trust for APIs, microservices, and data streams.</li>
-        <li><strong>Quantum-Inspired Optimisation:</strong> QAOA / VQC for scheduling, routing, and analytics workflows.</li>
+        <li><strong>Formal Verification:</strong> Symbolic protocol models for post-quantum migration.</li>
         <li><strong>Developer Tooling:</strong> SDKs, dashboards, and learning tools that make crypto approachable.</li>
       </ul>
     </div>
 
   </section>
 
-  <!-- DYNAMIC GITHUB PROJECT CARDS (STARRED ONLY) -->
+  <!-- FEATURED PROJECT CARDS -->
   <section class="mt-10 pixel-border bg-[#fffdf3] p-6 rounded-md dev-card-soft">
     <div class="flex items-center justify-between mb-3">
       <h3 class="crt-title text-[var(--pqc-accent)]">Core Projects</h3>
-      <span class="text-[10px] text-[var(--pqc-text-muted)]">
-        Auto-fetched from <code>github.com/Vishnu2707</code>
-      </span>
     </div>
-
     <div id="gh-projects" class="grid md:grid-cols-2 gap-4 text-[12px]">
-      <div class="pixel-border bg-[#fffbea] p-3">
-        <p>Loading starred repositories…</p>
-      </div>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">liboqs</h4>
+        <p class="text-[11px] mb-2">C library for quantum-resistant cryptography.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/open-quantum-safe/liboqs">View liboqs on GitHub</a>
+      </article>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">oqs-provider</h4>
+        <p class="text-[11px] mb-2">OpenSSL provider for post-quantum algorithms.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/open-quantum-safe/oqs-provider">View oqs-provider on GitHub</a>
+      </article>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">OWASP Quantum Security</h4>
+        <p class="text-[11px] mb-2">Community guidance for quantum security risks.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/OWASP/quantum-security-project">View OWASP Quantum Security on GitHub</a>
+      </article>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">OpenShield</h4>
+        <p class="text-[11px] mb-2">Azure security posture and cryptographic inventory.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/OWASP/openshield">View OpenShield on GitHub</a>
+      </article>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">quantum-safe-devops-pipeline</h4>
+        <p class="text-[11px] mb-2">Post-quantum signing and measurement in CI/CD.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/Vishnu2707/quantum-safe-devops-pipeline">View quantum-safe-devops-pipeline on GitHub</a>
+      </article>
+      <article class="pixel-border bg-[#fffbea] p-3 dev-card-soft">
+        <h4 class="font-semibold text-[13px] mb-1">lattence</h4>
+        <p class="text-[11px] mb-2">Cryptographic inventory and migration assessment.</p>
+        <a class="inline-block mt-2 text-[11px] underline" href="https://github.com/Vishnu2707/lattence">View lattence on GitHub</a>
+      </article>
     </div>
-
-    <p id="gh-projects-error" class="text-[11px] text-red-700 mt-3 hidden">
-      Unable to load data from GitHub right now. Try refreshing, or visit GitHub directly.
-    </p>
   </section>
 
 </section>
@@ -255,64 +269,6 @@ active_projects:
     });
   })();
 
-  // DYNAMIC GITHUB STARRED PROJECTS
-  (function () {
-    const container = document.getElementById("gh-projects");
-    const errorEl = document.getElementById("gh-projects-error");
-    if (!container) return;
-
-    const GITHUB_USER = "Vishnu2707";
-    const url = `https://api.github.com/users/${GITHUB_USER}/starred?per_page=6&sort=updated`;
-
-    fetch(url)
-      .then((res) => {
-        if (!res.ok) throw new Error("GitHub API error");
-        return res.json();
-      })
-      .then((data) => {
-        if (!Array.isArray(data) || data.length === 0) {
-          container.innerHTML = `
-            <div class="pixel-border bg-[#fffbea] p-3">
-              <p>No starred repositories found, or stars are private.</p>
-              <p class="text-[11px] mt-1">
-                You can still visit GitHub directly to explore projects.
-              </p>
-            </div>`;
-          return;
-        }
-
-        container.innerHTML = ""; // clear placeholder
-
-        data.forEach((repo) => {
-          const name = repo.full_name || repo.name;
-          const desc = repo.description || "No description provided.";
-          const lang = repo.language || "Mixed / Unknown";
-          const stars = repo.stargazers_count || 0;
-          const href = repo.html_url;
-
-          const card = document.createElement("div");
-          card.className = "pixel-border bg-[#fffbea] p-3 dev-card-soft";
-
-          card.innerHTML = `
-            <h4 class="font-semibold text-[13px] mb-1">${name}</h4>
-            <p class="text-[11px] mb-2">${desc}</p>
-            <div class="flex items-center justify-between text-[10px] text-gray-700">
-              <span>Language: ${lang}</span>
-              <span>★ ${stars}</span>
-            </div>
-            <a href="${href}" target="_blank"
-               class="inline-block mt-2 text-[11px] underline">
-              View on GitHub
-            </a>
-          `;
-
-          container.appendChild(card);
-        });
-      })
-      .catch(() => {
-        if (errorEl) errorEl.classList.remove("hidden");
-      });
-  })();
 </script>
 
 {% endblock %}

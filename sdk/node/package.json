@@ -1,10 +1,10 @@
 {
-  "name": "@quardian/pqc-sdk-node",
-  "version": "0.1.0",
+  "name": "@pqc-arcade/sdk",
+  "version": "2.0.0",
   "type": "module",
-  "description": "Node.js SDK for the Quardian PQC Code Generator API",
-  "main": "quardian.js",
-  "dependencies": {
-    "node-fetch": "^3.3.2"
-  }
+  "description": "Node.js SDK for the PQC Arcade API",
+  "exports": "./pqc_arcade.js",
+  "main": "pqc_arcade.js",
+  "engines": {"node": ">=22"},
+  "scripts": {"test": "node test.mjs"}
 }

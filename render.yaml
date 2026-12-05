@@ -2,12 +2,13 @@ services:
   - type: web
     name: pqc-arcade
     env: python
-    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput"
-    startCommand: "gunicorn config.wsgi:application"
+    buildCommand: "sh scripts/build-render.sh"
+    startCommand: >-
+      python manage.py migrate --noinput && OQS_INSTALL_PATH="$PWD/.render-liboqs" LD_LIBRARY_PATH="$PWD/.render-liboqs/lib:$PWD/.render-liboqs/lib64" exec gunicorn config.wsgi:application
     envVars:
       - key: DJANGO_SECRET_KEY
         generateValue: true
       - key: DJANGO_DEBUG
         value: False
       - key: PYTHON_VERSION
-        value: 3.11.6
+        value: 3.12.16
